@@ -20,7 +20,8 @@ Thumbs.db
 .swp
 TODO.md
 
-# --- Estado local de herramientas (agentes/flowly) ---
+# --- Estado local de herramientas (agentes/flowly/paseo) ---
 .flowly/
 .agents/
+paseo.json
 screenshots/
