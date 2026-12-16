@@ -1,0 +1,1844 @@
+{
+  "version": 1,
+  "nextNumber": 78,
+  "comments": [
+    {
+      "id": "c-7881b1e6a2db",
+      "number": 1,
+      "body": "Sin botones atrás, play ni siguiente, ya existen en físico",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "controles",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"controls\" data-dc-id=\"controles\">\n        <button class=\"ctrl\" data-dc-id=\"boton-anterior\" aria-label=\"Anterior\">\n          <svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M6 5h2.5v14H6zM20 5v14L9.5 12z\"></path></svg>\n        </button>\n        <button class=\"ctrl play\" data-dc-id=\"boton-play\" aria-label=\"Pausa\">\n          <svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 5h3.6v14H7zM13.4 5H17v14h-3.6z\"></path></svg>\n        </button>\n        <button class=\"ctrl\" data-dc-id=\"boton-siguiente\" aria-label=\"Siguiente\">\n          <svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M15.5 5H18v14h-2.5zM4 5v14l10.5-7z\"></path></svg>\n        </button>\n        <button class=\"ctrl\" data-dc-id=\"boton-repetir\" aria-label=\"Repetir\" style=\"width:26px;height:26px;opacity:.75\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"width:18px;height:18px\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg>\n        </button>\n      </div>",
+        "rect": {
+          "x": 456,
+          "y": 261.6875,
+          "width": 170,
+          "height": 56
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797093496650,
+      "sentAt": 1797093814127,
+      "resolvedAt": 1797094241402,
+      "resolution": "Eliminados los botones anterior, play y siguiente; el control de reproducción ya lo dan los botones físicos."
+    },
+    {
+      "id": "c-9288274fb39d",
+      "number": 2,
+      "body": "Aquí iría el repetir y el aleatorio",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "boton-repetir",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > button:nth-of-type(4)",
+        "tag": "button",
+        "text": "",
+        "html": "<button class=\"ctrl\" data-dc-id=\"boton-repetir\" aria-label=\"Repetir\" style=\"width: 26px; height: 26px; opacity: 0.75; translate: -18px 117px;\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"width:18px;height:18px\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg>\n        </button>",
+        "rect": {
+          "x": 587.703125,
+          "y": 393.6875,
+          "width": 20.296875,
+          "height": 26
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797093532438,
+      "sentAt": 1797093814127,
+      "resolvedAt": 1797094241402,
+      "resolution": "El grupo de controles ahora contiene solo Repetir y Aleatorio, como dos botones circulares."
+    },
+    {
+      "id": "c-ac6e3bc5fbf4",
+      "number": 3,
+      "body": "La barra más gruesa y sin el círculo a medida que avanza. Más minimalista, un color plano y avanza a medida de la canción",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "barra-progreso",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"progress\" data-dc-id=\"barra-progreso\" role=\"slider\" aria-label=\"Progreso\" aria-valuenow=\"38\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n    <div class=\"fill\" style=\"width: 19.8238%;\"></div>\n    <div class=\"knob\" style=\"left: 19.8238%;\"></div>\n  </div>",
+        "rect": {
+          "x": 0,
+          "y": 476,
+          "width": 640,
+          "height": 4
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797093615112,
+      "sentAt": 1797093814127,
+      "resolvedAt": 1797094241402,
+      "resolution": "Barra de progreso más gruesa (8px), en color plano de acento y sin el círculo; avanza sola con la canción."
+    },
+    {
+      "id": "c-9cdad049dd5d",
+      "number": 4,
+      "body": "Sin números",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "tiempo-actual",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "tag": "span",
+        "text": "1:29",
+        "html": "<span data-dc-id=\"tiempo-actual\">1:29</span>",
+        "rect": {
+          "x": 20,
+          "y": 452,
+          "width": 22.015625,
+          "height": 16
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797093634668,
+      "sentAt": 1797093814127,
+      "resolvedAt": 1797094241402,
+      "resolution": "Quitado el número de tiempo actual aislado a la izquierda."
+    },
+    {
+      "id": "c-133ff70aed4a",
+      "number": 5,
+      "body": "Aquí iría la duración actual / total",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "tiempo-total",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "tag": "span",
+        "text": "3:47",
+        "html": "<span data-dc-id=\"tiempo-total\">3:47</span>",
+        "rect": {
+          "x": 597.984375,
+          "y": 452,
+          "width": 22.015625,
+          "height": 16
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797093655661,
+      "sentAt": 1797093814127,
+      "resolvedAt": 1797094241402,
+      "resolution": "A la derecha se muestra ahora la duración 'actual / total' (1:29 / 3:47) en un solo bloque."
+    },
+    {
+      "id": "c-3f08e5952a68",
+      "number": 6,
+      "body": "Más grande, aprovechando el alto de la pantalla",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "portada",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"cover\" data-dc-id=\"portada\">\n        <svg viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid slice\"><use href=\"#cover-art\"></use></svg>\n      </div>",
+        "rect": {
+          "x": 14,
+          "y": 14,
+          "width": 424,
+          "height": 424
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797093680925,
+      "sentAt": 1797093814127,
+      "resolvedAt": 1797094241402,
+      "resolution": "La carátula ahora ocupa todo el alto de la pantalla (lado izquierdo, a sangre), usando el fondo difuminado para el resto."
+    },
+    {
+      "id": "c-277f8d1e7c30",
+      "number": 7,
+      "body": "Sin el botón, para volver atrás ya se usa el del sistema android",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "boton-cerrar",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(2)",
+        "tag": "button",
+        "text": "",
+        "html": "<button class=\"chevron\" data-dc-id=\"boton-cerrar\" aria-label=\"Cerrar\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9l6 6 6-6\"></path></svg>\n        </button>",
+        "rect": {
+          "x": 592,
+          "y": 17,
+          "width": 34,
+          "height": 34
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797093730041,
+      "sentAt": 1797093814127,
+      "resolvedAt": 1797094241402,
+      "resolution": "Eliminado el botón de cerrar; la vuelta la hace el botón del sistema Android."
+    },
+    {
+      "id": "c-07e6a15fd26d",
+      "number": 8,
+      "body": "Sin título, aprovechando lo máximo posible de la pantalla",
+      "anchor": {
+        "artboardId": "library",
+        "dcId": "titulo-biblioteca",
+        "path": "body > header:nth-of-type(1)",
+        "tag": "header",
+        "text": "Biblioteca",
+        "html": "<header data-dc-id=\"titulo-biblioteca\">\n  <h1>Biblioteca</h1>\n</header>",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 60
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797093849980,
+      "sentAt": 1797094582563,
+      "resolvedAt": 1797095187903,
+      "resolution": "Eliminado el título «Biblioteca»; las pestañas empiezan arriba y la lista aprovecha todo el alto."
+    },
+    {
+      "id": "c-202ca1efd460",
+      "number": 9,
+      "body": "En vez de barra de desplazamiento, pon el abedecedario o la primera letra que existe en la biblioteca y renderízalo. La pantalla será táctil, así que cuando pongan un dedo para arrastrar que vaya directamente a la letra por donde se está pulsando",
+      "anchor": {
+        "artboardId": "library",
+        "dcId": "lista-canciones",
+        "path": "body > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Horizonte de Neón Surfans Mareas de Coral Marina Luz Ciudad dormida Los Ámbar Viento Sur Surfans Luna de Invierno Nora Vidal Amanecer dorado Trío Solar Carretera 66 Los Ámbar Sal y Luz Marina Luz",
+        "html": "<div class=\"list\" data-tab-panel=\"canciones\" data-dc-id=\"lista-canciones\">\n  <button class=\"row\"><span class=\"thumb t1\"></span><span><span class=\"name\">Horizonte de Neón</span><br><span class=\"sub\">Surfans</span></span></button>\n  <button class=\"row\"><span class=\"thumb t2\"></span><span><span class=\"name\">Mareas de Coral</span><br><span class=\"sub\">Marina Luz</span></span></button>\n  <button class=\"row\"><span class=\"thumb t3\"></span><span><span class=\"name\">Ciudad dormida</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n  <button class=\"row\"><span class=\"thumb t4\"></span><span><span class=\"name\">Viento Sur</span><br><span class=\"sub\">Surfans</span></span></button>\n  <button class=\"row\"><span class=\"thumb t5\"></span><span><span class=\"name\">Luna de Invierno</span><br><span class=\"sub\">Nora Vidal</span></span></button>\n  <button class=\"row\"><span class=\"thumb t6\"></span><span><span class=\"name\">Amanecer dorado</span><br><span class=\"sub\">Trío Solar</span></span></button>\n  <button class=\"row\"><span class=\"thumb t7\"></span><span><span class=\"name\">Carretera 66</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n  <button class=\"row\"><span class=\"thumb t8\"></span><s",
+        "rect": {
+          "x": 0,
+          "y": 118,
+          "width": 640,
+          "height": 362
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797093961828,
+      "sentAt": 1797094582563,
+      "resolvedAt": 1797095187903,
+      "resolution": "Barra de desplazamiento oculta y lista ordenada alfabéticamente con secciones por letra; índice alfabético táctil a la derecha: al tocar o arrastrar el dedo salta directamente a la letra pulsada (solo se activan las letras presentes)."
+    },
+    {
+      "id": "c-114080f96cc6",
+      "number": 10,
+      "body": "En reprodución, se pondrá qué codec o configuración hifi usar y una comprobación que diga si se está usando el DAC hifi interno",
+      "anchor": {
+        "artboardId": "settings",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "REPRODUCCIÓN",
+        "html": "<div class=\"group-label\">Reproducción</div>",
+        "rect": {
+          "x": 28,
+          "y": 94,
+          "width": 569,
+          "height": 16
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797094047765,
+      "sentAt": 1797094582563,
+      "resolvedAt": 1797095187903,
+      "resolution": "El grupo Reproducción ahora tiene «Códec Hi-Fi» (FLAC 24-bit/96 kHz) y una comprobación «DAC Hi-Fi interno — En uso» con check verde."
+    },
+    {
+      "id": "c-ba41763536da",
+      "number": 11,
+      "body": "Esto ya aparece en la pantalla de reproducción, quitalo de aquí",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-gapless",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
+        "tag": "button",
+        "text": "Reproducción sin cortes",
+        "html": "<button class=\"row\" data-dc-id=\"ajuste-gapless\">\n      <span class=\"icon i-green\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg></span>\n      <span class=\"label\">Reproducción sin cortes</span>\n      <span class=\"switch\" role=\"switch\" aria-checked=\"false\" data-dc-id=\"interruptor-gapless\"></span>\n    </button>",
+        "rect": {
+          "x": 20,
+          "y": 222,
+          "width": 585,
+          "height": 52
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797094064240,
+      "sentAt": 1797094582563,
+      "resolvedAt": 1797095187903,
+      "resolution": "Eliminada la fila «Reproducción sin cortes» de Configuración."
+    },
+    {
+      "id": "c-d3bb130b99e1",
+      "number": 12,
+      "body": "Elimina este apartado",
+      "anchor": {
+        "artboardId": "settings",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(5)",
+        "tag": "div",
+        "text": "NOTIFICACIONES",
+        "html": "<div class=\"group-label\">Notificaciones</div>",
+        "rect": {
+          "x": 28,
+          "y": 115,
+          "width": 569,
+          "height": 16
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797094075834,
+      "sentAt": 1797094582563,
+      "resolvedAt": 1797095187903,
+      "resolution": "Eliminado el apartado Notificaciones completo."
+    },
+    {
+      "id": "c-1b8de06840f3",
+      "number": 13,
+      "body": "En almacenamiento aparecerá la capacidad y lo libre que está con un gráfico. Luego que se pueda seleccionar las carpetas donde escanear la música para actualizar la biblioteca",
+      "anchor": {
+        "artboardId": "settings",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(7)",
+        "tag": "div",
+        "text": "ALMACENAMIENTO",
+        "html": "<div class=\"group-label\">Almacenamiento</div>",
+        "rect": {
+          "x": 28,
+          "y": 132,
+          "width": 569,
+          "height": 16
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797094168040,
+      "sentAt": 1797094582563,
+      "resolvedAt": 1797095187903,
+      "resolution": "Almacenamiento con gráfico de uso (barra usada/libre + leyenda «2,4 GB usados · 5,6 GB libres de 8 GB») y selección de carpetas a escanear (interno y SD con interruptor, más «Seleccionar carpetas…»)."
+    },
+    {
+      "id": "c-1a8798d39ffb",
+      "number": 14,
+      "body": "Elimina esto",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-borrar-cache",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(8) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "Borrar caché 320 MB",
+        "html": "<button class=\"row\" data-dc-id=\"ajuste-borrar-cache\">\n      <span class=\"icon i-orange\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18\"></path><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"></path><path d=\"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6\"></path></svg></span>\n      <span class=\"label\">Borrar caché</span>\n      <span class=\"value\">320 MB</span>\n      <span class=\"chev\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18l6-6-6-6\"></path></svg></span>\n    </button>",
+        "rect": {
+          "x": 20,
+          "y": 209,
+          "width": 585,
+          "height": 52
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797094174857,
+      "sentAt": 1797094582563,
+      "resolvedAt": 1797095187903,
+      "resolution": "Eliminada la fila «Borrar caché»."
+    },
+    {
+      "id": "c-88f89f3eb40d",
+      "number": 15,
+      "body": "Cambia la orientación y que aproveche el alto de la pantalla para mostrar lo máximo posible del título. En caso de que sea muy largo, que se mueve para mostrar el inicio y fin.",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "info-cancion",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
+        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\">\n        <h1>Horizonte de Neón</h1>\n        <p>Surfans · Álbum Atardecer</p>\n      </div>",
+        "rect": {
+          "x": 464,
+          "y": 151.5,
+          "width": 160,
+          "height": 69
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797094479333,
+      "sentAt": 1797094582563,
+      "resolvedAt": 1797095187903,
+      "resolution": "Título en orientación vertical (writing-mode) ocupando todo el alto de la columna; si es muy largo se desplaza en bucle para mostrar inicio y final."
+    },
+    {
+      "id": "c-0561a6b491b4",
+      "number": 16,
+      "body": "Los botones en esta posición para que esté lo más cerca posible de la esquina inferior derecha",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "controles",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"controls\" data-dc-id=\"controles\" style=\"translate: 3px 137px;\">\n        <button class=\"ctrl\" data-dc-id=\"boton-aleatorio\" aria-label=\"Aleatorio\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3h5v5\"></path><path d=\"M4 20L21 3\"></path><path d=\"M21 16v5h-5\"></path><path d=\"M15 15l6 6\"></path><path d=\"M4 4l5 5\"></path></svg>\n        </button>\n        <button class=\"ctrl\" data-dc-id=\"boton-repetir\" aria-label=\"Repetir\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg>\n        </button>\n      </div>",
+        "rect": {
+          "x": 488,
+          "y": 387.5,
+          "width": 118,
+          "height": 46
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797094507895,
+      "sentAt": 1797094582563,
+      "resolvedAt": 1797095187903,
+      "resolution": "Botones de aleatorio y repetir movidos a la esquina inferior derecha (arriba de la barra de progreso)."
+    },
+    {
+      "id": "c-75d17f875766",
+      "number": 17,
+      "body": "Que la carátula aproveche el alto de la barra de la duración y toque con la barra de progreso",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "portada",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"cover\" data-dc-id=\"portada\">\n        <svg viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid slice\"><use href=\"#cover-art\"></use></svg>\n      </div>",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 448,
+          "height": 448
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797094536178,
+      "sentAt": 1797094582563,
+      "resolvedAt": 1797095187903,
+      "resolution": "La carátula ahora ocupa todo el alto hasta tocar la barra de progreso (472px de 480)."
+    },
+    {
+      "id": "c-846570fc3f12",
+      "number": 18,
+      "body": "Que los numeros sean más grandes y para aprovechar el ancho del div del título, o del espacio entre la carátula y el margen derecho",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "tiempo-total",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(3)",
+        "tag": "span",
+        "text": "3:47",
+        "html": "<span data-dc-id=\"tiempo-total\">3:47</span>",
+        "rect": {
+          "x": 597.984375,
+          "y": 448,
+          "width": 22.015625,
+          "height": 16
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797094579814,
+      "sentAt": 1797094582563,
+      "resolvedAt": 1797095187903,
+      "resolution": "Tiempos «1:29 / 3:47» más grandes (20px, en negrita) en el espacio entre la carátula y el margen derecho."
+    },
+    {
+      "id": "c-ea7542e3d7e4",
+      "number": 19,
+      "body": "Márgenes mínimos con la esquina superior derecha",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "info-cancion",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
+        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\">\n        <div class=\"vtext\" id=\"vtext\">\n          <h1>Horizonte de Neón</h1>\n          <p>Surfans · Álbum Atardecer</p>\n        </div>\n      </div>",
+        "rect": {
+          "x": 494,
+          "y": 18,
+          "width": 65.6875,
+          "height": 350
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797095287495,
+      "sentAt": 1797095410323,
+      "resolvedAt": 1797095603906,
+      "resolution": "Márgenes del título vertical reducidos al mínimo con la esquina superior derecha (8px arriba y a la derecha)."
+    },
+    {
+      "id": "c-5fde46c4b95c",
+      "number": 20,
+      "body": "Los botones encima de los números de duración",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "controles",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"controls\" data-dc-id=\"controles\" style=\"left: 516px; top: 419px;\">\n    <button class=\"ctrl\" data-dc-id=\"boton-aleatorio\" aria-label=\"Aleatorio\" style=\"translate: -2px -88px;\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3h5v5\"></path><path d=\"M4 20L21 3\"></path><path d=\"M21 16v5h-5\"></path><path d=\"M15 15l6 6\"></path><path d=\"M4 4l5 5\"></path></svg>\n    </button>\n    <button class=\"ctrl\" data-dc-id=\"boton-repetir\" aria-label=\"Repetir\" style=\"translate: -2px -72px;\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg>\n    </button>\n  </div>",
+        "rect": {
+          "x": 516,
+          "y": 419,
+          "width": 110,
+          "height": 47
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797095320341,
+      "sentAt": 1797095410323,
+      "resolvedAt": 1797095603906,
+      "resolution": "Botones de aleatorio/repetir movidos encima de los números de duración (duraciones abajo, junto a la barra de progreso; controles justo encima)."
+    },
+    {
+      "id": "c-c27b72d66baa",
+      "number": 21,
+      "body": "Más grande y ancho.",
+      "anchor": {
+        "artboardId": "library",
+        "dcId": "indice-alfabetico",
+        "path": "body > div:nth-of-type(1) > nav:nth-of-type(1)",
+        "tag": "nav",
+        "text": "A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z",
+        "html": "<nav class=\"rail\" data-dc-id=\"indice-alfabetico\" aria-label=\"Índice alfabético\"><button data-letter=\"A\" class=\"has\">A</button><button data-letter=\"B\" class=\"off\">B</button><button data-letter=\"C\" class=\"has\">C</button><button data-letter=\"D\" class=\"off\">D</button><button data-letter=\"E\" class=\"off\">E</button><button data-letter=\"F\" class=\"off\">F</button><button data-letter=\"G\" class=\"off\">G</button><button data-letter=\"H\" class=\"has\">H</button><button data-letter=\"I\" class=\"off\">I</button><button data-letter=\"J\" class=\"off\">J</button><button data-letter=\"K\" class=\"off\">K</button><button data-letter=\"L\" class=\"has\">L</button><button data-letter=\"M\" class=\"has\">M</button><button data-letter=\"N\" class=\"off\">N</button><button data-letter=\"Ñ\" class=\"off\">Ñ</button><button data-letter=\"O\" class=\"off\">O</button><button data-letter=\"P\" class=\"off\">P</button><button data-letter=\"Q\" class=\"off\">Q</button><button data-letter=\"R\" class=\"off\">R</button><button data-letter=\"S\" class=\"has\">S</button><button data-letter=\"T\" class=\"off\">T</button><button data-letter=\"U\" class=\"off\">U</button><button data-letter=\"V\" class=\"has\">V</button><button data-letter=\"W\" class=\"off\">W</button><button data-let",
+        "rect": {
+          "x": 614,
+          "y": 58,
+          "width": 26,
+          "height": 422
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797095344778,
+      "sentAt": 1797095410323,
+      "resolvedAt": 1797095603906,
+      "resolution": "Índice alfabético más grande y ancho: rail de 44px con letras de 13px."
+    },
+    {
+      "id": "c-ee6e0a79ecbd",
+      "number": 22,
+      "body": "Quita esto",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-descargas-wifi",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+        "tag": "button",
+        "text": "Descargas solo con Wi-Fi",
+        "html": "<button class=\"row\" data-dc-id=\"ajuste-descargas-wifi\">\n      <span class=\"icon i-blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.55a11 11 0 0 1 14.08 0\"></path><path d=\"M8.53 16.11a6 6 0 0 1 6.95 0\"></path><circle cx=\"12\" cy=\"20\" r=\"1\" fill=\"currentColor\"></circle></svg></span>\n      <span class=\"label\">Descargas solo con Wi-Fi</span>\n      <span class=\"switch\" role=\"switch\" aria-checked=\"true\" data-dc-id=\"interruptor-wifi\"></span>\n    </button>",
+        "rect": {
+          "x": 20,
+          "y": 213,
+          "width": 585,
+          "height": 52
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797095356125,
+      "sentAt": 1797095410323,
+      "resolvedAt": 1797095603906,
+      "resolution": "Eliminada la fila «Descargas solo con Wi-Fi» de Configuración."
+    },
+    {
+      "id": "c-7c02e2859854",
+      "number": 23,
+      "body": "Añadir carpetas",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "carpeta-elegir",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(6) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "Seleccionar carpetas…",
+        "html": "<button class=\"row\" data-dc-id=\"carpeta-elegir\">\n      <span class=\"icon i-blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"></path><path d=\"M12 11v6M9 14h6\"></path></svg></span>\n      <span class=\"label\">Seleccionar carpetas…</span>\n      <span class=\"chev\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18l6-6-6-6\"></path></svg></span>\n    </button>",
+        "rect": {
+          "x": 20,
+          "y": 189,
+          "width": 585,
+          "height": 52
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797095370419,
+      "sentAt": 1797095410323,
+      "resolvedAt": 1797095603906,
+      "resolution": "La fila ahora se llama «Añadir carpetas…»."
+    },
+    {
+      "id": "c-7afe5025857a",
+      "number": 24,
+      "body": "Las carpetas ya añadidas pones aquí el botón de basura para eleminar de la lista",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "interruptor-carpeta-interna",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(6) > button:nth-of-type(2) > span:nth-of-type(3)",
+        "tag": "span",
+        "text": "",
+        "html": "<span class=\"switch\" role=\"switch\" aria-checked=\"true\" data-dc-id=\"interruptor-carpeta-interna\"></span>",
+        "rect": {
+          "x": 543,
+          "y": 253.5,
+          "width": 46,
+          "height": 28
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797095397323,
+      "sentAt": 1797095410323,
+      "resolvedAt": 1797095603906,
+      "resolution": "Las carpetas ya añadidas llevan un botón de basura (color rojo suave) para eliminarlas de la lista, en lugar del interruptor."
+    },
+    {
+      "id": "c-243fc139a788",
+      "number": 25,
+      "body": "quita esto",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-terminos",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(8) > button:nth-of-type(2)",
+        "tag": "button",
+        "text": "Términos y privacidad",
+        "html": "<button class=\"row\" data-dc-id=\"ajuste-terminos\">\n      <span class=\"label\">Términos y privacidad</span>\n      <span class=\"chev\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18l6-6-6-6\"></path></svg></span>\n    </button>",
+        "rect": {
+          "x": 20,
+          "y": 359,
+          "width": 585,
+          "height": 52
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797095407787,
+      "sentAt": 1797095410323,
+      "resolvedAt": 1797095603906,
+      "resolution": "Eliminada la fila «Términos y privacidad»; Acerca de queda solo con Versión."
+    },
+    {
+      "id": "c-8551b5fad2cc",
+      "number": 26,
+      "body": "En la lista completa que no categorice por letras, sólo que aparezca la lista de canciones pero como barra de desplazamiento que sigan apareciendo el índice de las canciones",
+      "anchor": {
+        "artboardId": "library",
+        "dcId": "lista-canciones",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "A Amanecer dorado Trío Solar C Carretera 66 Los Ámbar Ciudad dormida Los Ámbar H Horizonte de Neón Surfans L Luna de Invierno Nora Vidal M Mareas de Coral Marina Luz S Sal y Luz Marina Luz V Viento Su",
+        "html": "<div class=\"list\" data-tab-panel=\"canciones\" data-dc-id=\"lista-canciones\">\n    <div class=\"section\" data-letter=\"A\">\n      <div class=\"section-letter\">A</div>\n      <button class=\"row\"><span class=\"thumb t6\"></span><span><span class=\"name\">Amanecer dorado</span><br><span class=\"sub\">Trío Solar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"C\">\n      <div class=\"section-letter\">C</div>\n      <button class=\"row\"><span class=\"thumb t7\"></span><span><span class=\"name\">Carretera 66</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n      <button class=\"row\"><span class=\"thumb t3\"></span><span><span class=\"name\">Ciudad dormida</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"H\">\n      <div class=\"section-letter\">H</div>\n      <button class=\"row\"><span class=\"thumb t1\"></span><span><span class=\"name\">Horizonte de Neón</span><br><span class=\"sub\">Surfans</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"L\">\n      <div class=\"section-letter\">L</div>\n      <button class=\"row\"><span class=\"thumb t5\"></span><span><span class=\"name\">Luna de Invierno</span><br><span class=\"sub\">N",
+        "rect": {
+          "x": 0,
+          "y": 58,
+          "width": 614,
+          "height": 422
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797095431681,
+      "sentAt": 1797096561903,
+      "resolvedAt": 1797096899193,
+      "resolution": "La lista de canciones vuelve a ser una lista continua con desplazamiento, sin encabezados por letras; el índice alfabético sigue visible y funciona como índice de salto (cada letra lleva a la primera canción de su letra)."
+    },
+    {
+      "id": "c-0432ae0f02f1",
+      "number": 27,
+      "body": "Esto mejor como barra inferior, pegada a la parte de abajo de la pantalla",
+      "anchor": {
+        "artboardId": "library",
+        "dcId": "pestanas",
+        "path": "body > nav:nth-of-type(1)",
+        "tag": "nav",
+        "text": "Canciones Artistas Géneros",
+        "html": "<nav class=\"tabs\" data-dc-id=\"pestanas\" role=\"tablist\">\n  <button class=\"tab active\" data-tab=\"canciones\" data-dc-id=\"pestana-canciones\" role=\"tab\" aria-selected=\"true\">Canciones</button>\n  <button class=\"tab\" data-tab=\"artistas\" data-dc-id=\"pestana-artistas\" role=\"tab\" aria-selected=\"false\">Artistas</button>\n  <button class=\"tab\" data-tab=\"generos\" data-dc-id=\"pestana-generos\" role=\"tab\" aria-selected=\"false\">Géneros</button>\n</nav>",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 58
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797095460651,
+      "sentAt": 1797096024277,
+      "resolvedAt": 1797096161993,
+      "resolution": "Las pestañas Canciones/Artistas/Géneros se movieron a una barra inferior pegada al borde bajo de la pantalla, con indicador de pestaña activa en la parte superior de cada pestaña."
+    },
+    {
+      "id": "c-123c24dbfd49",
+      "number": 28,
+      "body": "La esquina superior izquierda del cuadro que coincida con la esquina superior derecha de la pantalla",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "info-cancion",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
+        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\" style=\"translate: 80px -8px;\">\n        <div class=\"vtext\" id=\"vtext\">\n          <h1>Horizonte de Neón</h1>\n          <p>Surfans · Álbum Atardecer</p>\n        </div>\n      </div>",
+        "rect": {
+          "x": 572,
+          "y": 0,
+          "width": 65.6875,
+          "height": 360
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797096070424,
+      "sentAt": 1797096561903,
+      "resolvedAt": 1797096899193,
+      "resolution": "El bloque de título/artista va ahora pegado a la esquina superior derecha de la pantalla (márgenes superior y derecho a 0); se integró el desplazamiento que habías hecho en el lienzo."
+    },
+    {
+      "id": "c-01ef7d32da64",
+      "number": 29,
+      "body": "Corrige la posición de los dos botones y céntralas",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "boton-repetir",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)",
+        "tag": "button",
+        "text": "",
+        "html": "<button class=\"ctrl\" data-dc-id=\"boton-repetir\" aria-label=\"Repetir\" style=\"translate: 5px -28px;\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg>\n    </button>",
+        "rect": {
+          "x": 575,
+          "y": 376.5,
+          "width": 42,
+          "height": 42
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797096104827,
+      "sentAt": 1797096561903,
+      "resolvedAt": 1797096899193,
+      "resolution": "Botones de aleatorio y repetir centrados horizontalmente en la columna derecha, encima de los números de duración; se corrigió la posición arrastrada en el lienzo."
+    },
+    {
+      "id": "c-19d4ea9f9470",
+      "number": 30,
+      "body": "Más ancho",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "barra-progreso",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(4)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"progress\" data-dc-id=\"barra-progreso\" role=\"slider\" aria-label=\"Progreso\" aria-valuenow=\"39\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n    <div class=\"fill\" style=\"width: 18.0617%;\"></div>\n  </div>",
+        "rect": {
+          "x": 0,
+          "y": 472,
+          "width": 640,
+          "height": 8
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797096615237,
+      "sentAt": 1797097302994,
+      "resolvedAt": 1797098022459,
+      "resolution": "La barra ya ocupaba el 100% del ancho (640px), así que se interpretó como más gruesa: ahora mide 14px en lugar de 8px."
+    },
+    {
+      "id": "c-992bfb94f5b8",
+      "number": 31,
+      "body": "La carátula que ocupe todo el alto de la pantalla y por debajo de la barra de progreso",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "portada",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"cover\" data-dc-id=\"portada\">\n        <svg viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid slice\"><use href=\"#cover-art\"></use></svg>\n      </div>",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 472,
+          "height": 472
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797096641235,
+      "sentAt": 1797097302994,
+      "resolvedAt": 1797098022459,
+      "resolution": "La carátula ahora ocupa todo el alto de la pantalla (480px) y queda por debajo de la barra de progreso, que se superpone a su borde inferior."
+    },
+    {
+      "id": "c-44a399155cd8",
+      "number": 32,
+      "body": "Más grandes y que se diferencie bien cuando está activo y cuando no",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "controles",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"controls\" data-dc-id=\"controles\">\n        <button class=\"ctrl\" data-dc-id=\"boton-aleatorio\" aria-label=\"Aleatorio\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3h5v5\"></path><path d=\"M4 20L21 3\"></path><path d=\"M21 16v5h-5\"></path><path d=\"M15 15l6 6\"></path><path d=\"M4 4l5 5\"></path></svg>\n        </button>\n        <button class=\"ctrl\" data-dc-id=\"boton-repetir\" aria-label=\"Repetir\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg>\n        </button>\n      </div>",
+        "rect": {
+          "x": 472,
+          "y": 390,
+          "width": 168,
+          "height": 42
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797097140564,
+      "sentAt": 1797097302994,
+      "resolvedAt": 1797098022459,
+      "resolution": "Botones más grandes (52px); el activo se rellena con el color de acento y sombra, el inactivo queda solo con contorno sutil; conmutan al pulsar (aleatorio aparece activo)."
+    },
+    {
+      "id": "c-798602059a0a",
+      "number": 33,
+      "body": "Pon abajo el nombre de la canción y arriba el artista y nombre del álbum, que el título quede casi a ras de margen de la carátula",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "info-cancion",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
+        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\" style=\"translate: -53px -2px;\">\n        <div class=\"vtext scrolling\" id=\"vtext\" style=\"--vscroll: Infinitypx;\">\n          <h1>Horizonte de Neón</h1>\n          <p>Surfans · Álbum Atardecer</p>\n        </div>\n      </div>",
+        "rect": {
+          "x": 439,
+          "y": -2,
+          "width": 65.6875,
+          "height": 368
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797097227356,
+      "sentAt": 1797097302994,
+      "resolvedAt": 1797098022459,
+      "resolution": "Artista y álbum arriba (texto vertical, arriba a la derecha) y el nombre de la canción abajo en vertical, casi a ras del margen de la carátula (6px); se integró el arrastre que había en el lienzo."
+    },
+    {
+      "id": "c-fdba036454fa",
+      "number": 34,
+      "body": "Arriba a la derecha, quiero que pongas un círculo representando el estado de la batería. Al 100% que esté entera y a medida que se va agotando que vaya reduciendo en secciones",
+      "anchor": {
+        "artboardId": "player-dark",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
+        "html": "<div class=\"side\">\n      <div class=\"meta\" data-dc-id=\"info-cancion\" style=\"translate: -53px -2px;\">\n        <div class=\"vtext scrolling\" id=\"vtext\" style=\"--vscroll: Infinitypx;\">\n          <h1>Horizonte de Neón</h1>\n          <p>Surfans · Álbum Atardecer</p>\n        </div>\n      </div>\n\n      <div class=\"controls\" data-dc-id=\"controles\">\n        <button class=\"ctrl\" data-dc-id=\"boton-aleatorio\" aria-label=\"Aleatorio\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3h5v5\"></path><path d=\"M4 20L21 3\"></path><path d=\"M21 16v5h-5\"></path><path d=\"M15 15l6 6\"></path><path d=\"M4 4l5 5\"></path></svg>\n        </button>\n        <button class=\"ctrl\" data-dc-id=\"boton-repetir\" aria-label=\"Repetir\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg>\n        </button>\n      </div>\n    </div>",
+        "rect": {
+          "x": 472,
+          "y": 0,
+          "width": 168,
+          "height": 472
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797097299916,
+      "sentAt": 1797097302994,
+      "resolvedAt": 1797098022459,
+      "resolution": "Círculo de batería arriba a la derecha (data-dc-id=bateria): círculo lleno al 100% que se va vaciando en 8 secciones (ahora al 75%)."
+    },
+    {
+      "id": "c-3d126c45b94c",
+      "number": 35,
+      "body": "Que la parte blanca semintransparente que sea transparente del todo",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "barra-progreso",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"progress\" data-dc-id=\"barra-progreso\" role=\"slider\" aria-label=\"Progreso\" aria-valuenow=\"39\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n    <div class=\"fill\" style=\"width: 6.60793%;\"></div>\n  </div>",
+        "rect": {
+          "x": 0,
+          "y": 466,
+          "width": 640,
+          "height": 14
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797099504023,
+      "sentAt": 1797100691014,
+      "resolvedAt": 1797100740438,
+      "resolution": "La parte no recorrida de la barra de progreso (--progress-bg) ahora es totalmente transparente; solo se ve el relleno de acento."
+    },
+    {
+      "id": "c-bc56000c7c2b",
+      "number": 36,
+      "body": "Deja algo de margen con la parte superior de la pantalla",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "info-cancion",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
+        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\">\n        <h1 class=\"meta-title\">Horizonte de Neón</h1>\n        <div class=\"meta-artist\">Surfans · Álbum Atardecer</div>\n      </div>",
+        "rect": {
+          "x": 486,
+          "y": 0,
+          "width": 62.5,
+          "height": 281.21875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797100671077,
+      "sentAt": 1797100691014,
+      "resolvedAt": 1797100740438,
+      "resolution": "El bloque título/artista (.info-cancion) deja ahora 16px de margen con la parte superior de la pantalla."
+    },
+    {
+      "id": "c-fa92d49d4e0a",
+      "number": 37,
+      "body": "El acento de la pestalla activa que sea por la parte inferior en vez de la superior",
+      "anchor": {
+        "artboardId": "library",
+        "dcId": "pestana-canciones",
+        "path": "body > nav:nth-of-type(1) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "Canciones",
+        "html": "<button class=\"tab active\" data-tab=\"canciones\" data-dc-id=\"pestana-canciones\" role=\"tab\" aria-selected=\"true\">Canciones</button>",
+        "rect": {
+          "x": 20,
+          "y": 430,
+          "width": 196,
+          "height": 50
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797100736896,
+      "sentAt": 1797177128901,
+      "resolvedAt": 1797177688257,
+      "resolution": "El acento de la pestaña activa (borde de color) ahora va por la parte inferior de la pestaña en lugar de la superior."
+    },
+    {
+      "id": "c-43f1b2c8b05c",
+      "number": 38,
+      "body": "Añade la opción de escanear ahora con un botón",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "carpeta-elegir",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(6) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "Añadir carpetas…",
+        "html": "<button class=\"row\" data-dc-id=\"carpeta-elegir\">\n      <span class=\"icon i-blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"></path><path d=\"M12 11v6M9 14h6\"></path></svg></span>\n      <span class=\"label\">Añadir carpetas…</span>\n      <span class=\"chev\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18l6-6-6-6\"></path></svg></span>\n    </button>",
+        "rect": {
+          "x": 20,
+          "y": 199,
+          "width": 585,
+          "height": 52
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797100825403,
+      "sentAt": 1797177128901,
+      "resolvedAt": 1797177688257,
+      "resolution": "Añadida en Almacenamiento la fila «Biblioteca» con botón de acento «Escanear ahora» (muestra «Escaneando…» al pulsar), justo encima de «Añadir carpetas…»."
+    },
+    {
+      "id": "c-f447c4ed9f2e",
+      "number": 39,
+      "body": "Haz que estén en orientación horizontal y más grandes en medio de la pantalla. Sólo se mostrarán cuando se mantenga pulsado en la pantalla y se arrastre el dedo a un lado o al otro para activarlo o desactivarlo",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "controles",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"controls\" data-dc-id=\"controles\">\n        <button class=\"ctrl active\" data-dc-id=\"boton-aleatorio\" aria-label=\"Aleatorio\" aria-pressed=\"true\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3h5v5\"></path><path d=\"M4 20L21 3\"></path><path d=\"M21 16v5h-5\"></path><path d=\"M15 15l6 6\"></path><path d=\"M4 4l5 5\"></path></svg>\n        </button>\n        <button class=\"ctrl\" data-dc-id=\"boton-repetir\" aria-label=\"Repetir\" aria-pressed=\"false\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg>\n        </button>\n      </div>",
+        "rect": {
+          "x": 264,
+          "y": 111,
+          "width": 44,
+          "height": 98
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797177019808,
+      "sentAt": 1797177128901,
+      "resolvedAt": 1797177688257,
+      "resolution": "Controles en horizontal, más grandes (56px) y centrados en pantalla sobre un fondo oscurecido; solo se muestran al mantener pulsado, y arrastrar a un lado los activa / al otro los desactiva (al soltar, se ocultan). En el lienzo aparecen visibles para poder verlos."
+    },
+    {
+      "id": "c-4898c3ccb18f",
+      "number": 40,
+      "body": "Añade la opción de mostrar siempre símbolo batería o cuando se manteniene pulsado la pantalla junto a los botones de repeat/suffle",
+      "anchor": {
+        "artboardId": "settings",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "APARIENCIA",
+        "html": "<div class=\"group-label\">Apariencia</div>",
+        "rect": {
+          "x": 20,
+          "y": 92,
+          "width": 265,
+          "height": 15
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797177076674,
+      "sentAt": 1797177128901,
+      "resolvedAt": 1797177688257,
+      "resolution": "Nueva opción en Apariencia: «Batería» con selector segmentado Siempre / Al mantener (mostrar el símbolo de batería siempre o junto a los botones de repeat/shuffle al mantener pulsado)."
+    },
+    {
+      "id": "c-f3bd39976770",
+      "number": 41,
+      "body": "La duración actual a la izquierda de la pantalla",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "tiempo-actual",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "tag": "span",
+        "text": "2:44",
+        "html": "<span class=\"cur\" data-dc-id=\"tiempo-actual\">2:44</span>",
+        "rect": {
+          "x": 225,
+          "y": 281,
+          "width": 31.953125,
+          "height": 21
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797177111642,
+      "sentAt": 1797177128901,
+      "resolvedAt": 1797177688257,
+      "resolution": "La duración actual (1:29) va ahora a la izquierda de la pantalla y el total (/ 3:47) a la derecha, sobre la barra de progreso."
+    },
+    {
+      "id": "c-b68b05005174",
+      "number": 42,
+      "body": "Haz que sea estilo donut",
+      "anchor": {
+        "artboardId": "player-sin-controles",
+        "dcId": "bateria",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"battery\" data-dc-id=\"bateria\" role=\"img\" aria-label=\"Batería al 75%\" title=\"Batería 75%\"></div>",
+        "rect": {
+          "x": 284,
+          "y": 10,
+          "width": 26,
+          "height": 26
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797178295752,
+      "sentAt": 1797178417517,
+      "resolvedAt": 1797178777652,
+      "resolution": "Batería en estilo donut: anillo con hueco central transparente (se ve la carátula a través), manteniendo las 8 secciones; aplicado en los tres reproductores."
+    },
+    {
+      "id": "c-69840cb3109e",
+      "number": 43,
+      "body": "Añadir opción crossfade y de cuanto tiempo entre canciones",
+      "anchor": {
+        "artboardId": "settings",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "REPRODUCCIÓN",
+        "html": "<div class=\"group-label\">Reproducción</div>",
+        "rect": {
+          "x": 20,
+          "y": 62,
+          "width": 265,
+          "height": 15
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797178322855,
+      "sentAt": 1797178417517,
+      "resolvedAt": 1797178777652,
+      "resolution": "En Reproducción se añaden «Crossfade» con interruptor (activado) y «Tiempo entre canciones» con valor «6 s»."
+    },
+    {
+      "id": "c-069b36c1f989",
+      "number": 44,
+      "body": "Añade la opción de mostrar calidad de audio de la canción actual",
+      "anchor": {
+        "artboardId": "settings",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "APARIENCIA",
+        "html": "<div class=\"group-label\">Apariencia</div>",
+        "rect": {
+          "x": 20,
+          "y": 195,
+          "width": 265,
+          "height": 15
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797178361807,
+      "sentAt": 1797178417517,
+      "resolvedAt": 1797178777652,
+      "resolution": "En Apariencia se añade «Mostrar calidad de audio» con interruptor (activado) para mostrar el formato/calidad de la canción actual en la reproducción."
+    },
+    {
+      "id": "c-0f99d39879c1",
+      "number": 45,
+      "body": "Añadir el formati y calidad de audio del archivo actual, centrado y en tamaño menor",
+      "anchor": {
+        "artboardId": "player-sin-controles",
+        "dcId": "duraciones",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "3:11 3:47",
+        "html": "<div class=\"times\" data-dc-id=\"duraciones\">\n    <span class=\"cur\" data-dc-id=\"tiempo-actual\">3:11</span>\n    <span data-dc-id=\"tiempo-total\">3:47</span>\n  </div>",
+        "rect": {
+          "x": 14,
+          "y": 281,
+          "width": 292,
+          "height": 21
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797178379278,
+      "sentAt": 1797178417517,
+      "resolvedAt": 1797178777652,
+      "resolution": "Línea «FLAC · 24-bit / 96 kHz» centrada y en tamaño menor (11px) encima de las duraciones; añadida también en las variantes oscuro y claro del reproductor."
+    },
+    {
+      "id": "c-c5f0bfcf34dc",
+      "number": 46,
+      "body": "Más abajo, casi pegado a la barra de progreso",
+      "anchor": {
+        "artboardId": "player-sin-controles",
+        "dcId": "calidad-audio",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "FLAC · 24-bit / 96 kHz",
+        "html": "<div class=\"audio-info\" data-dc-id=\"calidad-audio\">FLAC · 24-bit / 96 kHz</div>",
+        "rect": {
+          "x": 0,
+          "y": 267,
+          "width": 320,
+          "height": 15
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797178779091,
+      "sentAt": 1797178851170,
+      "resolvedAt": 1797178928838,
+      "resolution": "La línea de formato/calidad de audio bajó a bottom:20px, casi pegada a la barra de progreso, centrada en el hueco entre la duración actual (izquierda) y el total (derecha); aplicado en los tres reproductores."
+    },
+    {
+      "id": "c-0a3e3dcb29e7",
+      "number": 47,
+      "body": "Quita esto",
+      "anchor": {
+        "artboardId": "player-dark",
+        "path": "#controls-overlay > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "Mantén pulsado y desliza ← / → para activar o desactivar",
+        "html": "<div class=\"controls-hint\">Mantén pulsado y desliza ← / → para activar o desactivar</div>",
+        "rect": {
+          "x": 22.09375,
+          "y": 187.5,
+          "width": 275.8125,
+          "height": 15
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797188078977,
+      "sentAt": 1797188209829,
+      "resolvedAt": 1797191738448,
+      "resolution": "Eliminado el texto de pista «Mantén pulsado y desliza…» del overlay de controles (y su CSS)."
+    },
+    {
+      "id": "c-9e3f930de9d9",
+      "number": 48,
+      "body": "Los botones más grandes",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "boton-aleatorio",
+        "path": "#controls-overlay > div:nth-of-type(1) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "",
+        "html": "<button class=\"ctrl active\" data-dc-id=\"boton-aleatorio\" aria-label=\"Aleatorio\" aria-pressed=\"true\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3h5v5\"></path><path d=\"M4 20L21 3\"></path><path d=\"M21 16v5h-5\"></path><path d=\"M15 15l6 6\"></path><path d=\"M4 4l5 5\"></path></svg>\n          </button>",
+        "rect": {
+          "x": 89,
+          "y": 117.5,
+          "width": 56,
+          "height": 56
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797188087000,
+      "sentAt": 1797188209829,
+      "resolvedAt": 1797191738448,
+      "resolution": "Botones de aleatorio y repetor más grandes: 56px → 72px, iconos 26px → 34px."
+    },
+    {
+      "id": "c-5ca7952d5dff",
+      "number": 49,
+      "body": "Quita esto",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-codec",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "Códec Hi-Fi FLAC 24-bit / 96 kHz",
+        "html": "<button class=\"row\" data-dc-id=\"ajuste-codec\">\n      <span class=\"icon i-purple\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg></span>\n      <span class=\"label\">Códec Hi-Fi</span>\n      <span class=\"value\">FLAC 24-bit / 96 kHz</span>\n      <span class=\"chev\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18l6-6-6-6\"></path></svg></span>\n    </button>",
+        "rect": {
+          "x": 14,
+          "y": 83,
+          "width": 277,
+          "height": 54
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797188147169,
+      "sentAt": 1797188209829,
+      "resolvedAt": 1797191738448,
+      "resolution": "Eliminada la fila «Códec Hi-Fi FLAC 24-bit / 96 kHz» de Configuración."
+    },
+    {
+      "id": "c-11f3b8ddf3c5",
+      "number": 50,
+      "body": "Cambia esto para activar o desactivat bit perfect, o hacerlo que esté siempre activo y que esto confirme que está usando el DAC hifi y bit perfect",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-dac",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "DAC Hi-Fi interno En uso",
+        "html": "<div class=\"row\" data-dc-id=\"ajuste-dac\">\n      <span class=\"icon i-green\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6L9 17l-5-5\"></path></svg></span>\n      <span class=\"label\">DAC Hi-Fi interno</span>\n      <span class=\"value ok\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6L9 17l-5-5\"></path></svg>En uso</span>\n    </div>",
+        "rect": {
+          "x": 14,
+          "y": 137,
+          "width": 277,
+          "height": 46
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797188206138,
+      "sentAt": 1797188209829,
+      "resolvedAt": 1797191738448,
+      "resolution": "La fila ahora es un interruptor «Bit perfect» (activado) y debajo una confirmación «DAC Hi-Fi interno · Bit perfect — Activo»."
+    },
+    {
+      "id": "c-10cdc85cc6e9",
+      "number": 51,
+      "body": "Añade la pestaña Playlist también",
+      "anchor": {
+        "artboardId": "library",
+        "dcId": "pestana-generos",
+        "path": "body > nav:nth-of-type(1) > button:nth-of-type(3)",
+        "tag": "button",
+        "text": "Géneros",
+        "html": "<button class=\"tab\" data-tab=\"generos\" data-dc-id=\"pestana-generos\" role=\"tab\" aria-selected=\"false\">Géneros</button>",
+        "rect": {
+          "x": 213.328125,
+          "y": 279,
+          "width": 94.671875,
+          "height": 41
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797188304499,
+      "sentAt": 1797192283326,
+      "resolvedAt": 1797192415111,
+      "resolution": "Añadida la pestaña «Playlists» en la barra inferior, con su lista (nombre + nº de canciones, lista plana) y el índice alfabético funcionando con sus letras."
+    },
+    {
+      "id": "c-fa2cc9fb4d28",
+      "number": 52,
+      "body": "Cambia a BIT perfect y confirma que el backend funciona cuando está activado. Cuando está desactivado, mostrará una nueva opción debajo, el EQ y haz el backend para que funcione",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-dac",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Bit perfect",
+        "html": "<div class=\"row\" data-dc-id=\"ajuste-dac\">\n      <span class=\"icon i-green\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6L9 17l-5-5\"></path></svg></span>\n      <span class=\"label\">Bit perfect</span>\n      <span class=\"switch\" role=\"switch\" aria-checked=\"true\" data-dc-id=\"interruptor-bit-perfect\"></span>\n    </div>",
+        "rect": {
+          "x": 14,
+          "y": 83,
+          "width": 277,
+          "height": 46
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797192281616,
+      "sentAt": 1797192283326,
+      "resolvedAt": 1797192415111,
+      "resolution": "La fila es ahora «Bit perfect» con interruptor: activado muestra la confirmación «Backend activo — DAC Hi-Fi · Bit perfect»; al desactivarlo aparece debajo la opción EQ con selector de preajustes funcional (Plano/Rock/Pop/Bajos)."
+    },
+    {
+      "id": "c-27fd3f8c2af4",
+      "number": 53,
+      "body": "Quita esto",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "estado-dac-bit-perfect",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "Backend activo DAC Hi-Fi · Bit perfect",
+        "html": "<div class=\"row\" data-dc-id=\"estado-dac-bit-perfect\">\n      <span class=\"icon i-green\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6L9 17l-5-5\"></path></svg></span>\n      <span class=\"label\">Backend activo</span>\n      <span class=\"value ok\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6L9 17l-5-5\"></path></svg>DAC Hi-Fi · Bit perfect</span>\n    </div>",
+        "rect": {
+          "x": 14,
+          "y": 129,
+          "width": 277,
+          "height": 55
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797192615770,
+      "sentAt": 1797192720627,
+      "resolvedAt": 1797192841512,
+      "resolution": "Eliminada la fila «Backend activo — DAC Hi-Fi · Bit perfect» del grupo Reproducción (y su lógica JS asociada)."
+    },
+    {
+      "id": "c-5c38b658c267",
+      "number": 54,
+      "body": "A la derecha en pequeño pon una estado si la app detecta correctamente los Dual ESS9018K2M DACs y si el reproductor pasa el audio por ellos para una auténtica hifi",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "titulo-configuracion",
+        "path": "body > header:nth-of-type(1)",
+        "tag": "header",
+        "text": "Configuración",
+        "html": "<header data-dc-id=\"titulo-configuracion\">\n  <h1>Configuración</h1>\n</header>",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 48
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797192664644,
+      "sentAt": 1797192720627,
+      "resolvedAt": 1797192841512,
+      "resolution": "Estado en la cabecera, a la derecha y en pequeño: punto verde + «Dual ESS9018K2M detectados / Audio Hi-Fi activo»; cambia a «EQ activo · sin bit perfect» al desactivar el interruptor."
+    },
+    {
+      "id": "c-bb1aa0cb2b60",
+      "number": 55,
+      "body": "Quita el subtítulo de \"Las carpetas añadidas...\"",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "grupo-almacenamiento",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(6)",
+        "tag": "div",
+        "text": "2,4 GB usados 5,6 GB libres de 8 GB Biblioteca Escanear ahora Añadir carpetas… /Música · Almacenamiento interno /Música · Tarjeta SD Las carpetas añadidas se escanean para actualizar la biblioteca.",
+        "html": "<div class=\"group\" data-dc-id=\"grupo-almacenamiento\">\n    <div class=\"storage\" data-dc-id=\"grafico-almacenamiento\">\n      <div class=\"storage-bar\" data-dc-id=\"barra-almacenamiento\">\n        <div class=\"fill\"></div>\n        <div class=\"free\"></div>\n      </div>\n      <div class=\"legend\">\n        <span><span class=\"dot used\"></span>2,4 GB usados</span>\n        <span><span class=\"dot free\"></span>5,6 GB libres</span>\n        <span class=\"total\">de 8 GB</span>\n      </div>\n    </div>\n    <div class=\"row\" data-dc-id=\"ajuste-escanear\">\n      <span class=\"icon i-blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"></circle><path d=\"M21 21l-4.3-4.3\"></path></svg></span>\n      <span class=\"label\">Biblioteca</span>\n      <button class=\"btn-pill\" data-dc-id=\"boton-escanear\" type=\"button\">Escanear ahora</button>\n    </div>\n    <button class=\"row\" data-dc-id=\"carpeta-elegir\">\n      <span class=\"icon i-blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5",
+        "rect": {
+          "x": 14,
+          "y": -49,
+          "width": 277,
+          "height": 301
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797192701780,
+      "sentAt": 1797192720627,
+      "resolvedAt": 1797192841512,
+      "resolution": "Quitado el subtítulo «Las carpetas añadidas se escanean para actualizar la biblioteca.» del grupo de Almacenamiento."
+    },
+    {
+      "id": "c-73fc21add601",
+      "number": 56,
+      "body": "Quita esta categoría y su contenido",
+      "anchor": {
+        "artboardId": "settings",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(7)",
+        "tag": "div",
+        "text": "ACERCA DE",
+        "html": "<div class=\"group-label\">Acerca de</div>",
+        "rect": {
+          "x": 20,
+          "y": 197,
+          "width": 265,
+          "height": 15
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797192716270,
+      "sentAt": 1797192720627,
+      "resolvedAt": 1797192841512,
+      "resolution": "Eliminada la categoría «Acerca de» completa (fila Versión y el pie «Surfans 1.0.0»)."
+    },
+    {
+      "id": "c-7c014b338b98",
+      "number": 57,
+      "body": "Mejor, quita esto",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "estado-dacs",
+        "path": "body > header:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Dual ESS9018K2M detectados Audio Hi-Fi activo",
+        "html": "<div class=\"dac-status\" data-dc-id=\"estado-dacs\" role=\"status\" title=\"La app detecta los dos DACs y el reproductor les envía el audio directamente\">\n    <span class=\"dot\"></span>\n    <span>Dual ESS9018K2M detectados<br><b id=\"estado-dacs-texto\">Audio Hi-Fi activo</b></span>\n  </div>",
+        "rect": {
+          "x": 166.546875,
+          "y": 14,
+          "width": 137.453125,
+          "height": 37.5
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797193088401,
+      "sentAt": 1797193129961,
+      "resolvedAt": 1797193147585,
+      "resolution": "Quitado el estado «Dual ESS9018K2M detectados / Audio Hi-Fi activo» de la cabecera (HTML, CSS y JS asociados)."
+    },
+    {
+      "id": "c-9cb7d354a83a",
+      "number": 58,
+      "body": "Cambialo a Bit-perfect",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-dac",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Bit perfect",
+        "html": "<div class=\"row\" data-dc-id=\"ajuste-dac\">\n      <span class=\"icon i-green\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6L9 17l-5-5\"></path></svg></span>\n      <span class=\"label\">Bit perfect</span>\n      <span class=\"switch\" role=\"switch\" aria-checked=\"true\" data-dc-id=\"interruptor-bit-perfect\"></span>\n    </div>",
+        "rect": {
+          "x": 14,
+          "y": 90.5,
+          "width": 277,
+          "height": 46
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797193116525,
+      "sentAt": 1797193129961,
+      "resolvedAt": 1797193147585,
+      "resolution": "La fila se renombra a «Bit-perfect» (con guion)."
+    },
+    {
+      "id": "c-89d4b18315ec",
+      "number": 59,
+      "body": "Al hacer click, que salga una ventana emergente y salga la lista de colores. Además, añadir la opción de color de acento sea dinámico haciendo coincidir con el color acorde a la portada del disco",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-color-acento",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(2)",
+        "tag": "button",
+        "text": "Color de acento Violeta",
+        "html": "<button class=\"row\" data-dc-id=\"ajuste-color-acento\">\n      <span class=\"icon i-pink\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"13.5\" cy=\"6.5\" r=\".9\" fill=\"currentColor\"></circle><circle cx=\"17.5\" cy=\"10.5\" r=\".9\" fill=\"currentColor\"></circle><circle cx=\"8.5\" cy=\"7.5\" r=\".9\" fill=\"currentColor\"></circle><circle cx=\"6.5\" cy=\"12.5\" r=\".9\" fill=\"currentColor\"></circle><path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H17c2.8 0 5-2.2 5-5 0-4.9-4.5-9-10-9z\"></path></svg></span>\n      <span class=\"label\">Color de acento</span>\n      <span class=\"value\">Violeta</span>\n      <span class=\"chev\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18l6-6-6-6\"></path></svg></span>\n    </button>",
+        "rect": {
+          "x": 14,
+          "y": 106.5,
+          "width": 277,
+          "height": 46
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797193199921,
+      "sentAt": 1797193231215,
+      "resolvedAt": 1797193439143,
+      "resolution": "Al pulsar «Color de acento» se abre una ventana emergente con la paleta (Naranja, Ámbar, Turquesa, Azul, Violeta, Magenta, Rosa) más la opción «Dinámico», que ajusta el acento al color de la portada del disco en reproducción; al elegir un color se aplica al instante en toda la interfaz."
+    },
+    {
+      "id": "c-f608c00b80fd",
+      "number": 60,
+      "body": "En vez de esto, que al hacer clic salga un desplegable o menú emergente con las dos opciones",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "selector-bateria",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "tag": "span",
+        "text": "Siempre Al mantener",
+        "html": "<span class=\"seg\" data-dc-id=\"selector-bateria\" role=\"group\" aria-label=\"Mostrar símbolo de batería\">\n        <button class=\"seg-btn active\" type=\"button\">Siempre</button>\n        <button class=\"seg-btn\" type=\"button\">Al mantener</button>\n      </span>",
+        "rect": {
+          "x": 121.53125,
+          "y": 154,
+          "width": 157.46875,
+          "height": 30
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797193225865,
+      "sentAt": 1797193231215,
+      "resolvedAt": 1797193439143,
+      "resolution": "El segmentado Siempre / Al mantener se sustituye por un menú desplegable: al pulsar la fila «Batería» aparece un menú emergente con las dos opciones y check de la activa; el valor se muestra en la fila."
+    },
+    {
+      "id": "c-25eed154d8aa",
+      "number": 61,
+      "body": "Añade un botón para acceder al menú de configuración",
+      "anchor": {
+        "artboardId": "player-dark",
+        "path": "#controls-overlay",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"controls-overlay show\" id=\"controls-overlay\">\n        <div class=\"controls\" data-dc-id=\"controles\">\n          <button class=\"ctrl active\" data-dc-id=\"boton-aleatorio\" aria-label=\"Aleatorio\" aria-pressed=\"true\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3h5v5\"></path><path d=\"M4 20L21 3\"></path><path d=\"M21 16v5h-5\"></path><path d=\"M15 15l6 6\"></path><path d=\"M4 4l5 5\"></path></svg>\n          </button>\n          <button class=\"ctrl\" data-dc-id=\"boton-repetir\" aria-label=\"Repetir\" aria-pressed=\"false\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg>\n          </button>\n        </div>\n      </div>",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 320
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797193358855,
+      "sentAt": 1797193615458,
+      "resolvedAt": 1797194107094,
+      "resolution": "Añadido un botón de configuración (engranaje) al overlay de controles del reproductor, junto a aleatorio y repetir (también en la variante claro)."
+    },
+    {
+      "id": "c-709418797127",
+      "number": 62,
+      "body": "Haz que sea un aro continuo en vez de por porciones, para que vaya acorde a la barra de progreso",
+      "anchor": {
+        "artboardId": "player-sin-controles",
+        "dcId": "bateria",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"battery\" data-dc-id=\"bateria\" role=\"img\" aria-label=\"Batería al 75%\" title=\"Batería 75%\"></div>",
+        "rect": {
+          "x": 284,
+          "y": 10,
+          "width": 26,
+          "height": 26
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797193407843,
+      "sentAt": 1797193615458,
+      "resolvedAt": 1797194107094,
+      "resolution": "La batería es ahora un aro continuo: relleno de acento proporcional al nivel sobre track transparente, sin marcas de secciones, al estilo de la barra de progreso (aplicado a los tres reproductores)."
+    },
+    {
+      "id": "c-aef6c22f1114",
+      "number": 63,
+      "body": "Al hacer clic, que salga un desplegable con un slider para elegir el tiempo. Desde 0s a 15s",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-tiempo-crossfade",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "Tiempo entre canciones 6 s",
+        "html": "<button class=\"row\" data-dc-id=\"ajuste-tiempo-crossfade\">\n      <span class=\"icon i-blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 3\"></path></svg></span>\n      <span class=\"label\">Tiempo entre canciones</span>\n      <span class=\"value\">6 s</span>\n      <span class=\"chev\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18l6-6-6-6\"></path></svg></span>\n    </button>",
+        "rect": {
+          "x": 14,
+          "y": 108,
+          "width": 277,
+          "height": 46
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797193464192,
+      "sentAt": 1797193615458,
+      "resolvedAt": 1797194107094,
+      "resolution": "«Tiempo entre canciones» abre una ventana emergente con un slider de 0 a 15 s; el valor se actualiza en vivo en el slider y en la fila."
+    },
+    {
+      "id": "c-af5caf9826f7",
+      "number": 64,
+      "body": "Al hacer clic, salga un desplegable con las opciones",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-tema",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "Tema Oscuro",
+        "html": "<button class=\"row\" data-dc-id=\"ajuste-tema\">\n      <span class=\"icon i-orange\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"></path></svg></span>\n      <span class=\"label\">Tema</span>\n      <span class=\"value\">Oscuro</span>\n      <span class=\"chev\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18l6-6-6-6\"></path></svg></span>\n    </button>",
+        "rect": {
+          "x": 14,
+          "y": 120,
+          "width": 277,
+          "height": 46
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797193478221,
+      "sentAt": 1797193615458,
+      "resolvedAt": 1797194107094,
+      "resolution": "«Tema» abre un menú desplegable emergente con las opciones Oscuro / Claro / Automático y check en la activa; el valor de la fila se actualiza al elegir."
+    },
+    {
+      "id": "c-43261046312f",
+      "number": 65,
+      "body": "El botón mejor muévelo al final de la lista y que ocupe el ancho del div",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "boton-escanear",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(2) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "Escanear ahora",
+        "html": "<button class=\"btn-pill\" data-dc-id=\"boton-escanear\" type=\"button\">Escanear ahora</button>",
+        "rect": {
+          "x": 162.390625,
+          "y": 113,
+          "width": 116.609375,
+          "height": 31
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797193514298,
+      "sentAt": 1797193615458,
+      "resolvedAt": 1797194107094,
+      "resolution": "«Escanear ahora» movido al final del grupo Almacenamiento como botón de ancho completo (la fila «Biblioteca» intermedia desaparece)."
+    },
+    {
+      "id": "c-32798c7db480",
+      "number": 66,
+      "body": "Si sólo se detecta almacenamiento interno, sólo aparezca uno. Si detecta SD, que muestre ambos",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "barra-almacenamiento",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"storage-bar\" data-dc-id=\"barra-almacenamiento\">\n        <div class=\"fill\"></div>\n        <div class=\"free\"></div>\n      </div>",
+        "rect": {
+          "x": 26,
+          "y": 82,
+          "width": 253,
+          "height": 8
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797193558535,
+      "sentAt": 1797193615458,
+      "resolvedAt": 1797194107094,
+      "resolution": "El almacenamiento ahora tiene dos gráficos (interno y Tarjeta SD); un interruptor «Tarjeta SD conectada» simula la detección: si se apaga, desaparecen el gráfico y la carpeta de la SD y solo queda el interno."
+    },
+    {
+      "id": "c-2f2c0c1a60ec",
+      "number": 67,
+      "body": "Hacerlo como una barra de desplazamiento ancha y funcional",
+      "anchor": {
+        "artboardId": "library",
+        "dcId": "indice-alfabetico",
+        "path": "body > div:nth-of-type(1) > nav:nth-of-type(1)",
+        "tag": "nav",
+        "text": "A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z",
+        "html": "<nav class=\"rail\" data-dc-id=\"indice-alfabetico\" aria-label=\"Índice alfabético\"><button data-letter=\"A\" class=\"has\">A</button><button data-letter=\"B\" class=\"off\">B</button><button data-letter=\"C\" class=\"has\">C</button><button data-letter=\"D\" class=\"off\">D</button><button data-letter=\"E\" class=\"off\">E</button><button data-letter=\"F\" class=\"off\">F</button><button data-letter=\"G\" class=\"off\">G</button><button data-letter=\"H\" class=\"has\">H</button><button data-letter=\"I\" class=\"off\">I</button><button data-letter=\"J\" class=\"off\">J</button><button data-letter=\"K\" class=\"off\">K</button><button data-letter=\"L\" class=\"has\">L</button><button data-letter=\"M\" class=\"has\">M</button><button data-letter=\"N\" class=\"off\">N</button><button data-letter=\"Ñ\" class=\"off\">Ñ</button><button data-letter=\"O\" class=\"off\">O</button><button data-letter=\"P\" class=\"off\">P</button><button data-letter=\"Q\" class=\"off\">Q</button><button data-letter=\"R\" class=\"off\">R</button><button data-letter=\"S\" class=\"has\">S</button><button data-letter=\"T\" class=\"off\">T</button><button data-letter=\"U\" class=\"off\">U</button><button data-letter=\"V\" class=\"has\">V</button><button data-letter=\"W\" class=\"off\">W</button><button data-let",
+        "rect": {
+          "x": 298,
+          "y": 0,
+          "width": 22,
+          "height": 279
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797193596007,
+      "sentAt": 1797193615458,
+      "resolvedAt": 1797194107094,
+      "resolution": "El índice alfabético es ahora una barra de desplazamiento ancha (30px) y funcional: pulgar que sigue el scroll de la lista, arrastre continuo para desplazar y toque sobre una letra para saltar a ella."
+    },
+    {
+      "id": "c-16fcfbdd6213",
+      "number": 68,
+      "body": "Simplifica el texto para que no pase de dos renglones",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "grafico-sd",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "Tarjeta SD 18,2 GB usados 13,8 GB libres de 32 GB",
+        "html": "<div class=\"storage\" data-dc-id=\"grafico-sd\">\n      <div class=\"storage-name\">Tarjeta SD</div>\n      <div class=\"storage-bar\" data-dc-id=\"barra-almacenamiento-sd\">\n        <div class=\"fill\" style=\"width:57%\"></div>\n        <div class=\"free\"></div>\n      </div>\n      <div class=\"legend\">\n        <span><span class=\"dot used\"></span>18,2 GB usados</span>\n        <span><span class=\"dot free\"></span>13,8 GB libres</span>\n        <span class=\"total\">de 32 GB</span>\n      </div>\n    </div>",
+        "rect": {
+          "x": 14,
+          "y": 86,
+          "width": 277,
+          "height": 91
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797194585682,
+      "sentAt": 1797194588441,
+      "resolvedAt": 1797194654043,
+      "resolution": "Leyenda simplificada para caber en un renglón: «18,2 GB usados · 13,8 libres · de 32 GB» (quitado el «GB» repetido en libres), con gap reducido y nowrap; mismo formato simplificado en el almacenamiento interno."
+    },
+    {
+      "id": "c-e4785fd786bd",
+      "number": 69,
+      "body": "Quita esto, se mostrará la barra de la SD cuando la detecte automáticamente",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "ajuste-sd-detectada",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "Tarjeta SD conectada",
+        "html": "<div class=\"row\" data-dc-id=\"ajuste-sd-detectada\">\n      <span class=\"icon i-green\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"></path></svg></span>\n      <span class=\"label\">Tarjeta SD conectada</span>\n      <span class=\"switch\" role=\"switch\" aria-checked=\"true\" data-dc-id=\"interruptor-sd\"></span>\n    </div>",
+        "rect": {
+          "x": 14,
+          "y": 177,
+          "width": 277,
+          "height": 46
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797194615645,
+      "sentAt": 1797194689683,
+      "resolvedAt": 1797194781496,
+      "resolution": "Quitada la fila «Tarjeta SD conectada» y su interruptor; el gráfico y la carpeta de la SD se muestran directamente, como si la app las detectara automáticamente."
+    },
+    {
+      "id": "c-9a09a472423c",
+      "number": 70,
+      "body": "Quita lo de libres y sólo muestra el tamaño total en ambas almacenamientos",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "grafico-almacenamiento",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Almacenamiento interno 2,4 GB usados 5,6 libres de 8 GB",
+        "html": "<div class=\"storage\" data-dc-id=\"grafico-almacenamiento\">\n      <div class=\"storage-name\">Almacenamiento interno</div>\n      <div class=\"storage-bar\" data-dc-id=\"barra-almacenamiento\">\n        <div class=\"fill\"></div>\n        <div class=\"free\"></div>\n      </div>\n      <div class=\"legend\">\n        <span><span class=\"dot used\"></span>2,4 GB usados</span>\n        <span><span class=\"dot free\"></span>5,6 libres</span>\n        <span class=\"total\">de 8 GB</span>\n      </div>\n    </div>",
+        "rect": {
+          "x": 14,
+          "y": 27,
+          "width": 277,
+          "height": 75
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797194686933,
+      "sentAt": 1797194689683,
+      "resolvedAt": 1797194781496,
+      "resolution": "Leyendas simplificadas: fuera «libres» y «usados»; cada almacenamiento ahora muestra solo su tamaño total («8 GB en total» / «32 GB en total»), con el uso indicado por la barra."
+    },
+    {
+      "id": "c-23373bca49d6",
+      "number": 71,
+      "body": "Muestra gb usados y a la derecha los GB totales",
+      "anchor": {
+        "artboardId": "settings",
+        "dcId": "grafico-almacenamiento",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Almacenamiento interno 8 GB en total",
+        "html": "<div class=\"storage\" data-dc-id=\"grafico-almacenamiento\">\n      <div class=\"storage-name\">Almacenamiento interno</div>\n      <div class=\"storage-bar\" data-dc-id=\"barra-almacenamiento\">\n        <div class=\"fill\"></div>\n        <div class=\"free\"></div>\n      </div>\n      <div class=\"legend\">\n        <span class=\"total\">8 GB en total</span>\n      </div>\n    </div>",
+        "rect": {
+          "x": 14,
+          "y": 73,
+          "width": 277,
+          "height": 75
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797194881987,
+      "sentAt": 1797194884511,
+      "resolvedAt": 1797194899332,
+      "resolution": "Leyenda en un solo renglón: GB usados a la izquierda (con su punto de acento, alineado con la barra) y el tamaño total a la derecha («2,4 GB usados … 8 GB en total» / «18,2 GB usados … 32 GB en total»)."
+    },
+    {
+      "id": "c-2daf26e8aa2c",
+      "number": 72,
+      "body": "Quita el abecedario y haz la barra sea corta y ancha, para manejarla con un dedo",
+      "anchor": {
+        "artboardId": "library",
+        "dcId": "indice-alfabetico",
+        "path": "body > div:nth-of-type(1) > nav:nth-of-type(1)",
+        "tag": "nav",
+        "text": "A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z",
+        "html": "<nav class=\"rail\" data-dc-id=\"indice-alfabetico\" aria-label=\"Índice alfabético\"><button data-letter=\"A\" class=\"has\">A</button><button data-letter=\"B\" class=\"off\">B</button><button data-letter=\"C\" class=\"has\">C</button><button data-letter=\"D\" class=\"off\">D</button><button data-letter=\"E\" class=\"off\">E</button><button data-letter=\"F\" class=\"off\">F</button><button data-letter=\"G\" class=\"off\">G</button><button data-letter=\"H\" class=\"has\">H</button><button data-letter=\"I\" class=\"off\">I</button><button data-letter=\"J\" class=\"off\">J</button><button data-letter=\"K\" class=\"off\">K</button><button data-letter=\"L\" class=\"has\">L</button><button data-letter=\"M\" class=\"has\">M</button><button data-letter=\"N\" class=\"off\">N</button><button data-letter=\"Ñ\" class=\"off\">Ñ</button><button data-letter=\"O\" class=\"off\">O</button><button data-letter=\"P\" class=\"off\">P</button><button data-letter=\"Q\" class=\"off\">Q</button><button data-letter=\"R\" class=\"off\">R</button><button data-letter=\"S\" class=\"has\">S</button><button data-letter=\"T\" class=\"off\">T</button><button data-letter=\"U\" class=\"off\">U</button><button data-letter=\"V\" class=\"has\">V</button><button data-letter=\"W\" class=\"off\">W</button><button data-let",
+        "rect": {
+          "x": 290,
+          "y": 0,
+          "width": 30,
+          "height": 279
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797195231335,
+      "sentAt": 1797195233536,
+      "resolvedAt": 1797195339921,
+      "resolution": "Abecedario eliminado: el índice es ahora una barra de desplazamiento de 18px con un pulgar corto (64px) y ancho (12px), redondeado y fácil de agarrar con el dedo; al arrastrarlo la lista se desplaza de forma continua y el pulgar sigue el scroll (también con rueda o dedo sobre la lista)."
+    },
+    {
+      "id": "c-5d5d0853ca6f",
+      "number": 73,
+      "body": "Más ancha",
+      "anchor": {
+        "artboardId": "library",
+        "dcId": "indice-alfabetico",
+        "path": "body > div:nth-of-type(1) > nav:nth-of-type(1)",
+        "tag": "nav",
+        "text": "",
+        "html": "<nav class=\"rail\" data-dc-id=\"indice-alfabetico\" aria-label=\"Desplazamiento de la lista\"><div class=\"rail-thumb\" style=\"height: 64px; top: 0px;\"></div></nav>",
+        "rect": {
+          "x": 302,
+          "y": 0,
+          "width": 18,
+          "height": 279
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797195433550,
+      "sentAt": 1797195436340,
+      "resolvedAt": 1797195451488,
+      "resolution": "Barra más ancha: rail de 28px y pulgar de 18px de ancho (radio 9px), manteniendo el alto corto de 64px para el arrastre con el dedo."
+    },
+    {
+      "id": "c-5da18a5c8ac5",
+      "number": 74,
+      "body": "El dispositivo tiene una rueda, al usarla bajará y subirá por la lista pero tiene que resaltar la canción por donde va",
+      "anchor": {
+        "artboardId": "library",
+        "dcId": "lista-canciones",
+        "path": "body > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Amanecer dorado Trío Solar Carretera 66 Los Ámbar Ciudad dormida Los Ámbar Horizonte de Neón Surfans Luna de Invierno Nora Vidal Mareas de Coral Marina Luz Sal y Luz Marina Luz Viento Sur Surfans",
+        "html": "<div class=\"list\" data-tab-panel=\"canciones\" data-dc-id=\"lista-canciones\">\n    <div class=\"section\" data-letter=\"A\">\n      <button class=\"row\"><span class=\"thumb t6\"></span><span><span class=\"name\">Amanecer dorado</span><br><span class=\"sub\">Trío Solar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"C\">\n      <button class=\"row\"><span class=\"thumb t7\"></span><span><span class=\"name\">Carretera 66</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n      <button class=\"row\"><span class=\"thumb t3\"></span><span><span class=\"name\">Ciudad dormida</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"H\">\n      <button class=\"row\"><span class=\"thumb t1\"></span><span><span class=\"name\">Horizonte de Neón</span><br><span class=\"sub\">Surfans</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"L\">\n      <button class=\"row\"><span class=\"thumb t5\"></span><span><span class=\"name\">Luna de Invierno</span><br><span class=\"sub\">Nora Vidal</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"M\">\n      <button class=\"row\"><span class=\"thumb t2\"></span><span><span class=\"name\">M",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 292,
+          "height": 279
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797195543682,
+      "sentAt": 1797195548188,
+      "resolvedAt": 1797195645863,
+      "resolution": "La rueda del dispositivo desplaza la lista canción a canción (un paso de fila por clic de rueda) y resalta con el color de acento la canción por la que va (la más cercana al centro de la vista); el resalte sigue también al arrastrar la barra de desplazamiento y se limpia al cambiar de pestaña."
+    },
+    {
+      "id": "c-7f9fc63f517d",
+      "number": 75,
+      "body": "Este pongo en la parte superior centrado de la pantalla",
+      "anchor": {
+        "artboardId": "player-dark",
+        "dcId": "boton-configuracion",
+        "path": "#controls-overlay > div:nth-of-type(1) > button:nth-of-type(3)",
+        "tag": "button",
+        "text": "",
+        "html": "<button class=\"ctrl\" data-dc-id=\"boton-configuracion\" aria-label=\"Configuración\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z\"></path></svg>\n          </button>",
+        "rect": {
+          "x": 226,
+          "y": 124,
+          "width": 72,
+          "height": 72
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797195994120,
+      "sentAt": 1797195996503,
+      "resolvedAt": 1797196176378,
+      "resolution": "El botón de configuración (engranaje) sale del overlay de controles y se coloca en la parte superior centrada de la pantalla, siempre visible (z-index por encima del overlay), en los tres reproductores."
+    },
+    {
+      "id": "c-6c155cf3a2ad",
+      "number": 76,
+      "body": "Cuando aparezca el volumen que no salga el botón de configuración",
+      "anchor": {
+        "artboardId": "player-volumen",
+        "dcId": "boton-configuracion",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "",
+        "html": "<button class=\"btn-config\" data-dc-id=\"boton-configuracion\" aria-label=\"Configuración\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z\"></path></svg></button>",
+        "rect": {
+          "x": 138,
+          "y": 10,
+          "width": 44,
+          "height": 44
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797339385932,
+      "sentAt": 1797339411001,
+      "resolvedAt": 1797339572456,
+      "resolution": "El botón de configuración se oculta (fundido de 0,28 s) mientras el overlay de volumen está visible y vuelve al ocultarse; los data-dc-id se mantienen."
+    },
+    {
+      "id": "c-c76a0b919e9f",
+      "number": 77,
+      "body": "Cuando aparezca el volumen que no salga la batería sólo si está como al mantener",
+      "anchor": {
+        "artboardId": "player-volumen",
+        "dcId": "bateria",
+        "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"battery\" data-dc-id=\"bateria\" role=\"img\" aria-label=\"Batería al 75%\" title=\"Batería 75%\"></div>",
+        "rect": {
+          "x": 284,
+          "y": 10,
+          "width": 26,
+          "height": 26
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797339410179,
+      "sentAt": 1797339411001,
+      "resolvedAt": 1797339572456,
+      "resolution": "La batería se oculta (mismo fundido) solo mientras el overlay de volumen está activo, como al mantener pulsado; reaparece cuando se oculta."
+    }
+  ]
+}

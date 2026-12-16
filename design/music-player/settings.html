@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuración</title>
+<style>
+  :root{
+    --bg: #0b0b10;
+    --surface: #17171f;
+    --surface-2: #20202b;
+    --text: #ffffff;
+    --text-dim: rgba(255,255,255,.55);
+    --accent: #8b78ff;
+    --ok: #3fb97f;
+    --group-radius: 12px;
+    --row-height: 46px;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:320px; height:320px; overflow:hidden; }
+  body{
+    font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    display:flex; flex-direction:column;
+  }
+  header{ flex:none; padding: 14px 16px 4px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  header h1{ font-size:22px; font-weight:700; letter-spacing:-.02em; }
+
+  .scroll{ flex:1 1 auto; overflow-y:auto; padding: 2px 14px 20px; }
+
+  .group-label{
+    font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--text-dim);
+    margin: 12px 6px 6px;
+  }
+  .group{
+    background: var(--surface);
+    border-radius: var(--group-radius);
+    overflow:hidden;
+  }
+  .row{
+    width:100%;
+    display:flex; align-items:center; gap:10px;
+    min-height: var(--row-height);
+    padding: 8px 12px;
+    background:none; border:none; cursor:pointer;
+    text-align:left; font:inherit; color:inherit;
+  }
+  .row + .row, .row + .storage, .storage + .row{ border-top: 1px solid var(--surface-2); }
+  .row[hidden]{ display:none; }
+  .row:active{ background: var(--surface-2); }
+  .row .icon{
+    flex:none; width:26px; height:26px; border-radius:7px;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff;
+  }
+  .row .icon svg{ width:15px; height:15px; }
+  .i-purple{ background:#8b78ff; } .i-blue{ background:#4a9de8; }
+  .i-pink{ background:#e85d8a; } .i-green{ background:#3fb97f; }
+  .i-orange{ background:#e8934a; } .i-gray{ background:#5a5a68; }
+  .row .label{ flex:1; font-size:14px; }
+  .row .value{ font-size:13px; color: var(--text-dim); }
+  .row .value.ok{ color: var(--ok); display:flex; align-items:center; gap:5px; font-weight:600; }
+  .row .value.ok svg{ width:13px; height:13px; }
+  .row .chev{ flex:none; color: var(--text-dim); display:flex; }
+  .row .chev svg{ width:14px; height:14px; }
+
+  /* Botón de basura para quitar una carpeta de la lista */
+  .del{
+    flex:none; width:30px; height:30px; border-radius:8px;
+    background: rgba(255,107,107,.12); color:#ff6b6b;
+    border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .del svg{ width:15px; height:15px; }
+
+  /* Interruptor */
+  .switch{
+    flex:none; width:46px; height:28px; border-radius:14px;
+    background: var(--surface-2); border:none; cursor:pointer;
+    position:relative; transition: background .15s;
+  }
+  .switch::after{
+    content:""; position:absolute; top:3px; left:3px;
+    width:22px; height:22px; border-radius:50%;
+    background:#fff; transition:left .15s;
+    box-shadow: 0 1px 4px rgba(0,0,0,.4);
+  }
+  .switch[aria-checked="true"]{ background: var(--ok); }
+  .switch[aria-checked="true"]::after{ left:21px; }
+
+  /* Botón de acción y selector segmentado */
+  .btn-pill{
+    flex:none; border:none; cursor:pointer;
+    background:var(--accent); color:#fff;
+    font:inherit; font-size:13px; font-weight:600;
+    padding:7px 14px; border-radius:999px;
+  }
+  .seg{
+    flex:none; display:flex; gap:2px;
+    background:var(--surface-2); border-radius:8px; padding:2px;
+  }
+  .seg-btn{
+    border:none; background:none; cursor:pointer;
+    font:inherit; font-size:12px; font-weight:600;
+    color:var(--text-dim);
+    padding:5px 10px; border-radius:6px;
+  }
+  .seg-btn.active{ background:var(--accent); color:#fff; }
+
+  /* Ventanas emergentes: selector de color de acento y menú de batería */
+  .overlay{
+    position:fixed; inset:0; z-index:10;
+    background:rgba(0,0,0,.55);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .overlay[hidden]{ display:none; }
+  .sheet{
+    width:250px; max-height:270px; overflow-y:auto;
+    background:var(--surface); border:1px solid var(--surface-2);
+    border-radius:14px; padding:12px;
+    scrollbar-width:none;
+  }
+  .sheet::-webkit-scrollbar{ display:none; }
+  .sheet h2{ font-size:13px; font-weight:700; margin:2px 4px 10px; }
+  .colors{ display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+  .color-opt{
+    border:none; background:none; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:5px;
+    font:inherit; font-size:10px; color:var(--text-dim);
+    padding:0;
+  }
+  .color-opt .dot{
+    width:38px; height:38px; border-radius:50%;
+    border:2px solid transparent;
+  }
+  .color-opt.active .dot{ border-color:#fff; }
+  .color-opt.active{ color:var(--text); font-weight:600; }
+  .color-opt .dot.dinamico{
+    background:conic-gradient(#f7764a,#e6c229,#54cbc0,#4a9df7,#8b78ff,#c74ae0,#f74a76,#f7764a);
+    position:relative;
+  }
+  .color-opt .dot.dinamico::after{
+    content:""; position:absolute; inset:9px; border-radius:50%;
+    background:linear-gradient(135deg,#7b2d64,#f7764a);
+  }
+  .menu{ display:flex; flex-direction:column; gap:2px; }
+  .menu-opt{
+    border:none; background:none; cursor:pointer;
+    font:inherit; font-size:13px; color:var(--text);
+    text-align:left; padding:9px 10px; border-radius:8px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .menu-opt:active{ background:var(--surface-2); }
+  .menu-opt .check{ visibility:hidden; color:var(--accent); }
+  .menu-opt.active .check{ visibility:visible; }
+
+  /* Slider de tiempo de crossfade */
+  .slider-row{ display:flex; align-items:center; gap:12px; padding:4px 6px 8px; }
+  .slider-row input[type=range]{ flex:1; accent-color: var(--accent); }
+  .slider-val{ font-size:14px; font-weight:700; min-width:38px; text-align:right; }
+
+  /* Botón de acción a ancho completo (Escanear ahora) */
+  .btn-full{
+    display:block; width:calc(100% - 24px); margin:10px 12px 12px;
+    border:none; cursor:pointer;
+    background:var(--accent); color:#fff;
+    font:inherit; font-size:14px; font-weight:600;
+    padding:11px 0; border-radius:10px;
+  }
+  .storage[hidden], .row[hidden]{ display:none; }
+  .storage-name{
+    font-size:11px; font-weight:600; letter-spacing:.04em;
+    color:var(--text-dim); margin-bottom:6px;
+  }
+
+  /* Almacenamiento: gráfico de uso y espacio libre */
+  .storage{ padding: 12px 12px 10px; }
+  .storage-bar{
+    height:8px; border-radius:4px;
+    background: var(--surface-2); overflow:hidden;
+    display:flex;
+  }
+  .storage-bar .fill{ height:100%; width:30%; background: var(--accent); }
+  .storage-bar .free{ height:100%; flex:1; background: rgba(255,255,255,.08); }
+  .legend{
+    display:flex; align-items:center; gap:12px;
+    margin-top:8px; font-size:12px; color: var(--text-dim);
+    white-space:nowrap;
+  }
+  .legend .dot{
+    display:inline-block; width:8px; height:8px; border-radius:50%;
+    margin-right:6px; vertical-align:baseline;
+  }
+  .legend .dot.used{ background: var(--accent); }
+  .legend .dot.free{ background: rgba(255,255,255,.25); }
+  .legend .total{ margin-left:auto; }
+  .note{
+    padding: 8px 12px 10px;
+    font-size:12px; color: var(--text-dim);
+    border-top: 1px solid var(--surface-2);
+  }
+
+</style>
+</head>
+<body>
+
+<header data-dc-id="titulo-configuracion">
+  <h1>Configuración</h1>
+</header>
+
+<div class="scroll">
+
+  <div class="group-label">Reproducción</div>
+  <div class="group" data-dc-id="grupo-reproduccion">
+    <div class="row" data-dc-id="ajuste-dac">
+      <span class="icon i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+      <span class="label">Bit-perfect</span>
+      <span class="switch" role="switch" aria-checked="true" data-dc-id="interruptor-bit-perfect"></span>
+    </div>
+    <!-- Con Bit-perfect desactivado: aparece el ecualizador -->
+    <div class="row" data-dc-id="ajuste-eq" hidden>
+      <span class="icon i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span>
+      <span class="label">EQ</span>
+      <span class="seg" data-dc-id="selector-eq" role="group" aria-label="Preajustes del ecualizador">
+        <button class="seg-btn" type="button">Plano</button>
+        <button class="seg-btn" type="button">Rock</button>
+        <button class="seg-btn" type="button">Pop</button>
+        <button class="seg-btn" type="button">Bajos</button>
+      </span>
+    </div>
+    <div class="row" data-dc-id="ajuste-crossfade">
+      <span class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span>
+      <span class="label">Crossfade</span>
+      <span class="switch" role="switch" aria-checked="true" data-dc-id="interruptor-crossfade"></span>
+    </div>
+    <button class="row" data-dc-id="ajuste-tiempo-crossfade" id="btn-crossfade">
+      <span class="icon i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+      <span class="label">Tiempo entre canciones</span>
+      <span class="value" data-dc-id="valor-tiempo-crossfade">6 s</span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+    </button>
+  </div>
+
+  <div class="group-label">Apariencia</div>
+  <div class="group" data-dc-id="grupo-apariencia">
+    <button class="row" data-dc-id="ajuste-tema" id="btn-tema">
+      <span class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      <span class="label">Tema</span>
+      <span class="value" data-dc-id="valor-tema">Oscuro</span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+    </button>
+    <button class="row" data-dc-id="ajuste-color-acento" id="btn-color-acento">
+      <span class="icon i-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".9" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".9" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H17c2.8 0 5-2.2 5-5 0-4.9-4.5-9-10-9z"/></svg></span>
+      <span class="label">Color de acento</span>
+      <span class="value" data-dc-id="valor-color-acento">Violeta</span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+    </button>
+    <button class="row" data-dc-id="ajuste-bateria" id="btn-bateria">
+      <span class="icon i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/><rect x="5" y="10" width="7" height="4" rx="1" fill="currentColor" stroke="none"/></svg></span>
+      <span class="label">Batería</span>
+      <span class="value" data-dc-id="selector-bateria" data-valor="Siempre">Siempre</span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+    </button>
+    <div class="row" data-dc-id="ajuste-mostrar-calidad">
+      <span class="icon i-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+      <span class="label">Mostrar calidad de audio</span>
+      <span class="switch" role="switch" aria-checked="true" data-dc-id="interruptor-mostrar-calidad"></span>
+    </div>
+  </div>
+
+  <div class="group-label">Almacenamiento</div>
+  <div class="group" data-dc-id="grupo-almacenamiento">
+    <div class="storage" data-dc-id="grafico-almacenamiento">
+      <div class="storage-name">Almacenamiento interno</div>
+      <div class="storage-bar" data-dc-id="barra-almacenamiento">
+        <div class="fill"></div>
+        <div class="free"></div>
+      </div>
+      <div class="legend">
+        <span><span class="dot used"></span>2,4 GB usados</span>
+        <span class="total">8 GB en total</span>
+      </div>
+    </div>
+    <!-- Segundo almacenamiento: solo se muestra si se detecta tarjeta SD -->
+    <div class="storage" data-dc-id="grafico-sd">
+      <div class="storage-name">Tarjeta SD</div>
+      <div class="storage-bar" data-dc-id="barra-almacenamiento-sd">
+        <div class="fill" style="width:57%"></div>
+        <div class="free"></div>
+      </div>
+      <div class="legend">
+        <span><span class="dot used"></span>18,2 GB usados</span>
+        <span class="total">32 GB en total</span>
+      </div>
+    </div>
+    <button class="row" data-dc-id="carpeta-elegir">
+      <span class="icon i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 11v6M9 14h6"/></svg></span>
+      <span class="label">Añadir carpetas…</span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+    </button>
+    <div class="row" data-dc-id="carpeta-interna">
+      <span class="icon i-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+      <span class="label">/Música · Almacenamiento interno</span>
+      <button class="del" data-dc-id="interruptor-carpeta-interna" aria-label="Eliminar de la lista">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+      </button>
+    </div>
+    <div class="row" data-dc-id="carpeta-sd">
+      <span class="icon i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+      <span class="label">/Música · Tarjeta SD</span>
+      <button class="del" data-dc-id="interruptor-carpeta-sd" aria-label="Eliminar de la lista">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+      </button>
+    </div>
+    <button class="btn-full" data-dc-id="boton-escanear" type="button">Escanear ahora</button>
+  </div>
+</div>
+
+<!-- Ventana emergente: selector de color de acento -->
+<div class="overlay" data-dc-id="ventana-color-acento" hidden>
+  <div class="sheet">
+    <h2>Color de acento</h2>
+    <div class="colors" data-dc-id="lista-colores">
+      <button class="color-opt" data-color="#f7764a" data-nombre="Naranja"><span class="dot" style="background:#f7764a"></span>Naranja</button>
+      <button class="color-opt" data-color="#e6c229" data-nombre="Ámbar"><span class="dot" style="background:#e6c229"></span>Ámbar</button>
+      <button class="color-opt" data-color="#54cbc0" data-nombre="Turquesa"><span class="dot" style="background:#54cbc0"></span>Turquesa</button>
+      <button class="color-opt" data-color="#4a9df7" data-nombre="Azul"><span class="dot" style="background:#4a9df7"></span>Azul</button>
+      <button class="color-opt active" data-color="#8b78ff" data-nombre="Violeta"><span class="dot" style="background:#8b78ff"></span>Violeta</button>
+      <button class="color-opt" data-color="#c74ae0" data-nombre="Magenta"><span class="dot" style="background:#c74ae0"></span>Magenta</button>
+      <button class="color-opt" data-color="#f74a76" data-nombre="Rosa"><span class="dot" style="background:#f74a76"></span>Rosa</button>
+      <button class="color-opt" data-color="dinamico" data-nombre="Dinámico" title="Se adapta al color dominante de la portada del disco en reproducción"><span class="dot dinámico"></span>Dinámico</button>
+    </div>
+  </div>
+</div>
+
+<!-- Menú emergente: símbolo de batería -->
+<div class="overlay" data-dc-id="menu-bateria" hidden>
+  <div class="sheet">
+    <h2>Mostrar símbolo de batería</h2>
+    <div class="menu">
+      <button class="menu-opt active" data-valor="Siempre">Siempre<svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></button>
+      <button class="menu-opt" data-valor="Al mantener">Al mantener<svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- Ventana emergente: tiempo de crossfade -->
+<div class="overlay" data-dc-id="ventana-crossfade" hidden>
+  <div class="sheet">
+    <h2>Tiempo entre canciones</h2>
+    <div class="slider-row">
+      <input type="range" min="0" max="15" step="1" value="6" data-dc-id="slider-crossfade" aria-label="Tiempo entre canciones en segundos">
+      <span class="slider-val" data-dc-id="valor-crossfade">6 s</span>
+    </div>
+  </div>
+</div>
+
+<!-- Menú emergente: tema -->
+<div class="overlay" data-dc-id="ventana-tema" hidden>
+  <div class="sheet">
+    <h2>Tema</h2>
+    <div class="menu">
+      <button class="menu-opt active" data-valor="Oscuro">Oscuro<svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></button>
+      <button class="menu-opt" data-valor="Claro">Claro<svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></button>
+      <button class="menu-opt" data-valor="Automático">Automático<svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Interruptores conmutables
+  document.querySelectorAll('.switch').forEach(function(sw){
+    sw.addEventListener('click', function(e){
+      e.stopPropagation();
+      sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+    });
+  });
+  // Selectores segmentados (p. ej. símbolo de batería: siempre / al mantener pulsado)
+  document.querySelectorAll('.seg').forEach(function(seg){
+    seg.querySelectorAll('.seg-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        seg.querySelectorAll('.seg-btn').forEach(function(x){ x.classList.remove('active'); });
+        b.classList.add('active');
+      });
+    });
+  });
+  // Bit-perfect: al desactivarlo aparece el EQ, que funciona como selector de preajustes
+  var bp = document.querySelector('[data-dc-id="interruptor-bit-perfect"]');
+  var filaEq = document.querySelector('[data-dc-id="ajuste-eq"]');
+  function aplicarBitPerfect(){
+    var on = bp.getAttribute('aria-checked') === 'true';
+    filaEq.hidden = on;
+    // Al mostrar el EQ, el preajuste activo por defecto es "Plano"
+    if (!on && !filaEq.querySelector('.seg-btn.active')) filaEq.querySelector('.seg-btn').classList.add('active');
+  }
+  bp.addEventListener('click', function(){ setTimeout(aplicarBitPerfect, 0); });
+  // Botón "Escanear ahora" con feedback
+  var scan = document.querySelector('[data-dc-id="boton-escanear"]');
+  if (scan) scan.addEventListener('click', function(){
+    scan.textContent = 'Escaneando…';
+    setTimeout(function(){ scan.textContent = 'Escanear ahora'; }, 1600);
+  });
+  // Ventana emergente de color de acento
+  var ovColor = document.querySelector('[data-dc-id="ventana-color-acento"]');
+  document.getElementById('btn-color-acento').addEventListener('click', function(){ ovColor.hidden = false; });
+  ovColor.addEventListener('click', function(e){
+    if (e.target === ovColor) { ovColor.hidden = true; return; }
+    var opt = e.target.closest('.color-opt');
+    if (!opt) return;
+    ovColor.querySelectorAll('.color-opt').forEach(function(o){ o.classList.remove('active'); });
+    opt.classList.add('active');
+    var color = opt.getAttribute('data-color');
+    if (color === 'dinamico') {
+      // Color dinámico: coincide con el color dominante de la portada del disco actual.
+      // Prototipo: se simula con el color principal de la portada "Horizonte de Neón".
+      color = '#e0604a';
+    }
+    document.documentElement.style.setProperty('--accent', color);
+    document.querySelector('[data-dc-id="valor-color-acento"]').textContent = opt.getAttribute('data-nombre');
+    ovColor.hidden = true;
+  });
+
+  // Menú emergente del símbolo de batería
+  var ovBat = document.querySelector('[data-dc-id="menu-bateria"]');
+  var valBat = document.querySelector('[data-dc-id="selector-bateria"]');
+  document.getElementById('btn-bateria').addEventListener('click', function(){ ovBat.hidden = false; });
+  ovBat.addEventListener('click', function(e){
+    if (e.target === ovBat) { ovBat.hidden = true; return; }
+    var opt = e.target.closest('.menu-opt');
+    if (!opt) return;
+    ovBat.querySelectorAll('.menu-opt').forEach(function(o){ o.classList.remove('active'); });
+    opt.classList.add('active');
+    valBat.textContent = opt.getAttribute('data-valor');
+    valBat.setAttribute('data-valor', opt.getAttribute('data-valor'));
+    ovBat.hidden = true;
+  });
+
+  // Ventana emergente: tiempo de crossfade con slider (0–15 s)
+  var ovCross = document.querySelector('[data-dc-id="ventana-crossfade"]');
+  var sliderCross = document.querySelector('[data-dc-id="slider-crossfade"]');
+  var valCross = document.querySelector('[data-dc-id="valor-crossfade"]');
+  var valFilaCross = document.querySelector('[data-dc-id="valor-tiempo-crossfade"]');
+  document.getElementById('btn-crossfade').addEventListener('click', function(){ ovCross.hidden = false; });
+  ovCross.addEventListener('click', function(e){ if (e.target === ovCross) ovCross.hidden = true; });
+  sliderCross.addEventListener('input', function(){
+    valCross.textContent = sliderCross.value + ' s';
+    valFilaCross.textContent = sliderCross.value + ' s';
+  });
+
+  // Menú emergente: tema (Oscuro / Claro / Automático)
+  var ovTema = document.querySelector('[data-dc-id="ventana-tema"]');
+  var valTema = document.querySelector('[data-dc-id="valor-tema"]');
+  document.getElementById('btn-tema').addEventListener('click', function(){ ovTema.hidden = false; });
+  ovTema.addEventListener('click', function(e){
+    if (e.target === ovTema) { ovTema.hidden = true; return; }
+    var opt = e.target.closest('.menu-opt');
+    if (!opt) return;
+    ovTema.querySelectorAll('.menu-opt').forEach(function(o){ o.classList.remove('active'); });
+    opt.classList.add('active');
+    valTema.textContent = opt.getAttribute('data-valor');
+    ovTema.hidden = true;
+  });
+
+  // Almacenamiento: la tarjeta SD (gráfico y carpeta) se muestra cuando se detecta;
+  // en el prototipo se da por detectada, por eso ambos almacenamientos son visibles
+
+</script>
+</body>
+</html>
