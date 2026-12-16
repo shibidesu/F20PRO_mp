@@ -203,8 +203,8 @@
         "dcId": "lista-canciones",
         "path": "body > div:nth-of-type(1)",
         "tag": "div",
-        "text": "Horizonte de Neón Surfans Mareas de Coral Marina Luz Ciudad dormida Los Ámbar Viento Sur Surfans Luna de Invierno Nora Vidal Amanecer dorado Trío Solar Carretera 66 Los Ámbar Sal y Luz Marina Luz",
-        "html": "<div class=\"list\" data-tab-panel=\"canciones\" data-dc-id=\"lista-canciones\">\n  <button class=\"row\"><span class=\"thumb t1\"></span><span><span class=\"name\">Horizonte de Neón</span><br><span class=\"sub\">Surfans</span></span></button>\n  <button class=\"row\"><span class=\"thumb t2\"></span><span><span class=\"name\">Mareas de Coral</span><br><span class=\"sub\">Marina Luz</span></span></button>\n  <button class=\"row\"><span class=\"thumb t3\"></span><span><span class=\"name\">Ciudad dormida</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n  <button class=\"row\"><span class=\"thumb t4\"></span><span><span class=\"name\">Viento Sur</span><br><span class=\"sub\">Surfans</span></span></button>\n  <button class=\"row\"><span class=\"thumb t5\"></span><span><span class=\"name\">Luna de Invierno</span><br><span class=\"sub\">Nora Vidal</span></span></button>\n  <button class=\"row\"><span class=\"thumb t6\"></span><span><span class=\"name\">Amanecer dorado</span><br><span class=\"sub\">Trío Solar</span></span></button>\n  <button class=\"row\"><span class=\"thumb t7\"></span><span><span class=\"name\">Carretera 66</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n  <button class=\"row\"><span class=\"thumb t8\"></span><s",
+        "text": "Horizonte de Neón f20pro_mp Mareas de Coral Marina Luz Ciudad dormida Los Ámbar Viento Sur f20pro_mp Luna de Invierno Nora Vidal Amanecer dorado Trío Solar Carretera 66 Los Ámbar Sal y Luz Marina Luz",
+        "html": "<div class=\"list\" data-tab-panel=\"canciones\" data-dc-id=\"lista-canciones\">\n  <button class=\"row\"><span class=\"thumb t1\"></span><span><span class=\"name\">Horizonte de Neón</span><br><span class=\"sub\">f20pro_mp</span></span></button>\n  <button class=\"row\"><span class=\"thumb t2\"></span><span><span class=\"name\">Mareas de Coral</span><br><span class=\"sub\">Marina Luz</span></span></button>\n  <button class=\"row\"><span class=\"thumb t3\"></span><span><span class=\"name\">Ciudad dormida</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n  <button class=\"row\"><span class=\"thumb t4\"></span><span><span class=\"name\">Viento Sur</span><br><span class=\"sub\">f20pro_mp</span></span></button>\n  <button class=\"row\"><span class=\"thumb t5\"></span><span><span class=\"name\">Luna de Invierno</span><br><span class=\"sub\">Nora Vidal</span></span></button>\n  <button class=\"row\"><span class=\"thumb t6\"></span><span><span class=\"name\">Amanecer dorado</span><br><span class=\"sub\">Trío Solar</span></span></button>\n  <button class=\"row\"><span class=\"thumb t7\"></span><span><span class=\"name\">Carretera 66</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n  <button class=\"row\"><span class=\"thumb t8\"></span><s",
         "rect": {
           "x": 0,
           "y": 118,
@@ -344,8 +344,8 @@
         "dcId": "info-cancion",
         "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
         "tag": "div",
-        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
-        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\">\n        <h1>Horizonte de Neón</h1>\n        <p>Surfans · Álbum Atardecer</p>\n      </div>",
+        "text": "Horizonte de Neón f20pro_mp · Álbum Atardecer",
+        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\">\n        <h1>Horizonte de Neón</h1>\n        <p>f20pro_mp · Álbum Atardecer</p>\n      </div>",
         "rect": {
           "x": 464,
           "y": 151.5,
@@ -440,8 +440,8 @@
         "dcId": "info-cancion",
         "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
         "tag": "div",
-        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
-        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\">\n        <div class=\"vtext\" id=\"vtext\">\n          <h1>Horizonte de Neón</h1>\n          <p>Surfans · Álbum Atardecer</p>\n        </div>\n      </div>",
+        "text": "Horizonte de Neón f20pro_mp · Álbum Atardecer",
+        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\">\n        <div class=\"vtext\" id=\"vtext\">\n          <h1>Horizonte de Neón</h1>\n          <p>f20pro_mp · Álbum Atardecer</p>\n        </div>\n      </div>",
         "rect": {
           "x": 494,
           "y": 18,
@@ -608,8 +608,8 @@
         "dcId": "lista-canciones",
         "path": "body > div:nth-of-type(1) > div:nth-of-type(1)",
         "tag": "div",
-        "text": "A Amanecer dorado Trío Solar C Carretera 66 Los Ámbar Ciudad dormida Los Ámbar H Horizonte de Neón Surfans L Luna de Invierno Nora Vidal M Mareas de Coral Marina Luz S Sal y Luz Marina Luz V Viento Su",
-        "html": "<div class=\"list\" data-tab-panel=\"canciones\" data-dc-id=\"lista-canciones\">\n    <div class=\"section\" data-letter=\"A\">\n      <div class=\"section-letter\">A</div>\n      <button class=\"row\"><span class=\"thumb t6\"></span><span><span class=\"name\">Amanecer dorado</span><br><span class=\"sub\">Trío Solar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"C\">\n      <div class=\"section-letter\">C</div>\n      <button class=\"row\"><span class=\"thumb t7\"></span><span><span class=\"name\">Carretera 66</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n      <button class=\"row\"><span class=\"thumb t3\"></span><span><span class=\"name\">Ciudad dormida</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"H\">\n      <div class=\"section-letter\">H</div>\n      <button class=\"row\"><span class=\"thumb t1\"></span><span><span class=\"name\">Horizonte de Neón</span><br><span class=\"sub\">Surfans</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"L\">\n      <div class=\"section-letter\">L</div>\n      <button class=\"row\"><span class=\"thumb t5\"></span><span><span class=\"name\">Luna de Invierno</span><br><span class=\"sub\">N",
+        "text": "A Amanecer dorado Trío Solar C Carretera 66 Los Ámbar Ciudad dormida Los Ámbar H Horizonte de Neón f20pro_mp L Luna de Invierno Nora Vidal M Mareas de Coral Marina Luz S Sal y Luz Marina Luz V Viento Su",
+        "html": "<div class=\"list\" data-tab-panel=\"canciones\" data-dc-id=\"lista-canciones\">\n    <div class=\"section\" data-letter=\"A\">\n      <div class=\"section-letter\">A</div>\n      <button class=\"row\"><span class=\"thumb t6\"></span><span><span class=\"name\">Amanecer dorado</span><br><span class=\"sub\">Trío Solar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"C\">\n      <div class=\"section-letter\">C</div>\n      <button class=\"row\"><span class=\"thumb t7\"></span><span><span class=\"name\">Carretera 66</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n      <button class=\"row\"><span class=\"thumb t3\"></span><span><span class=\"name\">Ciudad dormida</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"H\">\n      <div class=\"section-letter\">H</div>\n      <button class=\"row\"><span class=\"thumb t1\"></span><span><span class=\"name\">Horizonte de Neón</span><br><span class=\"sub\">f20pro_mp</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"L\">\n      <div class=\"section-letter\">L</div>\n      <button class=\"row\"><span class=\"thumb t5\"></span><span><span class=\"name\">Luna de Invierno</span><br><span class=\"sub\">N",
         "rect": {
           "x": 0,
           "y": 58,
@@ -656,8 +656,8 @@
         "dcId": "info-cancion",
         "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
         "tag": "div",
-        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
-        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\" style=\"translate: 80px -8px;\">\n        <div class=\"vtext\" id=\"vtext\">\n          <h1>Horizonte de Neón</h1>\n          <p>Surfans · Álbum Atardecer</p>\n        </div>\n      </div>",
+        "text": "Horizonte de Neón f20pro_mp · Álbum Atardecer",
+        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\" style=\"translate: 80px -8px;\">\n        <div class=\"vtext\" id=\"vtext\">\n          <h1>Horizonte de Neón</h1>\n          <p>f20pro_mp · Álbum Atardecer</p>\n        </div>\n      </div>",
         "rect": {
           "x": 572,
           "y": 0,
@@ -776,8 +776,8 @@
         "dcId": "info-cancion",
         "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
         "tag": "div",
-        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
-        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\" style=\"translate: -53px -2px;\">\n        <div class=\"vtext scrolling\" id=\"vtext\" style=\"--vscroll: Infinitypx;\">\n          <h1>Horizonte de Neón</h1>\n          <p>Surfans · Álbum Atardecer</p>\n        </div>\n      </div>",
+        "text": "Horizonte de Neón f20pro_mp · Álbum Atardecer",
+        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\" style=\"translate: -53px -2px;\">\n        <div class=\"vtext scrolling\" id=\"vtext\" style=\"--vscroll: Infinitypx;\">\n          <h1>Horizonte de Neón</h1>\n          <p>f20pro_mp · Álbum Atardecer</p>\n        </div>\n      </div>",
         "rect": {
           "x": 439,
           "y": -2,
@@ -799,8 +799,8 @@
         "artboardId": "player-dark",
         "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
         "tag": "div",
-        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
-        "html": "<div class=\"side\">\n      <div class=\"meta\" data-dc-id=\"info-cancion\" style=\"translate: -53px -2px;\">\n        <div class=\"vtext scrolling\" id=\"vtext\" style=\"--vscroll: Infinitypx;\">\n          <h1>Horizonte de Neón</h1>\n          <p>Surfans · Álbum Atardecer</p>\n        </div>\n      </div>\n\n      <div class=\"controls\" data-dc-id=\"controles\">\n        <button class=\"ctrl\" data-dc-id=\"boton-aleatorio\" aria-label=\"Aleatorio\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3h5v5\"></path><path d=\"M4 20L21 3\"></path><path d=\"M21 16v5h-5\"></path><path d=\"M15 15l6 6\"></path><path d=\"M4 4l5 5\"></path></svg>\n        </button>\n        <button class=\"ctrl\" data-dc-id=\"boton-repetir\" aria-label=\"Repetir\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg>\n        </button>\n      </div>\n    </div>",
+        "text": "Horizonte de Neón f20pro_mp · Álbum Atardecer",
+        "html": "<div class=\"side\">\n      <div class=\"meta\" data-dc-id=\"info-cancion\" style=\"translate: -53px -2px;\">\n        <div class=\"vtext scrolling\" id=\"vtext\" style=\"--vscroll: Infinitypx;\">\n          <h1>Horizonte de Neón</h1>\n          <p>f20pro_mp · Álbum Atardecer</p>\n        </div>\n      </div>\n\n      <div class=\"controls\" data-dc-id=\"controles\">\n        <button class=\"ctrl\" data-dc-id=\"boton-aleatorio\" aria-label=\"Aleatorio\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3h5v5\"></path><path d=\"M4 20L21 3\"></path><path d=\"M21 16v5h-5\"></path><path d=\"M15 15l6 6\"></path><path d=\"M4 4l5 5\"></path></svg>\n        </button>\n        <button class=\"ctrl\" data-dc-id=\"boton-repetir\" aria-label=\"Repetir\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 2l4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"M7 22l-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path></svg>\n        </button>\n      </div>\n    </div>",
         "rect": {
           "x": 472,
           "y": 0,
@@ -847,8 +847,8 @@
         "dcId": "info-cancion",
         "path": "body > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
         "tag": "div",
-        "text": "Horizonte de Neón Surfans · Álbum Atardecer",
-        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\">\n        <h1 class=\"meta-title\">Horizonte de Neón</h1>\n        <div class=\"meta-artist\">Surfans · Álbum Atardecer</div>\n      </div>",
+        "text": "Horizonte de Neón f20pro_mp · Álbum Atardecer",
+        "html": "<div class=\"meta\" data-dc-id=\"info-cancion\">\n        <h1 class=\"meta-title\">Horizonte de Neón</h1>\n        <div class=\"meta-artist\">f20pro_mp · Álbum Atardecer</div>\n      </div>",
         "rect": {
           "x": 486,
           "y": 0,
@@ -1335,7 +1335,7 @@
       "createdAt": 1797192716270,
       "sentAt": 1797192720627,
       "resolvedAt": 1797192841512,
-      "resolution": "Eliminada la categoría «Acerca de» completa (fila Versión y el pie «Surfans 1.0.0»)."
+      "resolution": "Eliminada la categoría «Acerca de» completa (fila Versión y el pie «f20pro_mp 1.0.0»)."
     },
     {
       "id": "c-7c014b338b98",
@@ -1753,8 +1753,8 @@
         "dcId": "lista-canciones",
         "path": "body > div:nth-of-type(1) > div:nth-of-type(1)",
         "tag": "div",
-        "text": "Amanecer dorado Trío Solar Carretera 66 Los Ámbar Ciudad dormida Los Ámbar Horizonte de Neón Surfans Luna de Invierno Nora Vidal Mareas de Coral Marina Luz Sal y Luz Marina Luz Viento Sur Surfans",
-        "html": "<div class=\"list\" data-tab-panel=\"canciones\" data-dc-id=\"lista-canciones\">\n    <div class=\"section\" data-letter=\"A\">\n      <button class=\"row\"><span class=\"thumb t6\"></span><span><span class=\"name\">Amanecer dorado</span><br><span class=\"sub\">Trío Solar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"C\">\n      <button class=\"row\"><span class=\"thumb t7\"></span><span><span class=\"name\">Carretera 66</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n      <button class=\"row\"><span class=\"thumb t3\"></span><span><span class=\"name\">Ciudad dormida</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"H\">\n      <button class=\"row\"><span class=\"thumb t1\"></span><span><span class=\"name\">Horizonte de Neón</span><br><span class=\"sub\">Surfans</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"L\">\n      <button class=\"row\"><span class=\"thumb t5\"></span><span><span class=\"name\">Luna de Invierno</span><br><span class=\"sub\">Nora Vidal</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"M\">\n      <button class=\"row\"><span class=\"thumb t2\"></span><span><span class=\"name\">M",
+        "text": "Amanecer dorado Trío Solar Carretera 66 Los Ámbar Ciudad dormida Los Ámbar Horizonte de Neón f20pro_mp Luna de Invierno Nora Vidal Mareas de Coral Marina Luz Sal y Luz Marina Luz Viento Sur f20pro_mp",
+        "html": "<div class=\"list\" data-tab-panel=\"canciones\" data-dc-id=\"lista-canciones\">\n    <div class=\"section\" data-letter=\"A\">\n      <button class=\"row\"><span class=\"thumb t6\"></span><span><span class=\"name\">Amanecer dorado</span><br><span class=\"sub\">Trío Solar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"C\">\n      <button class=\"row\"><span class=\"thumb t7\"></span><span><span class=\"name\">Carretera 66</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n      <button class=\"row\"><span class=\"thumb t3\"></span><span><span class=\"name\">Ciudad dormida</span><br><span class=\"sub\">Los Ámbar</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"H\">\n      <button class=\"row\"><span class=\"thumb t1\"></span><span><span class=\"name\">Horizonte de Neón</span><br><span class=\"sub\">f20pro_mp</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"L\">\n      <button class=\"row\"><span class=\"thumb t5\"></span><span><span class=\"name\">Luna de Invierno</span><br><span class=\"sub\">Nora Vidal</span></span></button>\n    </div>\n    <div class=\"section\" data-letter=\"M\">\n      <button class=\"row\"><span class=\"thumb t2\"></span><span><span class=\"name\">M",
         "rect": {
           "x": 0,
           "y": 0,

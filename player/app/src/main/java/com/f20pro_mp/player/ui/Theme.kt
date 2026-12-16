@@ -1,4 +1,4 @@
-package com.surfans.player.ui
+package com.f20pro_mp.player.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 
 /** Paleta tomada del diseño (design/music-player). */
-data class SurfansColors(
+data class F20proMpColors(
     val bg: Color,
     val surface: Color,
     val surface2: Color,
@@ -21,7 +21,7 @@ data class SurfansColors(
     val isDark: Boolean,
 )
 
-val DarkColors = SurfansColors(
+val DarkColors = F20proMpColors(
     bg = Color(0xFF0B0B10),
     surface = Color(0xFF17171F),
     surface2 = Color(0xFF20202B),
@@ -33,7 +33,7 @@ val DarkColors = SurfansColors(
     isDark = true,
 )
 
-val LightColors = SurfansColors(
+val LightColors = F20proMpColors(
     bg = Color(0xFFF5F3F8),
     surface = Color(0xFFFFFFFF),
     surface2 = Color(0xFFE9E6F0),
@@ -48,7 +48,7 @@ val LightColors = SurfansColors(
 val LocalColors = staticCompositionLocalOf { DarkColors }
 
 /** Colores efectvos según tema + acento elegido. */
-fun surfansColors(dark: Boolean, accentHex: Long): SurfansColors {
+fun f20proMpColors(dark: Boolean, accentHex: Long): F20proMpColors {
     val base = if (dark) DarkColors else LightColors
     return base.copy(accent = Color(accentHex))
 }

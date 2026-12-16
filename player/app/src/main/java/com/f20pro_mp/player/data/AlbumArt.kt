@@ -1,4 +1,4 @@
-package com.surfans.player.data
+package com.f20pro_mp.player.data
 
 import android.content.ContentUris
 import android.content.Context
@@ -17,7 +17,7 @@ import kotlinx.coroutines.withContext
  * La URI de MediaStore `audio/albums/<albumId>` NO sirve la portada embebida:
  * MediaProvider la resuelve como una MINIATURA (`ensureThumbnail` →
  * `mAudioThumbnailer`), un JPEG de `min(ancho, alto de pantalla) / 2` px
- * cacheado en `.thumbnails` (≈160 px en la pantalla cuadrada del SURFANS).
+ * cacheado en `.thumbnails` (≈160 px en la pantalla cuadrada del F20 Pro).
  * Estirada a sangre en el reproductor se ve pixelada («muy baja resolución»).
  *
  * La portada completa sólo vive embebida en el archivo de audio, y se saca con

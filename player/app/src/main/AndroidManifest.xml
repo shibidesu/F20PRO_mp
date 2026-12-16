@@ -13,7 +13,7 @@
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Surfans"
+        android:theme="@style/Theme.F20proMp"
         android:hardwareAccelerated="true">
 
         <activity
@@ -22,7 +22,7 @@
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|uiMode|density|smallestScreenSize"
             android:excludeFromRecents="false"
-            android:theme="@style/Theme.Surfans">
+            android:theme="@style/Theme.F20proMp">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

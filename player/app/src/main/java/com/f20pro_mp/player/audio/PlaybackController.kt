@@ -1,8 +1,8 @@
-package com.surfans.player.audio
+package com.f20pro_mp.player.audio
 
-import com.surfans.player.data.PlayerState
-import com.surfans.player.data.RepeatMode
-import com.surfans.player.data.Song
+import com.f20pro_mp.player.data.PlayerState
+import com.f20pro_mp.player.data.RepeatMode
+import com.f20pro_mp.player.data.Song
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -27,9 +27,6 @@ object PlaybackController {
 
     private var preparedAt = 0L
     private var fastFails = 0
-
-    // Hilo único para operaciones de audiofx (Equalizer): fuera del hilo de UI.
-    private val eqExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
 
     init {
         engine.listener = listenerFor { }
@@ -64,18 +61,6 @@ object PlaybackController {
             }
             _state.update { it.copy(isPlaying = false) }
             next(auto = true)
-        }
-    }
-
-    /** Aplica bit-perfect / curva del ecualizador gráfico al motor activo.
-     *  La creación del Equalizer es una llamada nativa cara: nunca en el hilo de UI.
-     *  Se puede llamar en cada cambio de banda del gráfico: el diálogo hace debounce. */
-    fun applyEq() {
-        val p = AppContext.prefs ?: return
-        val bp = p.bitPerfect
-        val gains = p.eqGains
-        eqExecutor.execute {
-            runCatching { engine.applyEqConfig(bp, gains) }
         }
     }
 
@@ -320,11 +305,11 @@ object PlaybackController {
 /** Contexto/prefs globales para que el singleton acceda sin Activity. */
 object AppContext {
     lateinit var appContext: android.content.Context private set
-    var prefs: com.surfans.player.data.Prefs? = null
+    var prefs: com.f20pro_mp.player.data.Prefs? = null
     fun init(ctx: android.content.Context) {
         if (!::appContext.isInitialized) {
             appContext = ctx.applicationContext
-            prefs = com.surfans.player.data.Prefs.get(ctx)
+            prefs = com.f20pro_mp.player.data.Prefs.get(ctx)
         }
     }
     fun get(): android.content.Context = appContext

@@ -1,4 +1,4 @@
-package com.surfans.player.audio
+package com.f20pro_mp.player.audio
 
 import android.content.Context
 import android.media.AudioAttributes
@@ -7,16 +7,13 @@ import android.media.AudioTrack
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
-import android.media.audiofx.Equalizer
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import com.surfans.player.data.EqGraph
-import com.surfans.player.data.Song
+import com.f20pro_mp.player.data.Song
 import java.io.File
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
-import kotlin.math.max
 import kotlin.math.min
 
 /**
@@ -29,10 +26,10 @@ import kotlin.math.min
  *    encoding de salida del decoder (p.ej. 24-bit en FLAC 24/96) para el AudioTrack.
  *
  * El AudioTrack se recrea por pista con su sample-rate y profundidad nativos; el
- * HAL del SURFANS abre un hilo DIRECT cuando la tasa es nativa (<=96 kHz): el
+ * HAL del F20 Pro abre un hilo DIRECT cuando la tasa es nativa (<=96 kHz): el
  * camino Hi-Fi hacia los dos ES9018K2M.
  *
- * Nota de hardware: el HAL del SURFANS sólo admite UNA salida de audio activa a la
+ * Nota de hardware: el HAL del F20 Pro sólo admite UNA salida de audio activa a la
  * vez (un segundo AudioTrack concurrente muere con ERROR_DEAD_OBJECT). Por eso no
  * hay crossfade por doble track; la transición entre canciones es un corte limpio.
  */
@@ -55,8 +52,6 @@ class AudioEngine(private val context: Context) {
         private set
     @Volatile private var codecName = ""
     @Volatile private var volumeLevel = 1f
-    private var eq: Equalizer? = null
-    private var eqTrack: AudioTrack? = null
     @Volatile private var running = false
     @Volatile private var paused = false
 
@@ -102,68 +97,16 @@ class AudioEngine(private val context: Context) {
         runCatching { track?.setVolume(volumeLevel) }
     }
 
-    // ------------------------------------------------------------------ ecualizador (EQ)
-
-    /**
-     * Aplica el ecualizador gráfico por software cuando el bit-perfect está
-     * desactivado. Se engancha como efecto de sesión al AudioTrack; si el HAL no
-     * lo soporta, se ignora silenciosamente (el bit-perfect sigue siendo el
-     * camino por defecto).
-     *
-     * [gainsDb] es la curva de 5 bandas de la UI (ver [EqGraph]). El HAL puede
-     * exponer otro número de bandas, así que cada banda física se ajusta con la
-     * ganancia de la curva evaluada en SU frecuencia central (interpolación
-     * log-frecuencia): si el HAL trae las 5 bandas estándar, la correspondencia
-     * es 1:1; si trae más o menos, la curva se muestrea igualmente.
-     */
-    fun applyEqConfig(bitPerfect: Boolean, gainsDb: FloatArray) {
-        runCatching {
-            val t = track ?: return
-            if (bitPerfect || EqGraph.isFlat(gainsDb)) {
-                eq?.release()
-                eq = null
-                eqTrack = null
-                return
-            }
-            val e = eq ?: Equalizer(t.audioSessionId, 0).also { eq = it; eqTrack = t }
-            e.enabled = true
-            val range = e.bandLevelRange
-            val bands = e.numberOfBands.toInt()
-            if (bands <= 0) return
-            for (i in 0 until bands) {
-                // getCenterFreq(short) existe desde API 1 (deprecado desde 24 pero
-                // funcional) y evita la clase Equalizer.Band, no disponible en
-                // todos los HAL; si falla, se asume 1 kHz (neutro).
-                @Suppress("DEPRECATION")
-                val hz = runCatching { e.getCenterFreq(i.toShort()).toDouble() }.getOrNull() ?: 1000.0
-                val g = gainAtFreq(gainsDb, hz)
-                e.setBandLevel(i.toShort(), (g * 100).toInt().coerceIn(range[0].toInt(), range[1].toInt()).toShort())
-            }
-        }
-    }
-
-    /**
-     * Evalúa la curva de 5 bandas en [freqHz] interpolando logarítmicamente
-     * entre las frecuencias centrales adyacentes; fuera del rango, plano
-     * (extremo izquierdo/derecho). Si el HAL expone otro número de bandas o
-     * frecuencias distintas, la curva de la UI se muestrea igualmente.
-     */
-    internal fun gainAtFreq(gains: FloatArray, freqHz: Double): Float {
-        if (gains.isEmpty()) return 0f
-        val f = EqGraph.FREQS_HZ
-        if (freqHz <= f.first()) return gains.first()
-        if (freqHz >= f.last()) return gains.last()
-        for (i in 0 until f.size - 1) {
-            if (freqHz <= f[i + 1]) {
-                val lo = log(f[i].toDouble()); val hi = log(f[i + 1].toDouble())
-                val t = (log(freqHz) - lo) / (hi - lo)
-                return gains[i] + (gains[i + 1] - gains[i]) * t.toFloat()
-            }
-        }
-        return gains.last()
-    }
-
-    private fun log(x: Double) = kotlin.math.ln(x)
+    // ------------------------------------------------------------------ ecualizador
+    //
+    // Sin ecualizador (eliminado): el Equalizer de sesión del HAL
+    // (android.media.audiofx) no sonaba en el F20 Pro porque el HAL enruta la
+    // música a tasa nativa por un hilo de salida DIRECT (el camino Hi-Fi hacia los dos
+    // ES9018K2M) y AudioFlinger NO aplica cadenas de efectos en los hilos DIRECT:
+    // «dumpsys media.audio_flinger» muestra «0 Effect Chains» en el hilo DIRECT donde
+    // suena la pista de la app, aunque el HAL cargue la librería Equalizer (NXP). La
+    // app es bit-perfect por diseño — PCM nativo directo al DAC, sin DSP en la ruta —,
+    // así que el ecualizador y el conmutador bit-perfect se retiraron de la UI.
 
     fun play(song: Song, positionMs: Long = 0) {
         stopInternal()
@@ -233,11 +176,6 @@ class AudioEngine(private val context: Context) {
         track = null
         runCatching { t?.stop() }
         runCatching { t?.release() }
-        if (eqTrack === t) {
-            runCatching { eq?.release() }
-            eq = null
-            eqTrack = null
-        }
     }
 
     // ------------------------------------------------------------------ playback
@@ -262,7 +200,6 @@ class AudioEngine(private val context: Context) {
                 t = tr
                 track = tr
                 codecName = "WAV"
-                applyEqConfig(AppContext.prefs?.bitPerfect ?: true, AppContext.prefs?.eqGains ?: EqGraph.flat())
                 tr.setVolume(volumeLevel)
                 tr.play()
                 Log.i(
@@ -309,7 +246,6 @@ class AudioEngine(private val context: Context) {
                 t = tr
                 track = tr
                 codecName = codecLabelFor(song.path, mime)
-                applyEqConfig(AppContext.prefs?.bitPerfect ?: true, AppContext.prefs?.eqGains ?: EqGraph.flat())
                 tr.setVolume(volumeLevel)
                 tr.play()
                 Log.i(
@@ -352,11 +288,6 @@ class AudioEngine(private val context: Context) {
                 runCatching { codec?.release() }
                 runCatching { ex?.release() }
                 runCatching { wav?.close() }
-                if (eqTrack === t) {
-                    runCatching { eq?.release() }
-                    eq = null
-                    eqTrack = null
-                }
                 if (track === t) track = null
             }
         }
@@ -542,7 +473,7 @@ class AudioEngine(private val context: Context) {
             .build()
 
     companion object {
-        const val TAG = "SurfansAudio"
+        const val TAG = "F20proMpAudio"
         private const val TIMEOUT_US = 10_000L
         private const val EXTRA_BUFFER = 1 shl 20
     }

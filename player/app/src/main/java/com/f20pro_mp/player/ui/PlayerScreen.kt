@@ -1,4 +1,4 @@
-package com.surfans.player.ui
+package com.f20pro_mp.player.ui
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -59,10 +59,10 @@ import androidx.compose.ui.unit.sp
 import android.graphics.Bitmap
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.surfans.player.audio.AppContext
-import com.surfans.player.data.AlbumArt
-import com.surfans.player.data.PlayerState
-import com.surfans.player.data.RepeatMode
+import com.f20pro_mp.player.audio.AppContext
+import com.f20pro_mp.player.data.AlbumArt
+import com.f20pro_mp.player.data.PlayerState
+import com.f20pro_mp.player.data.RepeatMode
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -247,7 +247,7 @@ fun PlayerScreen(
             Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 16.dp, end = 60.dp)
         ) {
             Text(
-                song?.title ?: "Surfans",
+                song?.title ?: "f20pro_mp",
                 color = c.text, fontSize = 26.sp, fontWeight = FontWeight.Bold,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )

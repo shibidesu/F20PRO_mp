@@ -1,4 +1,4 @@
-package com.surfans.player.data
+package com.f20pro_mp.player.data
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -55,9 +55,9 @@ enum class Accent(val hex: Long, val label: String) {
     }
 }
 
-/** Preferencias persistentes (tema, acento, carpetas, shuffle/repeat, EQ…). */
+/** Preferencias persistentes (tema, acento, carpetas, shuffle/repeat…). */
 class Prefs private constructor(context: Context) {
-    private val sp = context.getSharedPreferences("surfans", Context.MODE_PRIVATE)
+    private val sp = context.getSharedPreferences("f20pro_mp", Context.MODE_PRIVATE)
 
     companion object {
         /**
@@ -115,34 +115,6 @@ class Prefs private constructor(context: Context) {
     var repeat: RepeatMode
         get() = runCatching { RepeatMode.valueOf(sp.getString("repeat", "OFF")!!) }.getOrDefault(RepeatMode.OFF)
         set(v) = persist { putString("repeat", v.name) }
-
-    /** Bit-perfect: sin procesado de audio (camino directo al DAC Hi-Fi). */
-    var bitPerfect: Boolean
-        get() = sp.getBoolean("bit_perfect", true)
-        set(v) = persist { putBoolean("bit_perfect", v) }
-
-    /**
-     * Ganancias del ecualizador gráfico en dB, una por banda de [EqGraph]
-     * (sólo activas con bit-perfect desactivado). Se guardan como CSV.
-     *
-     * Migración: las versiones anteriores guardaban un preajuste fijo
-     * ("eq_preset": PLANO/ROCK/POP/BAJOS); si no existe "eq_gains" se
-     * convierte el preajuste guardado en sus ganancias de bandas.
-     */
-    var eqGains: FloatArray
-        get() {
-            val csv = sp.getString("eq_gains", null)
-            if (csv != null) {
-                val arr = csv.split(",").mapNotNull { it.trim().toFloatOrNull() }.toFloatArray()
-                if (arr.size == EqGraph.FREQS_HZ.size) return arr
-            }
-            val legacy = sp.getString("eq_preset", null)
-            return runCatching { EqPreset.valueOf(legacy!!) }.getOrDefault(EqPreset.PLANO).gainsDb.copyOf()
-        }
-        set(v) = persist {
-            putString("eq_gains", v.joinToString(",") { "%.2f".format(it) })
-            remove("eq_preset")
-        }
 
     /** Símbolo de batería: siempre visible o sólo al mantener pulsado. */
     var batteryAlways: Boolean
