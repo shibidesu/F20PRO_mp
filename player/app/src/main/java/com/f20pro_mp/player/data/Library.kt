@@ -1,4 +1,4 @@
-package com.surfans.player.data
+package com.f20pro_mp.player.data
 
 import android.content.ContentUris
 import android.content.Context

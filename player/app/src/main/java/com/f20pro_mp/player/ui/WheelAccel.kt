@@ -1,6 +1,6 @@
-package com.surfans.player.ui
+package com.f20pro_mp.player.ui
 
-import com.surfans.player.data.Prefs
+import com.f20pro_mp.player.data.Prefs
 
 /**
  * Aceleración progresiva de la rueda (ajuste del menú de depuración).

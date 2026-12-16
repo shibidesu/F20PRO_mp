@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalFoundationApi::class)
 
-package com.surfans.player.ui
+package com.f20pro_mp.player.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -70,12 +70,12 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.surfans.player.data.Artist
-import com.surfans.player.data.Genre
-import com.surfans.player.data.Library
-import com.surfans.player.data.PlaylistStore
-import com.surfans.player.data.Prefs
-import com.surfans.player.data.Song
+import com.f20pro_mp.player.data.Artist
+import com.f20pro_mp.player.data.Genre
+import com.f20pro_mp.player.data.Library
+import com.f20pro_mp.player.data.PlaylistStore
+import com.f20pro_mp.player.data.Prefs
+import com.f20pro_mp.player.data.Song
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

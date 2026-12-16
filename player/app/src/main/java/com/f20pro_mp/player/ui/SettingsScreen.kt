@@ -1,4 +1,4 @@
-package com.surfans.player.ui
+package com.f20pro_mp.player.ui
 
 import android.content.Context
 import android.content.Intent
@@ -39,13 +39,13 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.SdCard
 import androidx.compose.material.icons.rounded.Speed
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -70,13 +70,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.surfans.player.audio.PlaybackController
-import com.surfans.player.data.Accent
-import com.surfans.player.data.ArtistGrouping
-import com.surfans.player.data.EqPreset
-import com.surfans.player.data.Library
-import com.surfans.player.data.Prefs
-import com.surfans.player.data.ThemeMode
+import com.f20pro_mp.player.audio.PlaybackController
+import com.f20pro_mp.player.data.Accent
+import com.f20pro_mp.player.data.ArtistGrouping
+import com.f20pro_mp.player.data.Library
+import com.f20pro_mp.player.data.Prefs
+import com.f20pro_mp.player.data.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -89,6 +88,10 @@ private val iPink = Color(0xFFE85D8A)
 private val iGreen = Color(0xFF3FB97F)
 private val iOrange = Color(0xFFE8934A)
 private val iGray = Color(0xFF5A5A68)
+
+/** Ventana entre toques para que cuenten como «seguidos» en el truco de versión. */
+private const val VERSION_TAP_WINDOW_MS = 1_500L
+private const val VERSION_TAPS_TO_TOGGLE = 5
 
 private data class StorageInfo(
     val label: String,
@@ -132,7 +135,6 @@ fun SettingsScreen(
     prefs: Prefs,
     onThemeChange: (ThemeMode) -> Unit,
     onAccentChange: (Accent) -> Unit,
-    onEqChange: () -> Unit,
     onRescan: () -> Unit,
     onOpenDebug: () -> Unit = {},
     menuScale: Float = 1f,
@@ -141,8 +143,6 @@ fun SettingsScreen(
     val ctx = LocalContext.current
     // Estado reactivo en objetos State: el padre NO los lee directamente, así
     // alternar un switch recompon solo su grupo, no la pantalla completa.
-    val bitPerfect = remember { mutableStateOf(prefs.bitPerfect) }
-    val eqGains = remember { mutableStateOf(prefs.eqGains) }
     val theme = remember { mutableStateOf(prefs.theme) }
     val accent = remember { mutableStateOf(prefs.accent) }
     val batteryAlways = remember { mutableStateOf(prefs.batteryAlways) }
@@ -160,6 +160,33 @@ fun SettingsScreen(
     // Avance al mantener pulsado siguiente/anterior (se lee de Prefs en cada
     // pulsación larga, así el cambio surte efecto al instante).
     val holdMult = remember { mutableStateOf(prefs.holdSeekMult) }
+
+    // Menú de depuración oculto: se muestra y se oculta pulsando 5 veces
+    // seguidas la fila «Versión» del final del menú (estilo Android). La
+    // versión se lee del paquete; no persiste entre aperturas de Ajustes.
+    val debugVisible = remember { mutableStateOf(false) }
+    val versionTaps = remember { mutableStateOf(0) }
+    val lastVersionTapAt = remember { mutableStateOf(0L) }
+    val versionName = remember {
+        runCatching {
+            ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
+        }.getOrNull() ?: "?"
+    }
+    val onVersionTap: () -> Unit = remember {
+        {
+            val now = System.currentTimeMillis()
+            // Solo cuentan los toques seguidos: si pasa demasiado tiempo entre
+            // uno y otro, la cuenta vuelve a empezar desde cero.
+            versionTaps.value =
+                if (now - lastVersionTapAt.value in 1 until VERSION_TAP_WINDOW_MS) versionTaps.value + 1 else 1
+            lastVersionTapAt.value = now
+            if (versionTaps.value >= VERSION_TAPS_TO_TOGGLE) {
+                versionTaps.value = 0
+                debugVisible.value = !debugVisible.value
+                if (!debugVisible.value) showWheelDebug = false
+            }
+        }
+    }
 
     // El StatFs corre fuera del hilo de UI para no trabar la apertura.
     LaunchedEffect(Unit) {
@@ -218,7 +245,7 @@ fun SettingsScreen(
 
         // ---------------------------------------------------------- Reproducción
         GroupLabel("Reproducción")
-        PlaybackGroup(prefs, bitPerfect, eqGains, onEqChange, openSheet, menuScale)
+        PlaybackGroup()
 
         // ------------------------------------------------------------ Apariencia
         GroupLabel("Apariencia")
@@ -241,30 +268,49 @@ fun SettingsScreen(
         StorageGroup(prefs, folders, excluded, storages, scanning, onAddFolder)
 
         // ------------------------------------------------------------- Depuración
-        GroupLabel("Depuración")
+        // Oculta por defecto: solo aparece al pulsar 5 veces seguidas la fila
+        // «Versión» de abajo; otras 5 pulsaciones la vuelven a ocultar.
+        if (debugVisible.value) {
+            GroupLabel("Depuración")
+            Group {
+                Row(
+                    label = "Escalado por pantalla",
+                    value = "Abrir",
+                    icon = { Icon(Icons.Rounded.AspectRatio, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
+                    iconBg = iGray,
+                    onClick = onOpenDebug,
+                )
+                Row(
+                    label = "Aceleración de rueda",
+                    value = if (wheelCfg.value.enabled)
+                        "${wheelCfg.value.mode.label} · máx ${wheelCfg.value.maxMult}×"
+                    else "Desactivada",
+                    icon = { Icon(Icons.Rounded.Speed, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
+                    iconBg = iPurple,
+                    onClick = { showWheelDebug = true },
+                )
+                Row(
+                    label = "Avance al mantener sig/ant",
+                    value = "${5 * holdMult.value} s/seg · ${holdMult.value}×",
+                    icon = { Icon(Icons.Rounded.FastForward, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
+                    iconBg = iOrange,
+                    onClick = { openSheet("mantener") },
+                )
+            }
+        }
+
+        // ---------------------------------------------------------------- Versión
+        GroupLabel("Versión")
         Group {
             Row(
-                label = "Escalado por pantalla",
-                value = "Abrir",
-                icon = { Icon(Icons.Rounded.AspectRatio, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
+                label = "F20 Pro Music Player",
+                value = versionName,
+                icon = { Icon(Icons.Rounded.Info, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
                 iconBg = iGray,
-                onClick = onOpenDebug,
-            )
-            Row(
-                label = "Aceleración de rueda",
-                value = if (wheelCfg.value.enabled)
-                    "${wheelCfg.value.mode.label} · máx ${wheelCfg.value.maxMult}×"
-                else "Desactivada",
-                icon = { Icon(Icons.Rounded.Speed, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
-                iconBg = iPurple,
-                onClick = { showWheelDebug = true },
-            )
-            Row(
-                label = "Avance al mantener sig/ant",
-                value = "${5 * holdMult.value} s/seg · ${holdMult.value}×",
-                icon = { Icon(Icons.Rounded.FastForward, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
-                iconBg = iOrange,
-                onClick = { openSheet("mantener") },
+                // Sin «›»: la fila no parece pulsable y el truco de los 5 toques
+                // para revelar «Depuración» pasa más desapercibido.
+                showChevron = false,
+                onClick = onVersionTap,
             )
         }
         Spacer(Modifier.height(20.dp))
@@ -349,42 +395,27 @@ fun SettingsScreen(
     }
 }
 
-/** Grupo «Reproducción»: su propio estado, así el resto no se recompon. */
+/**
+ * Grupo «Reproducción»: confirmación de la salida bit-perfect DIRECT.
+ *
+ * El motor siempre escribe PCM a la tasa y profundidad nativas del fichero en
+ * el AudioTrack (sin re-muestrear ni mezclar) y el HAL del F20 Pro
+ * enruta esa música por su hilo de salida DIRECT hasta el DAC Hi-Fi
+ * (verificado con `dumpsys media.audio_flinger`: la pista de la app suena en
+ * un output «type 1 (DIRECT)»). El ecualizador y el conmutador bit-perfect se
+ * eliminaron: el Equalizer de sesión del HAL no suena en los hilos DIRECT
+ * (AudioFlinger no aplica efectos ahí — «0 Effect Chains» en dumpsys con la
+ * pista activa), así que el bit-perfect pasa a ser el único modo, permanente.
+ */
 @Composable
-private fun PlaybackGroup(
-    prefs: Prefs,
-    bitPerfect: MutableState<Boolean>,
-    eqGains: MutableState<FloatArray>,
-    onEqChange: () -> Unit,
-    openSheet: (String) -> Unit,
-    menuScale: Float,
-) {
-    var showEq by remember { mutableStateOf(false) }
+private fun PlaybackGroup() {
     Group {
-        SwitchRow(
-            label = "Bit-perfect", iconBg = iGreen,
+        Row(
+            label = "Bit-perfect",
+            value = "DIRECT",
             icon = { Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
-            checked = bitPerfect.value,
-            onChange = { bitPerfect.value = it; prefs.bitPerfect = it; onEqChange() },
-        )
-        if (!bitPerfect.value) {
-            // Con bit-perfect desactivado aparece el ecualizador gráfico: al
-            // pulsar la fila se abre la ventana con los 5 sliders de bandas.
-            Row(
-                label = "Ecualizador",
-                value = EqPreset.labelFor(eqGains.value),
-                icon = { Icon(Icons.Rounded.Tune, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
-                iconBg = iBlue,
-                onClick = { showEq = true },
-            )
-        }
-    }
-    if (showEq && !bitPerfect.value) {
-        EqDialog(
-            initialGains = eqGains.value,
-            menuScale = menuScale,
-            onGains = { g -> eqGains.value = g; prefs.eqGains = g; onEqChange() },
-            onDismiss = { showEq = false },
+            iconBg = iGreen,
+            valueOk = true,
         )
     }
 }
@@ -902,6 +933,7 @@ private fun Row(
     iconBg: Color,
     valueOk: Boolean = false,
     onClick: (() -> Unit)? = null,
+    showChevron: Boolean = true,
 ) {
     val c = LocalColors.current
     Row(
@@ -924,7 +956,7 @@ private fun Row(
             }
             Text(value, color = if (valueOk) c.ok else c.textDim, fontSize = 13.sp, fontWeight = if (valueOk) FontWeight.SemiBold else FontWeight.Normal)
         }
-        if (onClick != null) {
+        if (onClick != null && showChevron) {
             Spacer(Modifier.width(6.dp))
             Text("›", color = c.textDim, fontSize = 18.sp)
         }
@@ -941,6 +973,6 @@ private fun Dot(color: Color) {
 }
 
 @Composable
-private fun Divider(c: com.surfans.player.ui.SurfansColors) {
+private fun Divider(c: com.f20pro_mp.player.ui.F20proMpColors) {
     Box(Modifier.fillMaxWidth().height(1.dp).background(c.surface2))
 }

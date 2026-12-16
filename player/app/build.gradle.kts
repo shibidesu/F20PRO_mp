@@ -3,10 +3,10 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 android {
-    namespace = "com.surfans.player"
+    namespace = "com.f20pro_mp.player"
     compileSdk = 34
     defaultConfig {
-        applicationId = "com.surfans.player"
+        applicationId = "com.f20pro_mp.player"
         minSdk = 31
         targetSdk = 31
         versionCode = 1

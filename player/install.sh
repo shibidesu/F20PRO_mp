@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala la APK de depuración en el dispositivo SURFANS conectado por adb.
+# Instala la APK de depuración en el dispositivo F20 Pro conectado por adb.
 # Uso: ./install.sh [serial]   (serial opcional si hay varios dispositivos)
 set -euo pipefail
 ADB=/root/dev/android-sdk/platform-tools/adb
@@ -14,5 +14,5 @@ echo "== Instalando $APK =="
 "$ADB" "${ADB_ARGS[@]}" install -r "$APK"
 
 echo "== Lanzando app =="
-"$ADB" "${ADB_ARGS[@]}" shell am start -n com.surfans.player/.MainActivity
+"$ADB" "${ADB_ARGS[@]}" shell am start -n com.f20pro_mp.player/.MainActivity
 echo "Listo."

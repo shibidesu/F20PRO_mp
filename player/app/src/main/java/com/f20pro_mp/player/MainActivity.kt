@@ -1,4 +1,4 @@
-package com.surfans.player
+package com.f20pro_mp.player
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -35,26 +35,26 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.surfans.player.audio.AppContext
-import com.surfans.player.audio.PlaybackController
-import com.surfans.player.audio.PlaybackService
-import com.surfans.player.data.Accent
-import com.surfans.player.data.DominantColors
-import com.surfans.player.data.Library
-import com.surfans.player.data.PlaylistStore
-import com.surfans.player.data.Prefs
-import com.surfans.player.data.Song
-import com.surfans.player.data.ThemeMode
-import com.surfans.player.ui.LibraryNav
-import com.surfans.player.ui.LibraryUiState
-import com.surfans.player.ui.LocalColors
-import com.surfans.player.ui.LibraryScreen
-import com.surfans.player.ui.DebugScaleDialog
-import com.surfans.player.ui.PlayerScreen
-import com.surfans.player.ui.ScaledUi
-import com.surfans.player.ui.SettingsScreen
-import com.surfans.player.ui.VolumeOverlayState
-import com.surfans.player.ui.surfansColors
+import com.f20pro_mp.player.audio.AppContext
+import com.f20pro_mp.player.audio.PlaybackController
+import com.f20pro_mp.player.audio.PlaybackService
+import com.f20pro_mp.player.data.Accent
+import com.f20pro_mp.player.data.DominantColors
+import com.f20pro_mp.player.data.Library
+import com.f20pro_mp.player.data.PlaylistStore
+import com.f20pro_mp.player.data.Prefs
+import com.f20pro_mp.player.data.Song
+import com.f20pro_mp.player.data.ThemeMode
+import com.f20pro_mp.player.ui.LibraryNav
+import com.f20pro_mp.player.ui.LibraryUiState
+import com.f20pro_mp.player.ui.LocalColors
+import com.f20pro_mp.player.ui.LibraryScreen
+import com.f20pro_mp.player.ui.DebugScaleDialog
+import com.f20pro_mp.player.ui.PlayerScreen
+import com.f20pro_mp.player.ui.ScaledUi
+import com.f20pro_mp.player.ui.SettingsScreen
+import com.f20pro_mp.player.ui.VolumeOverlayState
+import com.f20pro_mp.player.ui.f20proMpColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -169,7 +169,6 @@ class MainActivity : ComponentActivity() {
         PlaylistStore.ensureLoaded(this)
         // Shuffle/repeat sobreviven al arranque: el estado nace con las prefs.
         PlaybackController.restorePrefs()
-        PlaybackController.applyEq()
 
         // Inmersivo: sin barra de estado ni navegación (pantalla cuadrada 320x320)
         window.setFlags(
@@ -220,7 +219,7 @@ class MainActivity : ComponentActivity() {
             } else {
                 accentPref.hex
             }
-            val colors = surfansColors(dark, accentHex)
+            val colors = f20proMpColors(dark, accentHex)
             CompositionLocalProvider(LocalColors provides colors) {
                 val pager = rememberPagerState(pageCount = { 2 })
                 pagerRef = pager
@@ -242,7 +241,6 @@ class MainActivity : ComponentActivity() {
                 // recomponen en cada tick de reproducción
                 val openSettings: () -> Unit = remember { { showSettings = true } }
                 val openDebug: () -> Unit = remember { { showDebug = true } }
-                val applyEq: () -> Unit = remember { { PlaybackController.applyEq() } }
                 val rescan: () -> Unit = remember { { reloadLibrary() } }
                 val changeTheme: (ThemeMode) -> Unit = remember { { m: ThemeMode -> themeMode = m } }
                 val changeAccent: (Accent) -> Unit = remember { { a: Accent -> accentPref = a } }
@@ -287,7 +285,6 @@ class MainActivity : ComponentActivity() {
                                 prefs = prefs,
                                 onThemeChange = changeTheme,
                                 onAccentChange = changeAccent,
-                                onEqChange = applyEq,
                                 onRescan = rescan,
                                 onOpenDebug = openDebug,
                                 menuScale = menuScale,
@@ -331,7 +328,7 @@ class MainActivity : ComponentActivity() {
      * por gestos activada, el SystemUI de este ROM pinta además una píldora de
      * gesto (`SecondaryHomeHandle`) por encima de la app que sobrevive a
      * `hide(systemBars())`, a `BEHAVIOR_DEFAULT` y a los flags inmersivos
-     * legacy (probado en el SURFANS F20 Pro, Android 12): los insets de la
+     * legacy (probado en el F20 Pro, Android 12): los insets de la
      * barra sí quedan ocultos (contenido a sangre y gestos activos), pero la
      * píldora es una capa de SystemUI que la app no puede ocultar. Se re-aplica
      * el hide en cada recobro de foco y cada vez que las barras reaparecen
@@ -382,7 +379,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Botones físicos del SURFANS F20 Pro, enrutados según la pantalla activa:
+     * Botones físicos del F20 Pro, enrutados según la pantalla activa:
      *  - rueda (giro): en la biblioteca recorre la selección fila a fila SIN tocar
      *    el volumen (se consumen VOLUME_UP/DOWN y F7/F8/DPAD, con dedup de códigos
      *    duplicados); en el reproductor F7/F8 siguen cambiando de pantalla y las
@@ -399,7 +396,7 @@ class MainActivity : ComponentActivity() {
      *    del servicio queda silenciada (swallowHardwareMediaKeys) para no
      *    doble-disparar.
      *
-     *    Nota: el SURFANS F20 Pro no tiene tecla KEYCODE_BACK; su botón físico
+     *    Nota: el F20 Pro no tiene tecla KEYCODE_BACK; su botón físico
      *    «atrás» emite MEDIA_PREVIOUS (tecla 115 del layout Generic.kl), el mismo
      *    que la biblioteca ya trata como «atrás» para ciclar pestañas.
      */

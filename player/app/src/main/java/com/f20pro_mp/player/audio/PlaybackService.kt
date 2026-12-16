@@ -1,4 +1,4 @@
-package com.surfans.player.audio
+package com.f20pro_mp.player.audio
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -15,10 +15,10 @@ import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
-import com.surfans.player.MainActivity
-import com.surfans.player.R
-import com.surfans.player.data.PlayerState
-import com.surfans.player.data.RepeatMode
+import com.f20pro_mp.player.MainActivity
+import com.f20pro_mp.player.R
+import com.f20pro_mp.player.data.PlayerState
+import com.f20pro_mp.player.data.RepeatMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -44,7 +44,7 @@ class PlaybackService : Service() {
         createChannel()
         requestAudioFocus()
 
-        session = MediaSession(this, "SurfansPlayback").apply {
+        session = MediaSession(this, "F20proMpPlayback").apply {
             setCallback(object : MediaSession.Callback() {
                 // Explícitos e idempotentes: onPause pausa, onPlay reanuda.
                 // (Antes ambos llamaban a togglePlayPause(): un doble evento del botón
@@ -130,7 +130,7 @@ class PlaybackService : Service() {
         )
         val song = st.current
         return NotificationCompat.Builder(this, CH)
-            .setContentTitle(song?.title ?: "Surfans")
+            .setContentTitle(song?.title ?: "f20pro_mp")
             .setContentText(song?.artist ?: "Hi-Fi player")
             .setSmallIcon(R.drawable.ic_launcher)
             .setContentIntent(pi)
@@ -160,7 +160,7 @@ class PlaybackService : Service() {
 
     private fun acquireWakeLock() {
         val pm = getSystemService(PowerManager::class.java)
-        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "surfans:playback")?.apply {
+        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "f20pro_mp:playback")?.apply {
             setReferenceCounted(false)
             acquire(12 * 60 * 60 * 1000L)
         }
@@ -179,7 +179,7 @@ class PlaybackService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     companion object {
-        const val CH = "surfans_playback"
+        const val CH = "f20pro_mp_playback"
         const val NOTIF_ID = 1
         fun start(ctx: android.content.Context) =
             ctx.startForegroundService(Intent(ctx, PlaybackService::class.java))

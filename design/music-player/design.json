@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "Surfans — Reproductor de música",
+  "title": "f20pro_mp — Reproductor de música",
   "kind": "prototype",
   "description": "App de música sin barra de estado: pantalla de reproducción a pantalla completa con fondo difuminado, biblioteca con pestañas (canciones, artistas, géneros) y configuración.",
   "artboards": [

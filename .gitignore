@@ -18,7 +18,9 @@ captures/
 Thumbs.db
 *~
 .swp
+TODO.md
 
 # --- Estado local de herramientas (agentes/flowly) ---
 .flowly/
 .agents/
+screenshots/

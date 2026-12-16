@@ -1,4 +1,4 @@
-package com.surfans.player.ui
+package com.f20pro_mp.player.ui
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
