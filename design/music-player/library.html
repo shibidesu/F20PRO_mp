@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca</title>
+<style>
+  :root{
+    --bg: #0b0b10;
+    --surface: #17171f;
+    --surface-2: #20202b;
+    --text: #ffffff;
+    --text-dim: rgba(255,255,255,.55);
+    --accent: #8b78ff;
+    --row-height: 52px;
+    --thumb-size: 40px;
+    --rail-w: 28px;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:320px; height:320px; overflow:hidden; }
+  body{
+    font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    display:flex; flex-direction:column;
+  }
+
+  /* Pestañas como barra inferior pegada al borde de la pantalla */
+  .tabs{
+    flex:none;
+    display:flex; gap:6px;
+    padding: 0 12px;
+    background: var(--bg);
+    border-top: 1px solid var(--surface-2);
+  }
+  .tab{
+    flex:1;
+    padding: 10px 0 12px;
+    background:none; border:none; cursor:pointer;
+    font: inherit; font-size:12px; font-weight:600; white-space:nowrap;
+    color: var(--text-dim);
+    border-bottom: 2.5px solid transparent;
+    transition: color .15s;
+  }
+  .tab.active{ color: var(--text); border-bottom-color: var(--accent); }
+
+  /* Cuerpo: lista + índice alfabético (sin barra de desplazamiento) */
+  .body{
+    flex:1 1 auto; min-height:0;
+    display:flex;
+  }
+  .list{
+    flex:1 1 auto; min-width:0;
+    overflow-y:auto;
+    padding: 2px 0 10px;
+    position:relative;
+    scrollbar-width: none;          /* Firefox */
+    -ms-overflow-style: none;
+  }
+  .list::-webkit-scrollbar{ display:none; } /* Chrome/Safari/WebView */
+  .list[hidden]{ display:none; }
+
+  .section-letter{
+    position:sticky; top:0;
+    padding: 6px 14px 3px;
+    font-size:11px; font-weight:700; letter-spacing:.08em;
+    color: var(--accent);
+    background: var(--bg);
+  }
+  .row{
+    width:100%;
+    display:flex; align-items:center; gap:12px;
+    padding: 6px 14px;
+    background:none; border:none; cursor:pointer;
+    text-align:left; font:inherit; color:inherit;
+    min-height: var(--row-height);
+  }
+  .row:active{ background: var(--surface); }
+  /* Resalte de la canción por la que va la rueda del dispositivo */
+  .row.scrub{ background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .row.scrub .name{ color: var(--accent); }
+  .row.scrub .sub{ color: var(--text); }
+  .thumb{
+    flex:none; width: var(--thumb-size); height: var(--thumb-size);
+    border-radius: 9px; overflow:hidden;
+  }
+  .thumb.round{ border-radius: 50%; }
+  .thumb svg{ width:100%; height:100%; display:block; }
+  .row .name{ font-size:14px; font-weight:600; }
+  .row .sub{ font-size:12px; color: var(--text-dim); margin-top:2px; }
+
+  /* Barra de desplazamiento ancha y corta, cómoda para arrastrar con el dedo */
+  .rail{
+    flex:none; width: var(--rail-w);
+    position:relative;
+    touch-action: none;
+    user-select:none; -webkit-user-select:none;
+    cursor:pointer;
+  }
+  .rail-thumb{
+    position:absolute; right:4px; top:0;
+    width:18px; height:64px; border-radius:9px;
+    background:rgba(255,255,255,.38);
+    pointer-events:none;
+  }
+  .rail[hidden]{ display:none; }
+
+  /* Miniaturas de colores (portadas y avatares de ejemplo) */
+  .t1{ background: linear-gradient(135deg,#7b2d64,#f7764a); }
+  .t2{ background: linear-gradient(135deg,#1f6f8b,#54cbc0); }
+  .t3{ background: linear-gradient(135deg,#41295a,#2f0743); }
+  .t4{ background: linear-gradient(135deg,#c33764,#1d2671); }
+  .t5{ background: linear-gradient(135deg,#0f2027,#2c5364); }
+  .t6{ background: linear-gradient(135deg,#e65c00,#f9d423); }
+  .t7{ background: linear-gradient(135deg,#3a1c71,#d76d77); }
+  .t8{ background: linear-gradient(135deg,#134e5e,#71b280); }
+</style>
+</head>
+<body>
+
+<div class="body">
+  <!-- Lista completa de canciones, sin categorizar por letras:
+       los tramos por letra solo existen como anclas del índice alfabético -->
+  <div class="list" data-tab-panel="canciones" data-dc-id="lista-canciones">
+    <div class="section" data-letter="A">
+      <button class="row"><span class="thumb t6"></span><span><span class="name">Amanecer dorado</span><br><span class="sub">Trío Solar</span></span></button>
+    </div>
+    <div class="section" data-letter="C">
+      <button class="row"><span class="thumb t7"></span><span><span class="name">Carretera 66</span><br><span class="sub">Los Ámbar</span></span></button>
+      <button class="row"><span class="thumb t3"></span><span><span class="name">Ciudad dormida</span><br><span class="sub">Los Ámbar</span></span></button>
+    </div>
+    <div class="section" data-letter="H">
+      <button class="row"><span class="thumb t1"></span><span><span class="name">Horizonte de Neón</span><br><span class="sub">Surfans</span></span></button>
+    </div>
+    <div class="section" data-letter="L">
+      <button class="row"><span class="thumb t5"></span><span><span class="name">Luna de Invierno</span><br><span class="sub">Nora Vidal</span></span></button>
+    </div>
+    <div class="section" data-letter="M">
+      <button class="row"><span class="thumb t2"></span><span><span class="name">Mareas de Coral</span><br><span class="sub">Marina Luz</span></span></button>
+    </div>
+    <div class="section" data-letter="S">
+      <button class="row"><span class="thumb t8"></span><span><span class="name">Sal y Luz</span><br><span class="sub">Marina Luz</span></span></button>
+    </div>
+    <div class="section" data-letter="V">
+      <button class="row"><span class="thumb t4"></span><span><span class="name">Viento Sur</span><br><span class="sub">Surfans</span></span></button>
+    </div>
+  </div>
+
+  <div class="list" data-tab-panel="artistas" data-dc-id="lista-artistas" hidden>
+    <div class="section" data-letter="C">
+      <div class="section-letter">C</div>
+      <button class="row"><span class="thumb round t6"></span><span class="name">Cala Eléctrica</span></button>
+    </div>
+    <div class="section" data-letter="L">
+      <div class="section-letter">L</div>
+      <button class="row"><span class="thumb round t3"></span><span class="name">Los Ámbar</span></button>
+    </div>
+    <div class="section" data-letter="M">
+      <div class="section-letter">M</div>
+      <button class="row"><span class="thumb round t2"></span><span class="name">Marina Luz</span></button>
+    </div>
+    <div class="section" data-letter="N">
+      <div class="section-letter">N</div>
+      <button class="row"><span class="thumb round t5"></span><span class="name">Nora Vidal</span></button>
+    </div>
+    <div class="section" data-letter="S">
+      <div class="section-letter">S</div>
+      <button class="row"><span class="thumb round t1"></span><span class="name">Surfans</span></button>
+    </div>
+    <div class="section" data-letter="T">
+      <div class="section-letter">T</div>
+      <button class="row"><span class="thumb round t7"></span><span class="name">Trío Solar</span></button>
+    </div>
+  </div>
+
+  <div class="list" data-tab-panel="generos" data-dc-id="lista-generos" hidden>
+    <div class="section" data-letter="E">
+      <div class="section-letter">E</div>
+      <button class="row"><span class="thumb t2"></span><span class="name">Electronic</span></button>
+    </div>
+    <div class="section" data-letter="F">
+      <div class="section-letter">F</div>
+      <button class="row"><span class="thumb t6"></span><span class="name">Folk</span></button>
+    </div>
+    <div class="section" data-letter="I">
+      <div class="section-letter">I</div>
+      <button class="row"><span class="thumb t7"></span><span class="name">Indie</span></button>
+    </div>
+    <div class="section" data-letter="J">
+      <div class="section-letter">J</div>
+      <button class="row"><span class="thumb t5"></span><span class="name">Jazz</span></button>
+    </div>
+    <div class="section" data-letter="P">
+      <div class="section-letter">P</div>
+      <button class="row"><span class="thumb t1"></span><span class="name">Pop</span></button>
+    </div>
+    <div class="section" data-letter="R">
+      <div class="section-letter">R</div>
+      <button class="row"><span class="thumb t8"></span><span class="name">Rock</span></button>
+    </div>
+  </div>
+
+  <!-- Índice alfabético: solo se activan las letras presentes en la lista -->
+  <div class="list" data-tab-panel="playlists" data-dc-id="lista-playlists" hidden>
+    <div class="section" data-letter="A">
+      <button class="row"><span class="thumb t1"></span><span><span class="name">Atardeceres</span><br><span class="sub">12 canciones</span></span></button>
+    </div>
+    <div class="section" data-letter="D">
+      <button class="row"><span class="thumb t5"></span><span><span class="name">Deep Surf</span><br><span class="sub">23 canciones</span></span></button>
+    </div>
+    <div class="section" data-letter="F">
+      <button class="row"><span class="thumb t6"></span><span><span class="name">Fiesta en la Playa</span><br><span class="sub">18 canciones</span></span></button>
+    </div>
+    <div class="section" data-letter="M">
+      <button class="row"><span class="thumb t2"></span><span><span class="name">Mixsurf</span><br><span class="sub">9 canciones</span></span></button>
+    </div>
+    <div class="section" data-letter="O">
+      <button class="row"><span class="thumb t7"></span><span><span class="name">Olas de Neón</span><br><span class="sub">31 canciones</span></span></button>
+    </div>
+    <div class="section" data-letter="S">
+      <button class="row"><span class="thumb t3"></span><span><span class="name">Surf Sessions</span><br><span class="sub">15 canciones</span></span></button>
+    </div>
+  </div>
+
+  <!-- Índice alfabético: solo se activan las letras presentes en la lista -->
+  <nav class="rail" data-dc-id="indice-alfabetico" aria-label="Desplazamiento de la lista"><div class="rail-thumb"></div></nav>
+</div>
+
+<nav class="tabs" data-dc-id="pestanas" role="tablist">
+  <button class="tab active" data-tab="canciones" data-dc-id="pestana-canciones" role="tab" aria-selected="true">Canciones</button>
+  <button class="tab" data-tab="artistas" data-dc-id="pestana-artistas" role="tab" aria-selected="false">Artistas</button>
+  <button class="tab" data-tab="generos" data-dc-id="pestana-generos" role="tab" aria-selected="false">Géneros</button>
+  <button class="tab" data-tab="playlists" data-dc-id="pestana-playlists" role="tab" aria-selected="false">Playlists</button>
+</nav>
+
+<script>
+  // Pestañas + barra de desplazamiento táctil (pulgar ancho y corto)
+  (function(){
+    var tabs = document.querySelectorAll('.tab');
+    var panels = document.querySelectorAll('[data-tab-panel]');
+    var rail = document.querySelector('.rail');
+    var thumb = rail.querySelector('.rail-thumb');
+    var THUMB_H = 64; // pulgar corto y ancho, fácil de agarrar con el dedo
+
+    function activePanel(){
+      return document.querySelector('[data-tab-panel]:not([hidden])');
+    }
+    // El pulgar sigue la posición del scroll de la lista activa
+    function updateThumb(){
+      var list = activePanel();
+      var h = rail.clientHeight;
+      var maxTop = Math.max(0, h - THUMB_H);
+      var maxScroll = Math.max(1, list.scrollHeight - list.clientHeight);
+      thumb.style.height = THUMB_H + 'px';
+      thumb.style.top = Math.round(list.scrollTop / maxScroll * maxTop) + 'px';
+    }
+    // Arrastrar: el centro del pulgar sigue al dedo y desplaza la lista
+    var dragging = false;
+    function scrollFromPointer(clientY){
+      var list = activePanel();
+      var r = rail.getBoundingClientRect();
+      var maxTop = Math.max(1, r.height - THUMB_H);
+      var maxScroll = Math.max(1, list.scrollHeight - list.clientHeight);
+      var top = Math.max(0, Math.min(maxTop, clientY - r.top - THUMB_H / 2));
+      list.scrollTop = top / maxTop * maxScroll;
+      updateThumb();
+    }
+    rail.addEventListener('pointerdown', function(e){
+      dragging = true;
+      rail.setPointerCapture(e.pointerId);
+      scrollFromPointer(e.clientY);
+      e.preventDefault();
+    });
+    rail.addEventListener('pointermove', function(e){
+      if (dragging) scrollFromPointer(e.clientY);
+    });
+    rail.addEventListener('pointerup', function(){ dragging = false; });
+    rail.addEventListener('pointercancel', function(){ dragging = false; });
+
+    // Rueda del dispositivo: avanza o retrocede canción a canción y
+    // resalta la canción por la que va (la más cercana al centro de la vista)
+    function highlightScrub(list){
+      var rows = list.querySelectorAll('.row');
+      if (!rows.length) return;
+      var center = list.scrollTop + list.clientHeight / 2;
+      var best = null, bestD = Infinity;
+      rows.forEach(function(r){
+        var d = Math.abs(r.offsetTop + r.offsetHeight / 2 - center);
+        if (d < bestD){ bestD = d; best = r; }
+      });
+      rows.forEach(function(r){ r.classList.toggle('scrub', r === best); });
+    }
+    panels.forEach(function(p){
+      p.addEventListener('wheel', function(e){
+        e.preventDefault();
+        var rows = p.querySelectorAll('.row');
+        var step = rows.length ? rows[0].offsetHeight : 52;
+        p.scrollTop += (e.deltaY > 0 ? 1 : -1) * step;
+        updateThumb();
+        highlightScrub(p);
+      }, { passive:false });
+      p.addEventListener('scroll', function(){
+        updateThumb();
+        highlightScrub(p);
+      });
+    });
+
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+        tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+        panels.forEach(function(p){
+          p.hidden = p.getAttribute('data-tab-panel') !== tab.dataset.tab;
+          p.querySelectorAll('.row.scrub').forEach(function(r){ r.classList.remove('scrub'); });
+        });
+        updateThumb();
+      });
+    });
+    updateThumb();
+  })();
+</script>
+</body>
+</html>

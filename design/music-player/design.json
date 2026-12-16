@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "title": "Surfans — Reproductor de música",
+  "kind": "prototype",
+  "description": "App de música sin barra de estado: pantalla de reproducción a pantalla completa con fondo difuminado, biblioteca con pestañas (canciones, artistas, géneros) y configuración.",
+  "artboards": [
+    {
+      "id": "player-dark",
+      "title": "Reproducción (oscuro)",
+      "file": "player-dark.html",
+      "width": 320,
+      "height": 320,
+      "group": "player"
+    },
+    {
+      "id": "player-light",
+      "title": "Reproducción (claro)",
+      "file": "player-light.html",
+      "width": 320,
+      "height": 320,
+      "group": "player"
+    },
+    {
+      "id": "player-sin-controles",
+      "title": "Reproducción (sin repeat/shuffle)",
+      "file": "player-sin-controles.html",
+      "width": 320,
+      "height": 320,
+      "group": "player"
+    },
+    {
+      "id": "player-volumen",
+      "title": "Reproducción — Volumen",
+      "file": "player-volumen.html",
+      "width": 320,
+      "height": 320,
+      "group": "player"
+    },
+    {
+      "id": "library",
+      "title": "Biblioteca",
+      "file": "library.html",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "id": "settings",
+      "title": "Configuración",
+      "file": "settings.html",
+      "width": 320,
+      "height": 320
+    }
+  ]
+}
