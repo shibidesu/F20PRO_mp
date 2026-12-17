@@ -1,21 +1,19 @@
-# f20pro_mp
+# F20PRO_mp
 
 A music player built for the **Surfans F20 Pro**: a round 320×320 screen, a scroll
 wheel and a handful of physical buttons. Nothing requires the touchscreen — the
 wheel and the keys drive the whole UI. Kotlin + Jetpack Compose, with a
 bit-perfect audio path to the player's dual ES9018K2M DACs.
 
-## Wheel and buttons
+## Wheel and physical buttons
 
 - **Wheel** scrolls the library lists and switches between player and library.
-- **Wheel click** opens the selected song, artist, genre or playlist, and plays/pauses.
 - **Next / previous** cycle the library tabs (Songs → Artists → Genres → Playlists);
   on the player they skip tracks, and holding them fast-forwards or rewinds.
-- **Previous** also acts as back: closes settings and steps to the previous tab.
-- **Volume wheel** raises the volume donut over the album art.
+- **Previous** also acts as back in the setting menu.
+- **Volume wheel** raises the volume.
 - **Hold** on the player opens the controls overlay (shuffle, repeat, settings).
-- Optional **iPod-style wheel acceleration**: consecutive clicks in the same
-  direction speed the list up, with adjustable trigger and top speed.
+- **Swipe** to the right on the album cover to access the library.
 
 ## Features
 
@@ -82,3 +80,6 @@ on GitHub, or build it yourself:
 cd player
 ./gradlew assembleDebug        # or ./install.sh to install on a connected F20 Pro
 ```
+
+
+_Vibecoded only using open-weights LLM in local dev, sorrymasen ヾ(•ω•`)o_

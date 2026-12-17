@@ -236,7 +236,11 @@ private fun <T> sectionedMaps(sections: Map<Char, List<T>>, withRandomRow: Boole
     val itemFlat = IntArray(totalItems)
     val flatToItem = IntArray(totalItems + sections.size) { -1 }
     var flat = 0
-    var gi = 0
+    // Con fila «Aleatorio», el elemento 0 ya es esa fila: el bucle de items
+    // arranca en el elemento 1. Si no, sobrescribiría itemFlat[0] y dejaría el
+    // último elemento sin mapear (0), y centerRow calcularía totalRows = 1:
+    // la rueda movería la selección pero la lista no seguiría (siempre a 0).
+    var gi = if (withRandomRow) 1 else 0
     if (withRandomRow) {
         // La fila «Aleatorio» ocupa la fila 0 del LazyColumn (elemento 0).
         itemFlat[0] = flat
@@ -650,7 +654,9 @@ private fun SongsList(
         selected = selected,
         itemCount = count,
         itemFlat = remember(songs) { IntArray(count) { it } },
-        flatToItem = remember(songs) { IntArray(count) { if (it == 0) 0 else it - 1 } },
+        // Sin separadores y con «Aleatorio» como fila 0, fila y elemento coinciden
+        // (fila i+1 = canción i = elemento i+1): identidad.
+        flatToItem = null,
         prefs = prefs,
         onSelectedChange = onSelectedChange,
         onActivate = { if (selected == 0) onPlayRandom() else if (selected - 1 in songs.indices) onPlaySongs(songs, selected - 1) },
