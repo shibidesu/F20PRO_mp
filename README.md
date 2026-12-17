@@ -1,8 +1,8 @@
 # F20PRO_mp
 
 A music player built for the **Surfans F20 Pro**: a round 320×320 screen, a scroll
-wheel and a handful of physical buttons. Nothing requires the touchscreen — the
-wheel and the keys drive the whole UI. Kotlin + Jetpack Compose, with a
+wheel and a handful of physical buttons. 
+The wheel and the keys drive the whole UI. Kotlin + Jetpack Compose, with a
 bit-perfect audio path to the player's dual ES9018K2M DACs.
 
 ## Wheel and physical buttons
@@ -13,7 +13,7 @@ bit-perfect audio path to the player's dual ES9018K2M DACs.
 - **Previous** also acts as back in the setting menu.
 - **Volume wheel** raises the volume.
 - **Hold** on the player opens the controls overlay (shuffle, repeat, settings).
-- **Swipe** to the right on the album cover to access the library.
+- **Swipe** on the screen to the right on the album cover to access the library.
 
 ## Features
 
@@ -27,7 +27,6 @@ bit-perfect audio path to the player's dual ES9018K2M DACs.
   volume overlay, shuffle and repeat remembered across restarts.
 - **Looks**: dark/light/auto themes, seven accent colors plus a dynamic one taken
   from the artwork, and Spanish/English UI.
-- **Launcher**: registers as HOME, so the device boots straight into the player.
 
 ## Screenshots
 
