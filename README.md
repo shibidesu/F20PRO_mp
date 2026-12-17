@@ -77,7 +77,7 @@ on GitHub, or build it yourself:
 
 ```bash
 cd player
-./gradlew assembleDebug        # or ./install.sh to install on a connected F20 Pro
+./gradlew assembleDebug
 ```
 
 
