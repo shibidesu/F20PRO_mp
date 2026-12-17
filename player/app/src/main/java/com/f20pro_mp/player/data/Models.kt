@@ -13,7 +13,10 @@ data class Song(
     val genre: String? = null,
 )
 
-data class Artist(val name: String, val songCount: Int)
+/** Un artista de la biblioteca. [albumId] es el álbum del que se toma la
+ *  portada de la miniatura de la lista (0 si ninguna de sus pistas trae
+ *  álbum conocido, y la miniatura cae en el degradado). */
+data class Artist(val name: String, val songCount: Int, val albumId: Long = 0)
 
 data class Genre(val name: String, val songCount: Int)
 

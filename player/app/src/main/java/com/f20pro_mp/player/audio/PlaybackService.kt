@@ -19,6 +19,7 @@ import com.f20pro_mp.player.MainActivity
 import com.f20pro_mp.player.R
 import com.f20pro_mp.player.data.PlayerState
 import com.f20pro_mp.player.data.RepeatMode
+import com.f20pro_mp.player.data.strings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -117,7 +118,7 @@ class PlaybackService : Service() {
 
     private fun createChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val ch = NotificationChannel(CH, "Reproducción", NotificationManager.IMPORTANCE_LOW)
+            val ch = NotificationChannel(CH, strings().notificationChannel, NotificationManager.IMPORTANCE_LOW)
             ch.setShowBadge(false)
             getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
         }

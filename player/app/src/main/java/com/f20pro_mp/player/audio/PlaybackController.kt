@@ -310,6 +310,10 @@ object AppContext {
         if (!::appContext.isInitialized) {
             appContext = ctx.applicationContext
             prefs = com.f20pro_mp.player.data.Prefs.get(ctx)
+            // Sincroniza el idioma guardado ANTES de que la UI o el servicio lo
+            // usen (notificación, biblioteca, cadenas de la UI).
+            com.f20pro_mp.player.data.AppLang.current =
+                prefs?.language ?: com.f20pro_mp.player.data.AppLang.ES
         }
     }
     fun get(): android.content.Context = appContext

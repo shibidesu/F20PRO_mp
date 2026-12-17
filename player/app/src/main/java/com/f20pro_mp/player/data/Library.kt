@@ -37,17 +37,104 @@ object Library {
         return out
     }
 
-    /** Canciones de MediaStore excluyendo las carpetas marcadas como eliminadas en Ajustes. */
-    fun songs(context: Context): List<Song> {
-        val out = ArrayList<Song>()
-        val excluded = Prefs.get(context).excludedFolders()
-        val prefixes = excluded.mapNotNull { ex ->
+    /**
+     * Rutas de fichero REALES de las carpetas excluidas de la biblioteca
+     * (Ajustes → Almacenamiento, botón de papelera). Las entradas pueden ser
+     * marcadores («internal» / «sd», resueltos a la ruta de la carpeta de
+     * música por defecto) o rutas absolutas de carpetas añadidas con el
+     * selector y luego eliminadas. Se comparan con [isExcludedPath].
+     *
+     * Una carpeta AÑADIDA a mano gana a la exclusión de la carpeta por defecto
+     * que exactamente coincide: si el usuario excluyó «Tarjeta SD» pero luego
+     * añadió a mano la carpeta Music de la SD, la adición explícita manda y sus
+     * canciones vuelven a verse (evita el estado contradictorio en que la marca
+     * «sd» quedaba excluida y la carpeta añadida a mano no se veía).
+     */
+    fun excludedPaths(context: Context): List<String> {
+        val prefs = Prefs.get(context)
+        val excluded = prefs.excludedFolders()
+        if (excluded.isEmpty()) return emptyList()
+        val paths = excluded.mapNotNull { ex ->
             when (ex) {
                 "internal" -> defaultMusicDirs(context).firstOrNull { it.second == "internal" }?.first
                 "sd" -> defaultMusicDirs(context).firstOrNull { it.second == "sd" }?.first
                 else -> ex
             }
         }.filterNotNull()
+        // La carpeta añadida explícitamente (con su ruta real resuelta) cancela
+        // la exclusión de la carpeta por defecto que coincide exactamente.
+        val added = prefs.folders().mapNotNull { fsPathOfFolderUri(context, it) }.toSet()
+        return if (added.isEmpty()) paths else paths.filter { p -> added.none { a -> p == a } }
+    }
+
+    /**
+     * ¿Está [path] dentro (o es) alguna de las rutas excluidas? Compara por
+     * segmentos de ruta: excluir «/storage/emulated/0/Music» no debe excluir
+     * también una vecina como «/storage/emulated/0/MusicBackup».
+     */
+    fun isExcludedPath(path: String, excluded: List<String>): Boolean =
+        excluded.any { p -> path == p || path.startsWith(if (p.endsWith('/')) p else "$p/") }
+
+    /**
+     * Ruta de fichero real de una carpeta elegida con el selector de Android.
+     * El selector (SAF, proveedor de almacenamiento externo) devuelve URIs tipo
+     * «content://com.android.externalstorage.documents/tree/primary%3AMusic»:
+     * su identificador de documento («primary:Music», «1A2B-3C4D:Music/X») se
+     * traduce aquí a «/storage/emulated/0/Music» o «/storage/1A2B-3C4D/Music/X»
+     * para poder compararlas con las rutas DATA de MediaStore y pasarlas a
+     * [android.media.MediaScannerConnection.scanFile]. La ruta del URI
+     * («/tree/primary:Music») NO es una ruta de fichero: antes se pasaba tal
+     * cual al escáner, que la ignoraba en silencio. Devuelve null si la URI no
+     * procede del proveedor de almacenamiento externo (no se puede mapear a
+     * disco).
+     */
+    fun fsPathOfFolderUri(context: Context, uriStr: String): String? = runCatching {
+        val uri = android.net.Uri.parse(uriStr)
+        when (uri.scheme) {
+            "file" -> uri.path
+            "content" -> {
+                // El selector (OpenDocumentTree) devuelve URIs de tipo TREE
+                // («…/tree/<docId>»); DocumentsContract.getDocumentId sólo entiende
+                // «…/document/<docId>» y devuelve null para los tree (la carpeta
+                // no se resolvía a ruta de disco y la exclusión/inclusión fallaba
+                // en silencio). El docId se saca directo de la ruta decodificada
+                // (uri.path ya viene sin %XX), válido para tree y document.
+                val rawPath = uri.path
+                val docId = when {
+                    rawPath == null -> null
+                    rawPath.startsWith("/tree/") -> rawPath.removePrefix("/tree/")
+                    rawPath.startsWith("/document/") -> rawPath.removePrefix("/document/")
+                    else -> null
+                }
+                if (docId != null && uri.authority == "com.android.externalstorage.documents") {
+                    val sep = docId.indexOf(':')
+                    if (sep <= 0) null else {
+                        val vol = docId.substring(0, sep)
+                        val rel = docId.substring(sep + 1)
+                        val base = if (vol.equals("primary", ignoreCase = true)) {
+                            android.os.Environment.getExternalStorageDirectory().absolutePath
+                        } else {
+                            val sm = context.getSystemService(Context.STORAGE_SERVICE)
+                                as? android.os.storage.StorageManager
+                            sm?.storageVolumes?.firstOrNull { it.directory?.name.equals(vol, true) }?.directory?.absolutePath
+                                ?: java.io.File("/storage/$vol").takeIf { it.isDirectory }?.absolutePath
+                        }
+                        when {
+                            base == null -> null
+                            rel.isEmpty() -> base
+                            else -> "$base/$rel"
+                        }
+                    }
+                } else rawPath?.takeIf { it.startsWith("/storage") }
+            }
+            else -> null
+        }
+    }.getOrNull()
+
+    /** Canciones de MediaStore excluyendo las carpetas marcadas como eliminadas en Ajustes. */
+    fun songs(context: Context): List<Song> {
+        val out = ArrayList<Song>()
+        val excluded = excludedPaths(context)
         val coll = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
         val proj = arrayOf(
             MediaStore.Audio.Media._ID,
@@ -60,37 +147,45 @@ object Library {
             MediaStore.Audio.Media.DATA,
         )
         val sel = "${MediaStore.Audio.Media.IS_MUSIC}!=0"
-        context.contentResolver.query(coll, proj, sel, null, "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC")?.use { c ->
-            val idI = c.getColumnIndexOrThrow(MediaStore.Audio.Media._ID)
-            val titleI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE)
-            val artistI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
-            val albumI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM)
-            val albumIdI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)
-            val durI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
-            val trackI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.TRACK)
-            val dataI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DATA)
-            while (c.moveToNext()) {
-                val path = c.getString(dataI) ?: continue
-                val ext = path.substringAfterLast('.', "").lowercase()
-                if (ext !in AUDIO_EXT) continue
-                if (prefixes.any { path.startsWith(it) }) continue
-                out += Song(
-                    id = c.getLong(idI),
-                    title = c.getString(titleI) ?: "(sin título)",
-                    artist = cleanArtist(c.getString(artistI)),
-                    album = c.getString(albumI) ?: "(sin álbum)",
-                    albumId = c.getLong(albumIdI),
-                    durationMs = c.getLong(durI),
-                    trackNo = c.getInt(trackI),
-                    path = path,
-                )
+        // MediaStore puede lanzar excepciones transitorias en este dispositivo
+        // («Volume external_primary not found» cuando la SD se está remontando o
+        // MediaProvider se reinicia). Sin contener, la excepción revienta el hilo
+        // de recarga de la biblioteca (FATAL EXCEPTION en Thread-2 y muerte de la
+        // app). Si falla, devolvemos lo recogido hasta entonces (vacío al primer
+        // intento) y el próximo recarga (onResume / «Escanear») lo reintenta.
+        runCatching {
+            context.contentResolver.query(coll, proj, sel, null, "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC")?.use { c ->
+                val idI = c.getColumnIndexOrThrow(MediaStore.Audio.Media._ID)
+                val titleI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE)
+                val artistI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
+                val albumI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM)
+                val albumIdI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)
+                val durI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
+                val trackI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.TRACK)
+                val dataI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DATA)
+                while (c.moveToNext()) {
+                    val path = c.getString(dataI) ?: continue
+                    val ext = path.substringAfterLast('.', "").lowercase()
+                    if (ext !in AUDIO_EXT) continue
+                    if (isExcludedPath(path, excluded)) continue
+                    out += Song(
+                        id = c.getLong(idI),
+                        title = c.getString(titleI) ?: Strings.current.noTitle,
+                        artist = cleanArtist(c.getString(artistI)),
+                        album = c.getString(albumI) ?: Strings.current.noAlbum,
+                        albumId = c.getLong(albumIdI),
+                        durationMs = c.getLong(durI),
+                        trackNo = c.getInt(trackI),
+                        path = path,
+                    )
+                }
             }
         }
         return out
     }
 
     private fun cleanArtist(a: String?): String =
-        if (a.isNullOrBlank() || a == "<unknown>") "Artista desconocido" else a
+        if (a.isNullOrBlank() || a == "<unknown>") Strings.current.unknownArtist else a
 
     /** Marcadores de colaboración dentro del campo ARTIST de las etiquetas:
      *  «feat.», «ft.», «featuring», «starring», «con.» o «with» (con o sin punto
@@ -153,7 +248,7 @@ object Library {
     fun artistsFrom(songs: List<Song>, grouping: ArtistGrouping = ArtistGrouping.SEPARATE): List<Artist> {
         if (grouping == ArtistGrouping.SEPARATE) {
             return songs.groupBy { it.artist }
-                .map { (name, list) -> Artist(name, list.size) }
+                .map { (name, list) -> Artist(name, list.size, coverAlbumOf(list)) }
                 .sortedBy { it.name.lowercase() }
         }
         // «Solo principal»: una entrada por artista principal. Las grafías que
@@ -166,26 +261,69 @@ object Library {
                 val display = list.groupBy { mainArtistOf(it.artist) }
                     .maxByOrNull { it.value.size }?.key
                     ?: mainArtistOf(list.first().artist)
-                Artist(display, list.size)
+                Artist(display, list.size, coverAlbumOf(list))
             }
             .sortedBy { it.name.lowercase() }
     }
 
+    /** Portada de la miniatura de un artista: el álbum de la primera pista del
+     *  grupo con álbum conocido (`songs` llega ordenada por título); 0 si
+     *  ninguna trae álbum, y la miniatura cae en el degradado. */
+    private fun coverAlbumOf(list: List<Song>): Long =
+        list.firstOrNull { it.albumId > 0 }?.albumId ?: 0L
+
+    /**
+     * Géneros de MediaStore. Con carpetas excluidas (Ajustes → Almacenamiento),
+     * solo se listan los géneros que tienen alguna pista fuera de ellas: un
+     * género cuyas canciones vivan todas en carpetas excluidas desaparece de la
+     * pestaña «Géneros» en vez de seguir mostrando pistas que ya no están en
+     * la biblioteca. Sin exclusiones activas se listan todos (comportamiento
+     * de siempre, sin consultas extra).
+     */
     fun genres(context: Context): List<Genre> {
+        val excluded = excludedPaths(context)
         val out = ArrayList<Genre>()
-        val proj = arrayOf(MediaStore.Audio.Genres.NAME)
-        context.contentResolver.query(
-            MediaStore.Audio.Genres.EXTERNAL_CONTENT_URI, proj, null, null,
-            "${MediaStore.Audio.Genres.NAME} COLLATE NOCASE ASC"
-        )?.use { c ->
-            val nameI = c.getColumnIndexOrThrow(MediaStore.Audio.Genres.NAME)
-            while (c.moveToNext()) {
-                val n = c.getString(nameI) ?: continue
-                if (n.isNotBlank()) out += Genre(n, 0)
+        val proj = arrayOf(MediaStore.Audio.Genres._ID, MediaStore.Audio.Genres.NAME)
+        // runCatching: misma contención que en [songs] contra los fallos
+        // transitorios de MediaStore («Volume external_primary not found»).
+        runCatching {
+            context.contentResolver.query(
+                MediaStore.Audio.Genres.EXTERNAL_CONTENT_URI, proj, null, null,
+                "${MediaStore.Audio.Genres.NAME} COLLATE NOCASE ASC"
+            )?.use { c ->
+                val idI = c.getColumnIndexOrThrow(MediaStore.Audio.Genres._ID)
+                val nameI = c.getColumnIndexOrThrow(MediaStore.Audio.Genres.NAME)
+                while (c.moveToNext()) {
+                    val n = c.getString(nameI) ?: continue
+                    if (n.isBlank()) continue
+                    if (excluded.isNotEmpty() && !genreHasIncludedSong(context, c.getLong(idI), excluded)) continue
+                    out += Genre(n, 0)
+                }
             }
         }
         return out
     }
+
+    /**
+     * ¿Tiene el género alguna pista fuera de las rutas [excluded]? Se consulta
+     * la tabla de miembros del género ([MediaStore.Audio.Genres.Members]) y se
+     * corta en cuanto aparece una pista incluida; si la consulta falla se
+     * conserva el género (comportamiento anterior, «fail-open»). Solo se llama
+     * con exclusiones activas.
+     */
+    private fun genreHasIncludedSong(context: Context, genreId: Long, excluded: List<String>): Boolean =
+        runCatching {
+            val uri = MediaStore.Audio.Genres.Members.getContentUri("external", genreId)
+            context.contentResolver.query(uri, arrayOf(MediaStore.Audio.Media.DATA), null, null, null)?.use { c ->
+                val dataI = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DATA)
+                var found = false
+                while (c.moveToNext() && !found) {
+                    val p = c.getString(dataI)
+                    if (p != null && !isExcludedPath(p, excluded)) found = true
+                }
+                found
+            } ?: false
+        }.getOrDefault(true)
 
     /**
      * Canciones de un artista. Con [ArtistGrouping.MAIN_ONLY] incluye también
@@ -209,6 +347,9 @@ object Library {
     fun songsByGenre(context: Context, genre: String): List<Song> {
         val gid = genreId(context, genre)
         if (gid < 0) return emptyList()
+        // Mismo filtro de carpetas excluidas que [songs]: el detalle de un
+        // género no puede reproducir pistas de carpetas deseleccionadas.
+        val excluded = excludedPaths(context)
         val genreUri = MediaStore.Audio.Genres.Members.getContentUri("external", gid)
         val out = ArrayList<Song>()
         val proj = arrayOf(
@@ -231,9 +372,10 @@ object Library {
                     val path = c.getString(dataI) ?: continue
                     val ext = path.substringAfterLast('.', "").lowercase()
                     if (ext !in AUDIO_EXT) continue
+                    if (isExcludedPath(path, excluded)) continue
                     out += Song(
-                        c.getLong(idI), c.getString(titleI) ?: "(sin título)",
-                        cleanArtist(c.getString(artistI)), c.getString(albumI) ?: "(sin álbum)",
+                        c.getLong(idI), c.getString(titleI) ?: Strings.current.noTitle,
+                        cleanArtist(c.getString(artistI)), c.getString(albumI) ?: Strings.current.noAlbum,
                         c.getLong(albumIdI), c.getLong(durI), c.getInt(trackI), path,
                     )
                 }

@@ -1,6 +1,7 @@
 package com.f20pro_mp.player.ui
 
 import com.f20pro_mp.player.data.Prefs
+import com.f20pro_mp.player.data.Strings
 
 /**
  * Aceleración progresiva de la rueda (ajuste del menú de depuración).
@@ -12,12 +13,12 @@ import com.f20pro_mp.player.data.Prefs
  * sin pausa, más rápido avanza la lista, hasta un tope configurable. Al pausar
  * el giro o cambiar de sentido, la aceleración vuelve a 1×.
  */
-enum class WheelAccelMode(val label: String) {
+enum class WheelAccelMode {
     /** Arranca la aceleración tras X ms de giro continuo. */
-    TIME("Por tiempo"),
+    TIME,
 
     /** Arranca la aceleración tras X pulsaciones seguidas. */
-    STEPS("Por pulsaciones"),
+    STEPS,
 }
 
 /**
@@ -32,15 +33,14 @@ data class WheelAccelConfig(
     val stepPct: Int,
     val maxMult: Int,
 ) {
-    /** Frase explicativa para el menú de depuración. */
-    val hint: String
-        get() = when {
-            !enabled -> "Desactivada: cada clic de la rueda recorre una fila."
-            mode == WheelAccelMode.TIME ->
-                "Tras ${thresholdMs} ms girando sin pausa, cada tramo suma +${stepPct}% de velocidad, hasta ${maxMult}×."
-            else ->
-                "Tras ${thresholdClicks} pulsaciones seguidas, cada clic suma +${stepPct}% de velocidad, hasta ${maxMult}×."
-        }
+    /** Frase explicativa para el menú de depuración, en el idioma [t]. */
+    fun hint(t: Strings): String = when {
+        !enabled -> t.wheelHintOff
+        mode == WheelAccelMode.TIME ->
+            t.wheelHintTime.format(thresholdMs, stepPct, maxMult)
+        else ->
+            t.wheelHintSteps.format(thresholdClicks, stepPct, maxMult)
+    }
 
     fun save(prefs: Prefs) {
         prefs.wheelAccel = enabled

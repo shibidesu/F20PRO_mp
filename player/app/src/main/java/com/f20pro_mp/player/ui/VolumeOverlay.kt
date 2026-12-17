@@ -35,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.f20pro_mp.player.data.LocalStrings
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -129,6 +130,7 @@ private fun VolumeDonut(level: Float, visible: Boolean, accent: Color) {
     // grosor 15/200, arco de 240° con el tercio inferior cortado).
     val size = 190.dp
     val density = LocalDensity.current
+    val t = LocalStrings.current
 
     // Suavizado exponencial (τ = 160 ms): el arco persigue al objetivo cada
     // frame con current += (target − current)·(1 − e^(−dt/τ)). Si la rueda se
@@ -202,7 +204,7 @@ private fun VolumeDonut(level: Float, visible: Boolean, accent: Color) {
         // Etiqueta «VOLUMEN»: centrada de modo que el centro del texto quede a
         // la altura de los extremos del arco (y = 70,5 % del donut: 141/200).
         Text(
-            "VOLUMEN",
+            t.volume,
             color = Color.White.copy(alpha = 0.88f),
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
