@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Palette
@@ -72,8 +73,10 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.f20pro_mp.player.audio.PlaybackController
 import com.f20pro_mp.player.data.Accent
+import com.f20pro_mp.player.data.AppLang
 import com.f20pro_mp.player.data.ArtistGrouping
 import com.f20pro_mp.player.data.Library
+import com.f20pro_mp.player.data.LocalStrings
 import com.f20pro_mp.player.data.Prefs
 import com.f20pro_mp.player.data.ThemeMode
 import kotlinx.coroutines.Dispatchers
@@ -94,7 +97,6 @@ private const val VERSION_TAP_WINDOW_MS = 1_500L
 private const val VERSION_TAPS_TO_TOGGLE = 5
 
 private data class StorageInfo(
-    val label: String,
     val totalBytes: Long,
     val freeBytes: Long,
     val musicDir: String,
@@ -113,7 +115,7 @@ private fun storagesOf(ctx: Context): List<StorageInfo> {
         val dir = Environment.getExternalStorageDirectory()
         val st = StatFs(dir.path)
         val music = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC).absolutePath
-        out += StorageInfo("Almacenamiento interno", st.totalBytes, st.availableBytes, music, false)
+        out += StorageInfo(st.totalBytes, st.availableBytes, music, false)
     }
     if (Build.VERSION.SDK_INT >= 24) {
         runCatching {
@@ -122,7 +124,7 @@ private fun storagesOf(ctx: Context): List<StorageInfo> {
                 if (v.isRemovable && v.state == "mounted") {
                     val dir = v.directory ?: return@forEach
                     val st = StatFs(dir.absolutePath)
-                    out += StorageInfo("Tarjeta SD", st.totalBytes, st.availableBytes, "${dir.absolutePath}/Music", true)
+                    out += StorageInfo(st.totalBytes, st.availableBytes, "${dir.absolutePath}/Music", true)
                 }
             }
         }
@@ -135,12 +137,14 @@ fun SettingsScreen(
     prefs: Prefs,
     onThemeChange: (ThemeMode) -> Unit,
     onAccentChange: (Accent) -> Unit,
+    onLanguageChange: (AppLang) -> Unit = {},
     onRescan: () -> Unit,
     onOpenDebug: () -> Unit = {},
     menuScale: Float = 1f,
 ) {
     val c = LocalColors.current
     val ctx = LocalContext.current
+    val t = LocalStrings.current
     // Estado reactivo en objetos State: el padre NO los lee directamente, así
     // alternar un switch recompon solo su grupo, no la pantalla completa.
     val theme = remember { mutableStateOf(prefs.theme) }
@@ -148,6 +152,7 @@ fun SettingsScreen(
     val batteryAlways = remember { mutableStateOf(prefs.batteryAlways) }
     val showQuality = remember { mutableStateOf(prefs.showQuality) }
     val artistGrouping = remember { mutableStateOf(prefs.artistGrouping) }
+    val language = remember { mutableStateOf(prefs.language) }
     val folders = remember { mutableStateOf(prefs.folders()) }
     val excluded = remember { mutableStateOf(prefs.excludedFolders()) }
     val storages = remember { mutableStateOf<List<StorageInfo>>(emptyList()) }
@@ -194,6 +199,10 @@ fun SettingsScreen(
     }
     LaunchedEffect(scanning.value) {
         if (scanning.value) {
+            // «Escanear ahora» escanea de verdad: lanza MediaScanner sobre las
+            // carpetas incluidas (las excluidas se omiten) y, tras la pausa,
+            // recarga la biblioteca.
+            scanMusic(ctx)
             delay(1600)
             scanning.value = false
             storages.value = withContext(Dispatchers.IO) { storagesOf(ctx) }
@@ -210,11 +219,25 @@ fun SettingsScreen(
                     it, Intent.FLAG_GRANT_READ_URI_PERMISSION
                 )
             }
-            prefs.addFolder(it.toString())
-            // si la carpeta estaba excluida, vuelve a la lista
-            runCatching { Uri.parse(it.toString()).path?.let { p -> prefs.removeExcludedFolder(p) } }
+            // La URI del selector (SAF) se resuelve a ruta de fichero real para
+            // poder excluirla/incluirla en la biblioteca y escanearla (la ruta
+            // del URI, «/tree/primary:Music», no es una ruta de disco).
+            val path = Library.fsPathOfFolderUri(ctx, it.toString())
+            val defaultDir = Library.defaultMusicDirs(ctx).firstOrNull { d -> d.first == path }
+            if (defaultDir != null) {
+                // La carpeta elegida es la de música por defecto (interna o SD):
+                // en vez de duplicarla como «carpeta añadida», se quita su
+                // marcador de exclusión y la fila «Música · …» vuelve a la lista.
+                prefs.removeExcludedFolder(defaultDir.second)
+            } else {
+                prefs.addFolder(it.toString())
+                // Si la carpeta estaba excluida (papelera), vuelve a incluirse.
+                path?.let { p -> prefs.removeExcludedFolder(p) }
+            }
             folders.value = prefs.folders()
-            scanMusic(ctx)
+            excluded.value = prefs.excludedFolders()
+            // Escanea la carpeta (con su ruta real) y recarga la biblioteca.
+            scanning.value = true
         }
     }
 
@@ -226,6 +249,9 @@ fun SettingsScreen(
     }
     val setAccent: (Accent) -> Unit = remember {
         { a: Accent -> accent.value = a; prefs.accent = a; onAccentChange(a) }
+    }
+    val setLanguage: (AppLang) -> Unit = remember {
+        { l: AppLang -> language.value = l; prefs.language = l; onLanguageChange(l) }
     }
     val onAddFolder: () -> Unit = remember(folderPicker) {
         { folderPicker.launch(Uri.parse("content://com.android.externalstorage.documents/root")) }
@@ -239,24 +265,24 @@ fun SettingsScreen(
             .padding(horizontal = 16.dp),
     ) {
         Text(
-            "Configuración", color = c.text, fontSize = 22.sp,
+            t.settingsTitle, color = c.text, fontSize = 22.sp,
             fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 18.dp, bottom = 4.dp),
         )
 
         // ---------------------------------------------------------- Reproducción
-        GroupLabel("Reproducción")
+        GroupLabel(t.groupPlayback)
         PlaybackGroup()
 
         // ------------------------------------------------------------ Apariencia
-        GroupLabel("Apariencia")
-        AppearanceGroup(prefs, theme, accent, batteryAlways, showQuality, openSheet, setTheme, setAccent)
+        GroupLabel(t.groupAppearance)
+        AppearanceGroup(prefs, theme, accent, language, batteryAlways, showQuality, openSheet, setTheme, setAccent)
 
         // ---------------------------------------------------------- Biblioteca
-        GroupLabel("Biblioteca")
+        GroupLabel(t.groupLibrary)
         Group {
             Row(
-                label = "Artistas",
-                value = artistGrouping.value.label,
+                label = t.artists,
+                value = t.groupingLabels[artistGrouping.value] ?: artistGrouping.value.name,
                 icon = { Icon(Icons.Rounded.Groups, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
                 iconBg = iBlue,
                 onClick = { openSheet("artistas") },
@@ -264,34 +290,34 @@ fun SettingsScreen(
         }
 
         // --------------------------------------------------------- Almacenamiento
-        GroupLabel("Almacenamiento")
-        StorageGroup(prefs, folders, excluded, storages, scanning, onAddFolder)
+        GroupLabel(t.groupStorage)
+        StorageGroup(prefs, folders, excluded, storages, scanning, onAddFolder, onRescan)
 
         // ------------------------------------------------------------- Depuración
         // Oculta por defecto: solo aparece al pulsar 5 veces seguidas la fila
         // «Versión» de abajo; otras 5 pulsaciones la vuelven a ocultar.
         if (debugVisible.value) {
-            GroupLabel("Depuración")
+            GroupLabel(t.groupDebug)
             Group {
                 Row(
-                    label = "Escalado por pantalla",
-                    value = "Abrir",
+                    label = t.screenScaling,
+                    value = t.open,
                     icon = { Icon(Icons.Rounded.AspectRatio, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
                     iconBg = iGray,
                     onClick = onOpenDebug,
                 )
                 Row(
-                    label = "Aceleración de rueda",
+                    label = t.wheelAcceleration,
                     value = if (wheelCfg.value.enabled)
-                        "${wheelCfg.value.mode.label} · máx ${wheelCfg.value.maxMult}×"
-                    else "Desactivada",
+                        "${t.wheelModeLabels[wheelCfg.value.mode]} · ${t.wheelMaxMult} ${wheelCfg.value.maxMult}×"
+                    else t.wheelAccelOff,
                     icon = { Icon(Icons.Rounded.Speed, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
                     iconBg = iPurple,
                     onClick = { showWheelDebug = true },
                 )
                 Row(
-                    label = "Avance al mantener sig/ant",
-                    value = "${5 * holdMult.value} s/seg · ${holdMult.value}×",
+                    label = t.holdSeek,
+                    value = "${5 * holdMult.value} ${t.secondsPerSec} · ${holdMult.value}×",
                     icon = { Icon(Icons.Rounded.FastForward, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
                     iconBg = iOrange,
                     onClick = { openSheet("mantener") },
@@ -300,7 +326,7 @@ fun SettingsScreen(
         }
 
         // ---------------------------------------------------------------- Versión
-        GroupLabel("Versión")
+        GroupLabel(t.groupVersion)
         Group {
             Row(
                 label = "F20 Pro Music Player",
@@ -318,14 +344,14 @@ fun SettingsScreen(
 
     // ------------------------------------------------------------- diálogos
     if (sheet == "tema") {
-        Sheet("Tema", scale = menuScale, onDismiss = closeSheet) {
-            MenuOption("Oscuro", theme.value == ThemeMode.DARK) { setTheme(ThemeMode.DARK); sheet = null }
-            MenuOption("Claro", theme.value == ThemeMode.LIGHT) { setTheme(ThemeMode.LIGHT); sheet = null }
-            MenuOption("Automático", theme.value == ThemeMode.AUTO) { setTheme(ThemeMode.AUTO); sheet = null }
+        Sheet(t.theme, scale = menuScale, onDismiss = closeSheet) {
+            MenuOption(t.themeDark, theme.value == ThemeMode.DARK) { setTheme(ThemeMode.DARK); sheet = null }
+            MenuOption(t.themeLight, theme.value == ThemeMode.LIGHT) { setTheme(ThemeMode.LIGHT); sheet = null }
+            MenuOption(t.themeAuto, theme.value == ThemeMode.AUTO) { setTheme(ThemeMode.AUTO); sheet = null }
         }
     }
     if (sheet == "acento") {
-        Sheet("Color de acento", scale = menuScale, onDismiss = closeSheet) {
+        Sheet(t.accentColor, scale = menuScale, onDismiss = closeSheet) {
             Column(Modifier.fillMaxWidth()) {
                 Accent.entries.chunked(4).forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -339,25 +365,31 @@ fun SettingsScreen(
             }
         }
     }
+    if (sheet == "idioma") {
+        Sheet(t.language, scale = menuScale, onDismiss = closeSheet) {
+            MenuOption(t.langEs, language.value == AppLang.ES) { setLanguage(AppLang.ES); sheet = null }
+            MenuOption(t.langEn, language.value == AppLang.EN) { setLanguage(AppLang.EN); sheet = null }
+        }
+    }
     if (sheet == "bateria") {
-        Sheet("Mostrar símbolo de batería", scale = menuScale, onDismiss = closeSheet) {
-            MenuOption("Siempre", batteryAlways.value) { batteryAlways.value = true; prefs.batteryAlways = true; sheet = null }
-            MenuOption("Al mantener", !batteryAlways.value) { batteryAlways.value = false; prefs.batteryAlways = false; sheet = null }
+        Sheet(t.batterySheetTitle, scale = menuScale, onDismiss = closeSheet) {
+            MenuOption(t.batteryAlways, batteryAlways.value) { batteryAlways.value = true; prefs.batteryAlways = true; sheet = null }
+            MenuOption(t.batteryOnHold, !batteryAlways.value) { batteryAlways.value = false; prefs.batteryAlways = false; sheet = null }
         }
     }
     if (sheet == "artistas") {
-        Sheet("Artistas en la biblioteca", scale = menuScale, onDismiss = closeSheet) {
+        Sheet(t.artistsSheetTitle, scale = menuScale, onDismiss = closeSheet) {
             MenuOption(
-                "Separados", artistGrouping.value == ArtistGrouping.SEPARATE,
-                detail = "Cada colaboración aparece como un artista propio",
+                t.groupingSeparate, artistGrouping.value == ArtistGrouping.SEPARATE,
+                detail = t.groupingSeparateDetail,
             ) {
                 artistGrouping.value = ArtistGrouping.SEPARATE
                 prefs.artistGrouping = ArtistGrouping.SEPARATE
                 sheet = null
             }
             MenuOption(
-                "Solo principal", artistGrouping.value == ArtistGrouping.MAIN_ONLY,
-                detail = "Un artista por nombre; colaboraciones y variantes de mayúsculas se agrupan dentro",
+                t.groupingMainOnly, artistGrouping.value == ArtistGrouping.MAIN_ONLY,
+                detail = t.groupingMainOnlyDetail,
             ) {
                 artistGrouping.value = ArtistGrouping.MAIN_ONLY
                 prefs.artistGrouping = ArtistGrouping.MAIN_ONLY
@@ -366,21 +398,19 @@ fun SettingsScreen(
         }
     }
     if (sheet == "mantener") {
-        Sheet("Avance al mantener sig/ant", scale = menuScale, onDismiss = closeSheet) {
+        Sheet(t.holdSeek, scale = menuScale, onDismiss = closeSheet) {
             Text(
-                "Al mantener pulsados los botones físico de siguiente o anterior, " +
-                    "la canción avanza o rebobina mientras se mantiene; al soltar, " +
-                    "la reproducción continúa desde el nuevo punto.",
+                t.holdSeekDesc,
                 color = c.textDim, fontSize = 11.sp,
                 modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
             )
-            MenuOption("1× · 5 segundos por segundo", holdMult.value == 1) {
+            MenuOption(t.holdSeek1x, holdMult.value == 1) {
                 holdMult.value = 1; prefs.holdSeekMult = 1; sheet = null
             }
-            MenuOption("2× · 10 segundos por segundo", holdMult.value == 2) {
+            MenuOption(t.holdSeek2x, holdMult.value == 2) {
                 holdMult.value = 2; prefs.holdSeekMult = 2; sheet = null
             }
-            MenuOption("3× · 15 segundos por segundo", holdMult.value == 3) {
+            MenuOption(t.holdSeek3x, holdMult.value == 3) {
                 holdMult.value = 3; prefs.holdSeekMult = 3; sheet = null
             }
         }
@@ -409,9 +439,10 @@ fun SettingsScreen(
  */
 @Composable
 private fun PlaybackGroup() {
+    val t = LocalStrings.current
     Group {
         Row(
-            label = "Bit-perfect",
+            label = t.bitPerfect,
             value = "DIRECT",
             icon = { Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
             iconBg = iGreen,
@@ -426,40 +457,49 @@ private fun AppearanceGroup(
     prefs: Prefs,
     theme: MutableState<ThemeMode>,
     accent: MutableState<Accent>,
+    language: MutableState<AppLang>,
     batteryAlways: MutableState<Boolean>,
     showQuality: MutableState<Boolean>,
     openSheet: (String) -> Unit,
     setTheme: (ThemeMode) -> Unit,
     setAccent: (Accent) -> Unit,
 ) {
+    val t = LocalStrings.current
     Group {
         Row(
-            label = "Tema",
+            label = t.theme,
             value = when (theme.value) {
-                ThemeMode.DARK -> "Oscuro"
-                ThemeMode.LIGHT -> "Claro"
-                ThemeMode.AUTO -> "Automático"
+                ThemeMode.DARK -> t.themeDark
+                ThemeMode.LIGHT -> t.themeLight
+                ThemeMode.AUTO -> t.themeAuto
             },
             icon = { Icon(Icons.Rounded.LightMode, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
             iconBg = iOrange,
             onClick = { openSheet("tema") },
         )
         Row(
-            label = "Color de acento",
-            value = accent.value.label,
+            label = t.accentColor,
+            value = t.accentNames[accent.value] ?: accent.value.name,
             icon = { Icon(Icons.Rounded.Palette, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
             iconBg = iPink,
             onClick = { openSheet("acento") },
         )
         Row(
-            label = "Batería",
-            value = if (batteryAlways.value) "Siempre" else "Al mantener",
+            label = t.language,
+            value = if (language.value == AppLang.EN) t.langEn else t.langEs,
+            icon = { Icon(Icons.Rounded.Language, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
+            iconBg = iBlue,
+            onClick = { openSheet("idioma") },
+        )
+        Row(
+            label = t.battery,
+            value = if (batteryAlways.value) t.batteryAlways else t.batteryOnHold,
             icon = { Icon(Icons.Rounded.BatteryFull, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
             iconBg = iGreen,
             onClick = { openSheet("bateria") },
         )
         SwitchRow(
-            label = "Mostrar calidad de audio", iconBg = iPurple,
+            label = t.showAudioQuality, iconBg = iPurple,
             icon = { Icon(Icons.Rounded.LibraryMusic, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
             checked = showQuality.value,
             onChange = { showQuality.value = it; prefs.showQuality = it },
@@ -476,8 +516,11 @@ private fun StorageGroup(
     storages: MutableState<List<StorageInfo>>,
     scanning: MutableState<Boolean>,
     onAddFolder: () -> Unit,
+    onRescan: () -> Unit,
 ) {
     val c = LocalColors.current
+    val t = LocalStrings.current
+    val ctx = LocalContext.current
     val internal = storages.value.firstOrNull { !it.removable }
     val sd = storages.value.firstOrNull { it.removable }
     Group {
@@ -492,25 +535,38 @@ private fun StorageGroup(
                 Icon(Icons.Rounded.CreateNewFolder, null, tint = Color.White, modifier = Modifier.size(17.dp))
             }
             Spacer(Modifier.width(12.dp))
-            Text("Añadir carpetas…", color = c.text, fontSize = 14.sp, modifier = Modifier.weight(1f))
+            Text(t.addFolders, color = c.text, fontSize = 14.sp, modifier = Modifier.weight(1f))
             Text("›", color = c.textDim, fontSize = 18.sp)
         }
+        // Quitar una carpeta la EXCLuye de la biblioteca (no solo de la lista de
+        // escaneo): sus canciones deben desaparecer de canciones/artistas/géneros
+        // y no poder reproducirse. La biblioteca se recarga al instante.
         if (internal != null && "internal" !in excluded.value) {
             Divider(c)
-            FolderRow("/Música · Almacenamiento interno", iPurple, Icons.Rounded.Folder) {
-                prefs.addExcludedFolder("internal"); excluded.value = prefs.excludedFolders()
+            FolderRow("${t.musicFolder} · ${t.internalStorage}", iPurple, Icons.Rounded.Folder) {
+                prefs.addExcludedFolder("internal"); excluded.value = prefs.excludedFolders(); onRescan()
             }
         }
         if (sd != null && "sd" !in excluded.value) {
             Divider(c)
-            FolderRow("/Música · Tarjeta SD", iGreen, Icons.Rounded.SdCard) {
-                prefs.addExcludedFolder("sd"); excluded.value = prefs.excludedFolders()
+            FolderRow("${t.musicFolder} · ${t.sdCard}", iGreen, Icons.Rounded.SdCard) {
+                prefs.addExcludedFolder("sd"); excluded.value = prefs.excludedFolders(); onRescan()
             }
         }
         folders.value.forEach { uri ->
             Divider(c)
-            FolderRow(shortFolder(uri), iPurple, Icons.Rounded.Folder) {
-                prefs.removeFolder(uri); folders.value = prefs.folders()
+            FolderRow(shortFolder(ctx, uri), iPurple, Icons.Rounded.Folder) {
+                prefs.removeFolder(uri)
+                // Al quitar una carpeta añadida se excluye su ruta real (o el
+                // marcador «internal»/«sd» si coincide con la carpeta de música
+                // por defecto, y así la fila correspondiente reaparece): sus
+                // canciones dejan de aparecer en la biblioteca.
+                val path = Library.fsPathOfFolderUri(ctx, uri)
+                val marker = Library.defaultMusicDirs(ctx).firstOrNull { it.first == path }?.second
+                if (marker != null) prefs.addExcludedFolder(marker) else path?.let { prefs.addExcludedFolder(it) }
+                folders.value = prefs.folders()
+                excluded.value = prefs.excludedFolders()
+                onRescan()
             }
         }
         Divider(c)
@@ -526,22 +582,33 @@ private fun StorageGroup(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                if (scanning.value) "Escaneando…" else "Escanear ahora",
+                if (scanning.value) t.scanning else t.scanNow,
                 color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
             )
         }
     }
 }
 
+/**
+ * Lanza MediaScanner sobre las carpetas de música INCLUIDAS: las carpetas por
+ * defecto (interna/SD) que no estén excluidas y las carpetas añadidas con el
+ * selector, resueltas a su ruta de fichero real (la ruta del URI SAF, como
+ * «/tree/primary:Music», no es una ruta de disco y el escáner la ignoraba en
+ * silencio). Las carpetas excluidas se omiten: «Escanear ahora» no debe
+ * re-indexar lo que el usuario quitó de la biblioteca.
+ */
 private fun scanMusic(ctx: Context) {
     val prefs = Prefs.get(ctx)
     val excluded = prefs.excludedFolders()
+    val excludedPaths = Library.excludedPaths(ctx)
     val paths = mutableListOf<String>()
     Library.defaultMusicDirs(ctx).forEach { (path, tag) ->
-        if (tag !in excluded && path !in excluded) paths += path
+        if (tag !in excluded && !Library.isExcludedPath(path, excludedPaths)) paths += path
     }
     prefs.folders().forEach { uriStr ->
-        runCatching { Uri.parse(uriStr).path?.let { paths += it } }
+        Library.fsPathOfFolderUri(ctx, uriStr)?.let { p ->
+            if (!Library.isExcludedPath(p, excludedPaths) && paths.none { it == p }) paths += p
+        }
     }
     if (paths.isNotEmpty()) MediaScannerConnection.scanFile(ctx, paths.toTypedArray(), null, null)
 }
@@ -610,6 +677,7 @@ private fun MenuOption(label: String, selected: Boolean, detail: String? = null,
 @Composable
 private fun AccentDot(accent: Accent, active: Boolean, onClick: () -> Unit) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     val brush = if (accent == Accent.DINAMICO) {
         Brush.sweepGradient(
             listOf(
@@ -628,7 +696,7 @@ private fun AccentDot(accent: Accent, active: Boolean, onClick: () -> Unit) {
         )
         Spacer(Modifier.height(5.dp))
         Text(
-            accent.label,
+            t.accentNames[accent] ?: accent.name,
             color = if (active) c.text else c.textDim,
             fontSize = 10.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
             maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -663,10 +731,11 @@ private typealias ColumnScope = androidx.compose.foundation.layout.ColumnScope
 @Composable
 private fun StorageChart(info: StorageInfo) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     val used = info.totalBytes - info.freeBytes
     val frac = (used.toFloat() / info.totalBytes.coerceAtLeast(1)).coerceIn(0.02f, 1f)
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-        Text(info.label, color = c.textDim, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.4.sp)
+        Text(if (info.removable) t.sdCard else t.internalStorage, color = c.textDim, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.4.sp)
         Spacer(Modifier.height(6.dp))
         Row(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(c.surface2)) {
             Box(Modifier.weight(frac).fillMaxSize().background(c.accent))
@@ -675,9 +744,9 @@ private fun StorageChart(info: StorageInfo) {
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Dot(c.accent)
-            Text("${fmtGb(used)} GB usados", color = c.textDim, fontSize = 12.sp, maxLines = 1)
+            Text("${fmtGb(used)} ${t.gbUsed}", color = c.textDim, fontSize = 12.sp, maxLines = 1)
             Spacer(Modifier.weight(1f))
-            Text("${fmtGb(info.totalBytes)} GB en total", color = c.textDim, fontSize = 12.sp, maxLines = 1)
+            Text("${fmtGb(info.totalBytes)} ${t.gbTotal}", color = c.textDim, fontSize = 12.sp, maxLines = 1)
         }
     }
 }
@@ -685,6 +754,7 @@ private fun StorageChart(info: StorageInfo) {
 @Composable
 private fun FolderRow(label: String, iconBg: Color, icon: ImageVector, onRemove: () -> Unit) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -698,7 +768,7 @@ private fun FolderRow(label: String, iconBg: Color, icon: ImageVector, onRemove:
             Modifier.size(30.dp).clip(RoundedCornerShape(8.dp))
                 .background(Color(0x1FFF6B6B)).clickable { onRemove() },
             contentAlignment = Alignment.Center,
-        ) { Icon(Icons.Rounded.Delete, "eliminar", tint = Color(0xFFFF6B6B), modifier = Modifier.size(16.dp)) }
+        ) { Icon(Icons.Rounded.Delete, t.delete, tint = Color(0xFFFF6B6B), modifier = Modifier.size(16.dp)) }
     }
 }
 
@@ -716,6 +786,7 @@ fun DebugScaleDialog(
     onClose: () -> Unit,
 ) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     Dialog(onDismissRequest = onClose) {
         // Este diálogo también se escala con «Submenús»: al tocar esa fila se
         // redimensiona en vivo, que sirve de previsualización.
@@ -728,20 +799,20 @@ fun DebugScaleDialog(
                     .background(c.surface)
                     .padding(16.dp),
             ) {
-                Text("Escalado por pantalla", color = c.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(t.screenScaling, color = c.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
-                Text("Tamaño de cada pantalla y de los submenús en % del base", color = c.textDim, fontSize = 11.sp)
+                Text(t.screenScalingDesc, color = c.textDim, fontSize = 11.sp)
                 Spacer(Modifier.height(10.dp))
-                ScaleRow("Reproductor", playerScale, onPlayer)
-                ScaleRow("Biblioteca", libraryScale, onLibrary)
-                ScaleRow("Ajustes", settingsScale, onSettings)
-                ScaleRow("Submenús", menuScale, onMenu)
+                ScaleRow(t.scalePlayer, playerScale, onPlayer)
+                ScaleRow(t.scaleLibrary, libraryScale, onLibrary)
+                ScaleRow(t.scaleSettings, settingsScale, onSettings)
+                ScaleRow(t.scaleMenus, menuScale, onMenu)
                 Spacer(Modifier.height(12.dp))
                 Box(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.accent)
                         .clickable(onClick = onClose).padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center,
-                ) { Text("Cerrar", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
+                ) { Text(t.close, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
             }
         }
     }
@@ -777,6 +848,7 @@ fun DebugWheelDialog(
     onClose: () -> Unit,
 ) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     Dialog(onDismissRequest = onClose) {
         ScaledUi(menuScale) {
             Column(
@@ -787,12 +859,12 @@ fun DebugWheelDialog(
                     .background(c.surface)
                     .padding(16.dp),
             ) {
-                Text("Aceleración de rueda", color = c.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(t.wheelAcceleration, color = c.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
-                Text(cfg.hint, color = c.textDim, fontSize = 11.sp)
+                Text(cfg.hint(t), color = c.textDim, fontSize = 11.sp)
                 Spacer(Modifier.height(8.dp))
                 SwitchRow(
-                    label = "Aceleración", iconBg = iPurple,
+                    label = t.acceleration, iconBg = iPurple,
                     icon = { Icon(Icons.Rounded.Speed, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
                     checked = cfg.enabled,
                     onChange = { onChange(cfg.copy(enabled = it)) },
@@ -802,7 +874,7 @@ fun DebugWheelDialog(
                 // pueden preconfigurar antes de activarla.
                 Column(Modifier.alpha(if (cfg.enabled) 1f else 0.45f)) {
                     Text(
-                        "Modo", color = c.textDim, fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
+                        t.wheelMode, color = c.textDim, fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
                         letterSpacing = 0.4.sp, modifier = Modifier.padding(bottom = 6.dp),
                     )
                     Row(
@@ -819,7 +891,7 @@ fun DebugWheelDialog(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    m.label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                                    t.wheelModeLabels[m] ?: m.name, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                                     color = if (active) Color.White else c.textDim, maxLines = 1,
                                 )
                             }
@@ -828,27 +900,27 @@ fun DebugWheelDialog(
                     Spacer(Modifier.height(8.dp))
                     if (cfg.mode == WheelAccelMode.TIME) {
                         StepRow(
-                            "Umbral", "${cfg.thresholdMs} ms",
+                            t.wheelThreshold, "${cfg.thresholdMs} ms",
                             canMinus = cfg.thresholdMs > 200, canPlus = cfg.thresholdMs < 3000,
                             onMinus = { onChange(cfg.copy(thresholdMs = cfg.thresholdMs - 100)) },
                             onPlus = { onChange(cfg.copy(thresholdMs = cfg.thresholdMs + 100)) },
                         )
                     } else {
                         StepRow(
-                            "Umbral", "${cfg.thresholdClicks} clics",
+                            t.wheelThreshold, "${cfg.thresholdClicks} ${t.wheelClicks}",
                             canMinus = cfg.thresholdClicks > 2, canPlus = cfg.thresholdClicks < 20,
                             onMinus = { onChange(cfg.copy(thresholdClicks = cfg.thresholdClicks - 1)) },
                             onPlus = { onChange(cfg.copy(thresholdClicks = cfg.thresholdClicks + 1)) },
                         )
                     }
                     StepRow(
-                        "Incremento", "+${cfg.stepPct} %",
+                        t.wheelIncrement, "+${cfg.stepPct} %",
                         canMinus = cfg.stepPct > 25, canPlus = cfg.stepPct < 200,
                         onMinus = { onChange(cfg.copy(stepPct = cfg.stepPct - 25)) },
                         onPlus = { onChange(cfg.copy(stepPct = cfg.stepPct + 25)) },
                     )
                     StepRow(
-                        "Máximo", "${cfg.maxMult}×",
+                        t.wheelMax, "${cfg.maxMult}×",
                         canMinus = cfg.maxMult > 2, canPlus = cfg.maxMult < 8,
                         onMinus = { onChange(cfg.copy(maxMult = cfg.maxMult - 1)) },
                         onPlus = { onChange(cfg.copy(maxMult = cfg.maxMult + 1)) },
@@ -859,7 +931,7 @@ fun DebugWheelDialog(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.accent)
                         .clickable(onClick = onClose).padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center,
-                ) { Text("Cerrar", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
+                ) { Text(t.close, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
             }
         }
     }
@@ -963,8 +1035,17 @@ private fun Row(
     }
 }
 
-private fun shortFolder(uri: String): String =
-    uri.substringAfterLast('/').replace("%20", " ").ifBlank { uri }
+/**
+ * Nombre legible de una carpeta añadida: la última sección de su ruta real
+ * resuelta («/storage/emulated/0/Music» → «Music») en vez del id de documento
+ * del URI SAF («primary:Music»). Si la URI no se puede resolver (proveedor
+ * ajeno al almacenamiento externo), se cae al último segmento del URI.
+ */
+private fun shortFolder(ctx: Context, uri: String): String {
+    val real = Library.fsPathOfFolderUri(ctx, uri)
+    val name = real?.substringAfterLast('/') ?: uri.substringAfterLast('/').replace("%20", " ")
+    return name.ifBlank { uri }
+}
 
 @Composable
 private fun Dot(color: Color) {

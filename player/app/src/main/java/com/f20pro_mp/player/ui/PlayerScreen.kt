@@ -61,6 +61,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.f20pro_mp.player.audio.AppContext
 import com.f20pro_mp.player.data.AlbumArt
+import com.f20pro_mp.player.data.LocalStrings
 import com.f20pro_mp.player.data.PlayerState
 import com.f20pro_mp.player.data.RepeatMode
 import kotlinx.coroutines.Job
@@ -116,6 +117,7 @@ fun PlayerScreen(
     onOpenSettings: () -> Unit,
 ) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     val ctx = LocalContext.current
     val (batt, charging) = rememberBattery()
     val song = state.current
@@ -229,18 +231,21 @@ fun PlayerScreen(
         // franja superior entera; queda por detrás del título para legibilidad.
         // Sin start/end explícitos el degradado va de la esquina superior
         // izquierda a la inferior derecha y los stops son fracción de la diagonal.
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.linearGradient(
-                        0f to c.accent.copy(alpha = 0.55f),
-                        0.10f to c.accent.copy(alpha = 0.28f),
-                        0.22f to Color.Transparent,
-                        1f to Color.Transparent,
+        // Sólo con portada: el placeholder ya lleva sus propios degradados.
+        if (artUri != null) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.linearGradient(
+                            0f to c.accent.copy(alpha = 0.55f),
+                            0.10f to c.accent.copy(alpha = 0.28f),
+                            0.22f to Color.Transparent,
+                            1f to Color.Transparent,
+                        )
                     )
-                )
-        )
+            )
+        }
 
         // Meta: título + artista·álbum, horizontal, arriba a la izquierda
         Column(
@@ -348,7 +353,7 @@ fun PlayerScreen(
                         },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Rounded.Settings, "Configuración", tint = Color.White, modifier = Modifier.size(22.dp))
+                    Icon(Icons.Rounded.Settings, t.settings, tint = Color.White, modifier = Modifier.size(22.dp))
                 }
             }
         }

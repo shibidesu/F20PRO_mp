@@ -35,12 +35,16 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import com.f20pro_mp.player.audio.AppContext
 import com.f20pro_mp.player.audio.PlaybackController
 import com.f20pro_mp.player.audio.PlaybackService
 import com.f20pro_mp.player.data.Accent
+import com.f20pro_mp.player.data.AppLang
 import com.f20pro_mp.player.data.DominantColors
 import com.f20pro_mp.player.data.Library
+import com.f20pro_mp.player.data.LocalStrings
 import com.f20pro_mp.player.data.PlaylistStore
 import com.f20pro_mp.player.data.Prefs
 import com.f20pro_mp.player.data.Song
@@ -188,6 +192,9 @@ class MainActivity : ComponentActivity() {
             val systemDark = isSystemInDarkTheme()
             var themeMode by remember { mutableStateOf(prefs.theme) }
             var accentPref by remember { mutableStateOf(prefs.accent) }
+            // Idioma de la interfaz: cambiarlo recompon todo el árbol porque el
+            // proveedor de LocalStrings depende de este estado (ver abajo).
+            var langPref by remember { mutableStateOf(prefs.language) }
             var dynAccent by remember { mutableStateOf<Int?>(null) }
             val dark = when (themeMode) {
                 ThemeMode.DARK -> true
@@ -220,7 +227,7 @@ class MainActivity : ComponentActivity() {
                 accentPref.hex
             }
             val colors = f20proMpColors(dark, accentHex)
-            CompositionLocalProvider(LocalColors provides colors) {
+            CompositionLocalProvider(LocalColors provides colors, LocalStrings provides langPref.strings) {
                 val pager = rememberPagerState(pageCount = { 2 })
                 pagerRef = pager
                 val scope = rememberCoroutineScope()
@@ -244,6 +251,14 @@ class MainActivity : ComponentActivity() {
                 val rescan: () -> Unit = remember { { reloadLibrary() } }
                 val changeTheme: (ThemeMode) -> Unit = remember { { m: ThemeMode -> themeMode = m } }
                 val changeAccent: (Accent) -> Unit = remember { { a: Accent -> accentPref = a } }
+                // Cambiar idioma: persiste, recompon la UI (langPref), rescanea la
+                // biblioteca (textos de respaldo) y renombra el canal de notificación.
+                val changeLanguage: (AppLang) -> Unit = remember { { l: AppLang ->
+                    prefs.language = l
+                    langPref = l
+                    reloadLibrary()
+                    refreshNotificationChannel(l)
+                } }
                 val playSongs: (List<Song>, Int) -> Unit = remember(pager, scope) {
                     { list: List<Song>, index: Int ->
                         PlaybackController.setQueue(list, index)
@@ -285,6 +300,7 @@ class MainActivity : ComponentActivity() {
                                 prefs = prefs,
                                 onThemeChange = changeTheme,
                                 onAccentChange = changeAccent,
+                                onLanguageChange = changeLanguage,
                                 onRescan = rescan,
                                 onOpenDebug = openDebug,
                                 menuScale = menuScale,
@@ -375,7 +391,29 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun reloadLibrary() {
-        Thread { songs = Library.songs(this) }.start()
+        // runCatching: MediaStore puede lanzar excepciones transitorias en este
+        // dispositivo («Volume external_primary not found» cuando la SD se
+        // remonta o MediaProvider se reinicia). Library.songs() ya las contiene
+        // y devuelve lista vacía, pero una excepción no capturada en este hilo
+        // tumbaría toda la app (FATAL EXCEPTION); el catch es la red de seguridad.
+        Thread { runCatching { songs = Library.songs(this) } }.start()
+    }
+
+    /**
+     * Renombra el canal de la notificación de reproducción con el nombre en el
+     * idioma activo. recreateNotificationChannel con el mismo id actualiza el
+     * nombre/descripción en Android 8+ (el resto de propiedades se ignoran).
+     */
+    private fun refreshNotificationChannel(lang: AppLang) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val ch = NotificationChannel(
+                PlaybackService.CH,
+                lang.strings.notificationChannel,
+                NotificationManager.IMPORTANCE_LOW,
+            )
+            ch.setShowBadge(false)
+            getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
+        }
     }
 
     /**

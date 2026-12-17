@@ -38,6 +38,7 @@ import androidx.compose.material.TextFieldDefaults
 import androidx.compose.material.AlertDialog
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -70,9 +71,11 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.f20pro_mp.player.data.AlbumArt
 import com.f20pro_mp.player.data.Artist
 import com.f20pro_mp.player.data.Genre
 import com.f20pro_mp.player.data.Library
+import com.f20pro_mp.player.data.LocalStrings
 import com.f20pro_mp.player.data.PlaylistStore
 import com.f20pro_mp.player.data.Prefs
 import com.f20pro_mp.player.data.Song
@@ -224,13 +227,22 @@ private suspend fun LazyListState.centerRow(row: Int, flat: IntArray) {
  * Para listas con separadores de letra: mapea cada elemento (en orden de
  * visualización) a su índice de fila en el LazyColumn contando las cabeceras
  * pegajosas, y la correspondencia inversa (fila -> elemento, -1 en cabeceras).
+ * Con [withRandomRow] la fila 0 es la entrada «Aleatorio» (índice de elemento
+ * 0) y las cabeceras y elementos se desplazán una fila más abajo.
  */
-private fun <T> sectionedMaps(sections: Map<Char, List<T>>): Pair<IntArray, IntArray> {
-    val totalItems = sections.values.sumOf { it.size }
+private fun <T> sectionedMaps(sections: Map<Char, List<T>>, withRandomRow: Boolean = false): Pair<IntArray, IntArray> {
+    val extra = if (withRandomRow) 1 else 0
+    val totalItems = sections.values.sumOf { it.size } + extra
     val itemFlat = IntArray(totalItems)
     val flatToItem = IntArray(totalItems + sections.size) { -1 }
     var flat = 0
     var gi = 0
+    if (withRandomRow) {
+        // La fila «Aleatorio» ocupa la fila 0 del LazyColumn (elemento 0).
+        itemFlat[0] = flat
+        flatToItem[flat] = 0
+        flat++
+    }
     for ((_, items) in sections) {
         flat++ // cabecera pegajosa
         for (i in items.indices) {
@@ -291,6 +303,7 @@ fun LibraryScreen(
     lib: LibraryUiState = remember { LibraryUiState() },
 ) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     val ctx = LocalContext.current
     val tab = lib.tab
     var addSongFor by remember { mutableStateOf<Song?>(null) }
@@ -315,6 +328,29 @@ fun LibraryScreen(
     val grouping = prefs.artistGrouping
     val artists = remember(songs, grouping) { Library.artistsFrom(songs, grouping) }
     val sortedSongs = remember(songs) { songs.sortedBy { it.title.lowercase() } }
+
+    // Opción «Aleatorio» (primera fila de las listas de artistas y géneros):
+    // elige un artista/género al azar y reproduce una de sus canciones al azar.
+    val scope = rememberCoroutineScope()
+    val playRandomSong: () -> Unit = {
+        // Opción «Aleatorio» de la lista de canciones: reproduce una canción al azar.
+        val list = sortedSongs
+        if (list.isNotEmpty()) onPlaySongs(list, list.indices.random())
+    }
+    val playRandomArtist: () -> Unit = {
+        val a = artists.randomOrNull()
+        if (a != null) scope.launch {
+            val list = withContext(Dispatchers.IO) { Library.songsByArtist(songs, a.name, grouping) }
+            if (list.isNotEmpty()) onPlaySongs(list, list.indices.random())
+        }
+    }
+    val playRandomGenre: () -> Unit = {
+        val g = lib.genres.randomOrNull()
+        if (g != null) scope.launch {
+            val list = withContext(Dispatchers.IO) { Library.songsByGenre(ctx, g.name) }
+            if (list.isNotEmpty()) onPlaySongs(list, list.indices.random())
+        }
+    }
 
     // Si cambia el modo de agrupación y el artista del detalle abierto ya no
     // existe en la nueva lista (p. ej. «A feat. B» al pasar a «Solo principal»),
@@ -363,6 +399,11 @@ fun LibraryScreen(
             lib.genresKey = lib.genres
             lib.selGenres = 0; lib.genresListState.scrollToItem(0)
         }
+        // Si el género abierto ya no existe (p. ej. todas sus canciones quedaron
+        // en una carpeta excluida y se recargó la biblioteca), se cierra el
+        // detalle en vez de dejarlo vacío (igual que con los artistas).
+        val g = lib.drillGenre
+        if (g != null && lib.genres.none { it.name == g.name }) lib.drillGenre = null
     }
     LaunchedEffect(playlists) {
         if (lib.playlistsKey !== playlists) { lib.playlistsKey = playlists; lib.selPlaylists = 0; lib.playlistsListState.scrollToItem(0) }
@@ -384,15 +425,15 @@ fun LibraryScreen(
                 }
                 tab == 0 -> SongsList(
                     sortedSongs, lib.songsListState, lib.selSongs, { lib.selSongs = it },
-                    onPlaySongs, onLongPressSong = { addSongFor = it }, prefs = prefs,
+                    onPlaySongs, onPlayRandom = playRandomSong, onLongPressSong = { addSongFor = it }, prefs = prefs,
                 )
                 tab == 1 -> ArtistsList(
                     artists, lib.artistsListState, lib.selArtists, { lib.selArtists = it },
-                    prefs = prefs,
+                    prefs = prefs, onPlayRandom = playRandomArtist,
                 ) { lib.drillArtist = it }
                 tab == 2 -> GenresList(
                     lib.genres, lib.genresListState, lib.selGenres, { lib.selGenres = it },
-                    prefs = prefs,
+                    prefs = prefs, onPlayRandom = playRandomGenre,
                 ) { lib.drillGenre = it }
                 else -> PlaylistsList(
                     playlists, lib.playlistsListState, lib.selPlaylists, { lib.selPlaylists = it },
@@ -420,16 +461,16 @@ fun LibraryScreen(
     deletePlaylist?.let { p ->
         AlertDialog(
             onDismissRequest = { deletePlaylist = null },
-            title = { Text("Eliminar playlist", color = c.text, fontWeight = FontWeight.SemiBold) },
-            text = { Text("«${p.name}» se eliminará de la lista.", color = c.textDim) },
+            title = { Text(t.deletePlaylist, color = c.text, fontWeight = FontWeight.SemiBold) },
+            text = { Text(t.deletePlaylistMsg.format(p.name), color = c.textDim) },
             confirmButton = {
                 Text(
-                    "Eliminar", color = Color(0xFFFF6B6B), fontWeight = FontWeight.SemiBold,
+                    t.deleteBtn, color = Color(0xFFFF6B6B), fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.clickable { PlaylistStore.delete(ctx, p.id); deletePlaylist = null }.padding(8.dp),
                 )
             },
             dismissButton = {
-                Text("Cancelar", color = c.textDim, modifier = Modifier.clickable { deletePlaylist = null }.padding(8.dp))
+                Text(t.cancel, color = c.textDim, modifier = Modifier.clickable { deletePlaylist = null }.padding(8.dp))
             },
             backgroundColor = c.surface,
         )
@@ -439,11 +480,12 @@ fun LibraryScreen(
 @Composable
 private fun PermissionPrompt(onRequest: () -> Unit) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("Permiso de almacenamiento", color = c.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(t.storagePermission, color = c.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(6.dp))
-            Text("Necesario para leer tu biblioteca de música", color = c.textDim, fontSize = 12.sp)
+            Text(t.storagePermissionDesc, color = c.textDim, fontSize = 12.sp)
             Spacer(Modifier.height(14.dp))
             Box(
                 Modifier
@@ -451,7 +493,7 @@ private fun PermissionPrompt(onRequest: () -> Unit) {
                     .background(c.accent)
                     .clickable(onClick = onRequest)
                     .padding(horizontal = 20.dp, vertical = 10.dp)
-            ) { Text("Conceder permiso", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+            ) { Text(t.grantPermission, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
         }
     }
 }
@@ -459,7 +501,8 @@ private fun PermissionPrompt(onRequest: () -> Unit) {
 @Composable
 private fun TabBar(tab: Int, onSelect: (Int) -> Unit) {
     val c = LocalColors.current
-    val tabs = listOf("Canciones", "Artistas", "Géneros", "Playlists")
+    val t = LocalStrings.current
+    val tabs = listOf(t.tabSongs, t.tabArtists, t.tabGenres, t.tabPlaylists)
     Row(
         Modifier
             .fillMaxWidth()
@@ -593,36 +636,43 @@ private fun SongsList(
     selected: Int,
     onSelectedChange: (Int) -> Unit,
     onPlaySongs: (List<Song>, Int) -> Unit,
+    onPlayRandom: () -> Unit,
     onLongPressSong: (Song) -> Unit,
     prefs: Prefs,
 ) {
     // La selección y el scroll viven en LibraryUiState (persisten entre pestañas
     // y páginas); la rueda los mueve y el botón play reproduce la seleccionada.
+    // El elemento 0 es la fila «Aleatorio» (reproduce una canción al azar);
+    // la canción i ocupa el elemento i+1.
+    val count = songs.size + 1
     WheelNav(
         listState = listState,
         selected = selected,
-        itemCount = songs.size,
-        itemFlat = remember(songs) { IntArray(songs.size) { it } },
-        flatToItem = null,
+        itemCount = count,
+        itemFlat = remember(songs) { IntArray(count) { it } },
+        flatToItem = remember(songs) { IntArray(count) { if (it == 0) 0 else it - 1 } },
         prefs = prefs,
         onSelectedChange = onSelectedChange,
-        onActivate = { if (selected in songs.indices) onPlaySongs(songs, selected) },
+        onActivate = { if (selected == 0) onPlayRandom() else if (selected - 1 in songs.indices) onPlaySongs(songs, selected - 1) },
     )
     Row(Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
             contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
         ) {
+            item(key = "random") {
+                RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+            }
             itemsIndexed(songs, key = { _, s -> s.id }) { index, song ->
                 SongRow(
                     song,
-                    highlighted = index == selected,
+                    highlighted = index + 1 == selected,
                     onClick = { onPlaySongs(songs, index) },
                     onLongClick = { onLongPressSong(song) },
                 )
             }
         }
-        ScrollRail(listState, songs.size) {}
+        ScrollRail(listState, count) {}
     }
 }
 
@@ -633,11 +683,14 @@ private fun ArtistsList(
     selected: Int,
     onSelectedChange: (Int) -> Unit,
     prefs: Prefs,
+    onPlayRandom: () -> Unit,
     onOpen: (Artist) -> Unit,
 ) {
     val sections = remember(artists) { artists.groupBy { it.name.trim().uppercase().firstOrNull() ?: '#' }.toSortedMap() }
     val ordered = remember(sections) { sections.values.flatten() }
-    val (itemFlat, flatToItem) = remember(sections) { sectionedMaps(sections) }
+    // Elemento 0: la fila «Aleatorio» (reproduce una canción de un artista al azar).
+    val count = ordered.size + 1
+    val (itemFlat, flatToItem) = remember(sections) { sectionedMaps(sections, withRandomRow = true) }
     val sectionStart = remember(sections) {
         val s = mutableListOf<Int>(); var acc = 0
         sections.values.forEach { s.add(acc); acc += it.size }
@@ -646,26 +699,29 @@ private fun ArtistsList(
     WheelNav(
         listState = listState,
         selected = selected,
-        itemCount = ordered.size,
+        itemCount = count,
         itemFlat = itemFlat,
         flatToItem = flatToItem,
         prefs = prefs,
         onSelectedChange = onSelectedChange,
-        onActivate = { ordered.getOrNull(selected)?.let(onOpen) },
+        onActivate = { if (selected == 0) onPlayRandom() else ordered.getOrNull(selected - 1)?.let(onOpen) },
     )
     Row(Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
             contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
         ) {
+            item(key = "random") {
+                RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+            }
             sections.entries.forEachIndexed { si, (letter, items) ->
                 stickyHeader(key = "h$letter") { LetterHeader(letter) }
                 itemsIndexed(items) { li, a ->
-                    ArtistRow(a, highlighted = sectionStart[si] + li == selected) { onOpen(a) }
+                    ArtistRow(a, highlighted = sectionStart[si] + li == selected - 1) { onOpen(a) }
                 }
             }
         }
-        ScrollRail(listState, ordered.size) {}
+        ScrollRail(listState, count) {}
     }
 }
 
@@ -676,11 +732,14 @@ private fun GenresList(
     selected: Int,
     onSelectedChange: (Int) -> Unit,
     prefs: Prefs,
+    onPlayRandom: () -> Unit,
     onOpen: (Genre) -> Unit,
 ) {
     val sections = remember(genres) { genres.groupBy { it.name.trim().uppercase().firstOrNull() ?: '#' }.toSortedMap() }
     val ordered = remember(sections) { sections.values.flatten() }
-    val (itemFlat, flatToItem) = remember(sections) { sectionedMaps(sections) }
+    // Elemento 0: la fila «Aleatorio» (reproduce una canción de un género al azar).
+    val count = ordered.size + 1
+    val (itemFlat, flatToItem) = remember(sections) { sectionedMaps(sections, withRandomRow = true) }
     val sectionStart = remember(sections) {
         val s = mutableListOf<Int>(); var acc = 0
         sections.values.forEach { s.add(acc); acc += it.size }
@@ -689,26 +748,29 @@ private fun GenresList(
     WheelNav(
         listState = listState,
         selected = selected,
-        itemCount = ordered.size,
+        itemCount = count,
         itemFlat = itemFlat,
         flatToItem = flatToItem,
         prefs = prefs,
         onSelectedChange = onSelectedChange,
-        onActivate = { ordered.getOrNull(selected)?.let(onOpen) },
+        onActivate = { if (selected == 0) onPlayRandom() else ordered.getOrNull(selected - 1)?.let(onOpen) },
     )
     Row(Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
             contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
         ) {
+            item(key = "random") {
+                RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+            }
             sections.entries.forEachIndexed { si, (letter, items) ->
                 stickyHeader(key = "h$letter") { LetterHeader(letter) }
                 itemsIndexed(items) { li, g ->
-                    GenreRow(g, highlighted = sectionStart[si] + li == selected) { onOpen(g) }
+                    GenreRow(g, highlighted = sectionStart[si] + li == selected - 1) { onOpen(g) }
                 }
             }
         }
-        ScrollRail(listState, ordered.size) {}
+        ScrollRail(listState, count) {}
     }
 }
 
@@ -723,6 +785,7 @@ private fun PlaylistsList(
     prefs: Prefs,
 ) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     val sections = remember(playlists) { playlists.groupBy { it.name.trim().uppercase().firstOrNull() ?: '#' }.toSortedMap() }
     val ordered = remember(sections) { sections.values.flatten() }
     val (itemFlat, flatToItem) = remember(sections) { sectionedMaps(sections) }
@@ -744,7 +807,7 @@ private fun PlaylistsList(
     if (playlists.isEmpty()) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(
-                "Mantén pulsada una canción para\nañadirla a una playlist",
+                t.playlistEmptyHint,
                 color = c.textDim, fontSize = 13.sp, textAlign = TextAlign.Center,
             )
         }
@@ -781,6 +844,7 @@ private fun DrillList(
     onLongPressSong: (Song) -> Unit,
 ) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     val listState = rememberLazyListState()
     var selected by remember { mutableIntStateOf(0) }
     LaunchedEffect(songs) { selected = 0; listState.scrollToItem(0) }
@@ -796,7 +860,7 @@ private fun DrillList(
     )
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, "volver", tint = c.text, modifier = Modifier.size(20.dp).clickable(onClick = onBack))
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, t.back, tint = c.text, modifier = Modifier.size(20.dp).clickable(onClick = onBack))
             Spacer(Modifier.width(8.dp))
             Text(title, color = c.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
@@ -861,9 +925,14 @@ private fun SongRow(song: Song, highlighted: Boolean, onClick: () -> Unit, onLon
     }
 }
 
+/**
+ * Fila «Aleatorio» (primera opción de las listas de artistas y géneros): al
+ * activarla se reproduce una canción de un artista/género elegido al azar.
+ */
 @Composable
-private fun ArtistRow(artist: Artist, highlighted: Boolean, onClick: () -> Unit) {
+private fun RandomRow(highlighted: Boolean, onClick: () -> Unit) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     Row(
         Modifier
             .fillMaxWidth()
@@ -872,7 +941,50 @@ private fun ArtistRow(artist: Artist, highlighted: Boolean, onClick: () -> Unit)
             .padding(horizontal = 14.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(Dimens.thumbSize).clip(CircleShape).background(gradFor(artist.name)))
+        Box(
+            Modifier.size(Dimens.thumbSize).clip(RoundedCornerShape(9.dp))
+                .background(Brush.linearGradient(listOf(Color(0xFF7B2D64), Color(0xFFF7764A)))),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Rounded.Shuffle, null, tint = Color.White, modifier = Modifier.size(20.dp))
+        }
+        Spacer(Modifier.width(12.dp))
+        Text(
+            t.randomOption,
+            color = if (highlighted) c.accent else c.text,
+            fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+            maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun ArtistRow(artist: Artist, highlighted: Boolean, onClick: () -> Unit) {
+    val c = LocalColors.current
+    val ctx = LocalContext.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(if (highlighted) c.accent.copy(alpha = 0.22f) else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // Miniatura circular con la portada del álbum de una de sus canciones
+        // (la miniatura de MediaStore basta para 40 dp); el degradado del
+        // nombre queda de fondo mientras carga o si la pista no trae álbum.
+        Box(
+            Modifier.size(Dimens.thumbSize).clip(CircleShape).background(gradFor(artist.name)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (artist.albumId > 0) {
+                AsyncImage(
+                    model = ImageRequest.Builder(ctx).data(AlbumArt.thumbnailUri(artist.albumId)).crossfade(true).build(),
+                    contentDescription = null, contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().clip(CircleShape),
+                )
+            }
+        }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
@@ -912,6 +1024,7 @@ private fun GenreRow(genre: Genre, highlighted: Boolean, onClick: () -> Unit) {
 @Composable
 private fun PlaylistRow(playlist: PlaylistStore.Playlist, highlighted: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     Row(
         Modifier
             .fillMaxWidth()
@@ -930,7 +1043,7 @@ private fun PlaylistRow(playlist: PlaylistStore.Playlist, highlighted: Boolean, 
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             Text(
-                "${playlist.songIds.size} ${if (playlist.songIds.size == 1) "canción" else "canciones"}",
+                "${playlist.songIds.size} ${if (playlist.songIds.size == 1) t.songCountOne else t.songCountMany}",
                 color = if (highlighted) c.text else c.textDim, fontSize = 12.sp,
             )
         }
@@ -947,6 +1060,7 @@ private fun AddToPlaylistDialog(
     onDismiss: () -> Unit,
 ) {
     val c = LocalColors.current
+    val t = LocalStrings.current
     var name by remember { mutableStateOf("") }
     Dialog(onDismissRequest = onDismiss) {
         Column(
@@ -956,12 +1070,12 @@ private fun AddToPlaylistDialog(
                 .background(c.surface)
                 .padding(14.dp),
         ) {
-            Text("Añadir a playlist", color = c.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(t.addToPlaylist, color = c.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(2.dp))
             Text(song.title, color = c.textDim, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(10.dp))
             if (playlists.isEmpty()) {
-                Text("Aún no hay playlists", color = c.textDim, fontSize = 13.sp)
+                Text(t.noPlaylists, color = c.textDim, fontSize = 13.sp)
                 Spacer(Modifier.height(8.dp))
             } else {
                 playlists.forEach { p ->
@@ -986,7 +1100,7 @@ private fun AddToPlaylistDialog(
                 TextField(
                     value = name,
                     onValueChange = { name = it },
-                    placeholder = { Text("Nueva playlist", color = c.textDim, fontSize = 13.sp) },
+                    placeholder = { Text(t.newPlaylist, color = c.textDim, fontSize = 13.sp) },
                     singleLine = true,
                     colors = TextFieldDefaults.outlinedTextFieldColors(
                         focusedBorderColor = c.accent, unfocusedBorderColor = c.surface2,
@@ -1001,11 +1115,11 @@ private fun AddToPlaylistDialog(
                         .background(c.accent)
                         .clickable(enabled = name.isNotBlank()) { onCreate(name) }
                         .padding(horizontal = 12.dp, vertical = 8.dp),
-                ) { Text("Crear", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+                ) { Text(t.create, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
             }
             Spacer(Modifier.height(8.dp))
             Text(
-                "Cancelar", color = c.textDim, fontSize = 13.sp,
+                t.cancel, color = c.textDim, fontSize = 13.sp,
                 modifier = Modifier.fillMaxWidth().clickable(onClick = onDismiss).padding(vertical = 6.dp),
                 textAlign = TextAlign.Center,
             )

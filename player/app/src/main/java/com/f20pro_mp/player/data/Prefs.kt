@@ -11,32 +11,34 @@ enum class ThemeMode { DARK, LIGHT, AUTO }
 /**
  * Cómo muestra la biblioteca a los artistas cuando las pistas traen
  * colaboraciones en el campo artista («Bad Bunny feat. Rosalía», «A; B»,…).
- * Se elige en Ajustes → Biblioteca → «Artistas».
+ * Se elige en Ajustes → Biblioteca → «Artistas». La etiqueta traducida vive en
+ * [Strings.groupingLabels] (catálogo [Strings]).
  */
-enum class ArtistGrouping(val label: String) {
+enum class ArtistGrouping {
     /** Cada colaboración es un artista propio: «A feat. B» y «A feat. C» son
      *  dos entradas distintas de la lista (comportamiento histórico). */
-    SEPARATE("Separados"),
+    SEPARATE,
 
     /** Solo el artista principal, una sola vez: todas sus colaboraciones se
      *  agrupan dentro de él (ver [Library.mainArtistOf]) y las grafías que solo
      *  difieren en mayúsculas («DAOKO» y «Daoko») se funden en una entrada. */
-    MAIN_ONLY("Solo principal"),
+    MAIN_ONLY,
 }
 
 /**
  * Paleta de acento del diseño (design/music-player/settings.html): siete colores
  * fijos más «Dinámico», que sigue el color dominante de la portada en reproducción.
+ * La etiqueta traducida vive en [Strings.accentNames] (catálogo [Strings]).
  */
-enum class Accent(val hex: Long, val label: String) {
-    NARANJA(0xFFF7764A, "Naranja"),
-    AMBAR(0xFFE6C229, "Ámbar"),
-    TURQUESA(0xFF54CBC0, "Turquesa"),
-    AZUL(0xFF4A9DF7, "Azul"),
-    VIOLETA(0xFF8B78FF, "Violeta"),
-    MAGENTA(0xFFC74AE0, "Magenta"),
-    ROSA(0xFFF74A76, "Rosa"),
-    DINAMICO(0xFF8B78FF, "Dinámico"),
+enum class Accent(val hex: Long) {
+    NARANJA(0xFFF7764A),
+    AMBAR(0xFFE6C229),
+    TURQUESA(0xFF54CBC0),
+    AZUL(0xFF4A9DF7),
+    VIOLETA(0xFF8B78FF),
+    MAGENTA(0xFFC74AE0),
+    ROSA(0xFFF74A76),
+    DINAMICO(0xFF8B78FF),
     ;
 
     companion object {
@@ -87,6 +89,20 @@ class Prefs private constructor(context: Context) {
      */
     var revision by mutableIntStateOf(0)
         private set
+
+    /**
+     * Idioma de la interfaz (Ajustes → Apariencia → Idioma). Se guarda como
+     * [AppLang.name] y se sincroniza con [AppLang.current] para que el código
+     * no-composable (notificación, biblioteca) lea el idioma activo. Cambiarlo
+     * incrementa [revision], así la UI recompon con las cadenas nuevas.
+     */
+    var language: AppLang
+        get() = runCatching { AppLang.valueOf(sp.getString("language", "ES")!!) }
+            .getOrDefault(AppLang.ES)
+        set(v) {
+            AppLang.current = v
+            persist { putString("language", v.name) }
+        }
 
     /** Escribe en SharedPreferences e incrementa [revision] (ver arriba). */
     private fun persist(edit: SharedPreferences.Editor.() -> Unit) {

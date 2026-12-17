@@ -33,8 +33,12 @@ import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -73,29 +77,97 @@ fun VerticalText(
     }
 }
 
-/** Placeholder de carátula: degradado atardecer del diseño (cielo → sol → montañas). */
+/** El sector del icono (misma geometría que ic_launcher.xml) como path. */
+private fun sectorPath(sizePx: Float): Path {
+    val s = sizePx / 108f
+    return Path().apply {
+        moveTo(8f * s, 72f * s)
+        lineTo(8f * s, 32f * s)
+        quadraticBezierTo(8f * s, 8f * s, 32f * s, 8f * s)
+        lineTo(72f * s, 8f * s)
+        close()
+    }
+}
+
+/**
+ * Placeholder de carátula: «Noche del icono» intensificada. Base #0D0E13 + capa
+ * diagonal magenta→verde→ámbar + radiales de los colores del icono (60/55/50 %, radio
+ * 130 %, caída al 78 %) + scrim oscuro; el sector del icono se funde con el fondo
+ * mediante un halo difuminado en modo screen y un relleno radial que se desvanece
+ * hacia el borde (#E23BBE → #C2189C → alpha 12 %).
+ */
 @Composable
 fun PlaceholderCover(modifier: Modifier = Modifier) {
-    Box(
-        modifier
-            .background(
-                Brush.verticalGradient(
-                    0f to Color(0xFF2B1055),
-                    0.55f to Color(0xFF7B2D64),
-                    1f to Color(0xFFF7764A),
-                )
-            )
-    ) {
-        // sol
+    Box(modifier) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .drawBehind {
+                    drawRect(Color(0xFF0D0E13))
+                    drawRect(
+                        Brush.linearGradient(
+                            listOf(Color(0x61C2189C), Color(0x4D178A50), Color(0x52D9A400)),
+                            start = Offset.Zero,
+                            end = Offset(size.width, size.height),
+                        )
+                    )
+                    val r = size.maxDimension * 1.3f
+                    drawRect(
+                        Brush.radialGradient(
+                            0f to Color(0x99C2189C), 0.78f to Color(0x00C2189C),
+                            center = Offset(size.width * 0.18f, size.height * 0.14f),
+                            radius = r,
+                        )
+                    )
+                    drawRect(
+                        Brush.radialGradient(
+                            0f to Color(0x8C178A50), 0.78f to Color(0x00178A50),
+                            center = Offset(size.width * 0.82f, size.height * 0.86f),
+                            radius = r,
+                        )
+                    )
+                    drawRect(
+                        Brush.radialGradient(
+                            0f to Color(0x80D9A400), 0.78f to Color(0x00D9A400),
+                            center = Offset(size.width * 0.86f, size.height * 0.10f),
+                            radius = size.maxDimension * 1.1f,
+                        )
+                    )
+                }
+        )
+        // Scrim oscuro para legibilidad del texto
+        Box(Modifier.fillMaxSize().background(Color(0x400B0B10)))
+        // Halo del sector: difuminado y en modo screen para fundirse con el fondo
         Box(
             Modifier
                 .align(Alignment.Center)
-                .width(90.dp)
-                .height(90.dp)
-                .background(
-                    Brush.verticalGradient(listOf(Color(0xFFFFD76F), Color(0xFFFF5E78))),
-                    shape = androidx.compose.foundation.shape.CircleShape
-                )
+                .size(90.dp)
+                .blur(16.dp)
+                .alpha(0.8f)
+                .drawBehind {
+                    drawPath(
+                        sectorPath(size.minDimension),
+                        Color(0xFFC2189C),
+                        style = Stroke(14.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
+                    )
+                }
+        )
+        // Sector: relleno radial que se desvanece hacia el borde + glow sutil
+        Box(
+            Modifier
+                .align(Alignment.Center)
+                .size(90.dp)
+                .drawBehind {
+                    val path = sectorPath(size.minDimension)
+                    val brush = Brush.radialGradient(
+                        listOf(Color(0xFFE23BBE), Color(0xFFC2189C), Color(0x1FC2189C)),
+                        center = Offset(size.width * 0.45f, size.height * 0.40f),
+                        radius = size.minDimension * 0.8f,
+                    )
+                    drawPath(path, Color(0x33C2189C), style = Stroke(20.dp.toPx(), join = StrokeJoin.Round))
+                    drawPath(path, brush)
+                    drawPath(path, brush, style = Stroke(10.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+                }
         )
     }
 }
