@@ -39,7 +39,6 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Groups
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.LightMode
@@ -58,6 +57,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import com.f20pro_mp.player.R
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -329,9 +330,14 @@ fun SettingsScreen(
         GroupLabel(t.groupVersion)
         Group {
             Row(
-                label = "F20 Pro Music Player",
+                label = "shibidesu/F20PRO_mp",
                 value = versionName,
-                icon = { Icon(Icons.Rounded.Info, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
+                icon = {
+                    Icon(
+                        painterResource(R.drawable.ic_github), null,
+                        tint = Color.White, modifier = Modifier.size(17.dp),
+                    )
+                },
                 iconBg = iGray,
                 // Sin «›»: la fila no parece pulsable y el truco de los 5 toques
                 // para revelar «Depuración» pasa más desapercibido.
