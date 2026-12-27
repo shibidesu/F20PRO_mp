@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -59,6 +60,7 @@ import com.f20pro_mp.player.ui.ScaledUi
 import com.f20pro_mp.player.ui.SettingsScreen
 import com.f20pro_mp.player.ui.VolumeOverlayState
 import com.f20pro_mp.player.ui.f20proMpColors
+import com.f20pro_mp.player.ui.rememberSmoothAccent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -71,6 +73,13 @@ class MainActivity : ComponentActivity() {
     private lateinit var prefs: Prefs
     private var songs by mutableStateOf<List<Song>>(emptyList())
     private var permissionGranted by mutableStateOf(false)
+
+    // Carga/escaneo de la biblioteca: guardas para no lanzar consultas ni
+    // escaneos duplicados cuando onCreate y onResume se encadenan al arrancar
+    // o cuando el usuario pulsa «Escanear ahora» mientras ya hay uno en curso.
+    private var libraryLoadInFlight = false
+    private var libraryScanInFlight = false
+    private var lastLibraryScanAt = 0L
 
     // Pager accesible desde onKeyDown (rueda = cambiar de pantalla)
     private var pagerRef: PagerState? = null
@@ -162,7 +171,9 @@ class MainActivity : ComponentActivity() {
     private val permLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             permissionGranted = granted
-            if (granted) reloadLibrary()
+            // Primera vez con permiso: escaneo + carga (no solo releer el
+            // índice, que aún no se ha indexado).
+            if (granted) scanAndLoadLibrary(force = true)
         }
 
     @OptIn(ExperimentalFoundationApi::class)
@@ -184,6 +195,13 @@ class MainActivity : ComponentActivity() {
         val perm = audioPerm()
         permissionGranted = checkSelfPermission(perm) == PackageManager.PERMISSION_GRANTED
         if (!permissionGranted) permLauncher.launch(perm)
+        else {
+            // Arranque en frío (primer arranque o app cerrada del todo):
+            // escanea las carpetas incluidas y luego carga. Solo releer
+            // MediaStore dejaba la biblioteca vacía cuando el índice estaba
+            // vacío (primer arranque, canciones copiadas, SD remontada).
+            scanAndLoadLibrary(force = true)
+        }
 
         PlaybackService.start(this)
 
@@ -221,12 +239,20 @@ class MainActivity : ComponentActivity() {
                     dynAccent = null
                 }
             }
-            val accentHex = if (accentPref == Accent.DINAMICO) {
-                (dynAccent ?: Accent.VIOLETA.hex.toInt()).toLong() and 0xFFFFFFFFL
-            } else {
-                accentPref.hex
-            }
-            val colors = f20proMpColors(dark, accentHex)
+            // Objetivo del acento: el dominante de la portada en reproducción
+            // (o violeta de respaldo mientras se extrae) o el acento fijo
+            // elegido. rememberSmoothAccent lo acerca de forma progresiva en
+            // vez de aplicarlo de golpe al cambiar de pista o de acento.
+            // (dynAccent es un Int ARGB: toLong() sign-extiende, de ahí la
+            // máscara a 32 bits, igual que antes de la transición suave.)
+            val accentTarget = Color(
+                if (accentPref == Accent.DINAMICO) {
+                    (dynAccent?.toLong() ?: Accent.VIOLETA.hex) and 0xFFFFFFFFL
+                } else {
+                    accentPref.hex
+                }
+            )
+            val colors = f20proMpColors(dark, rememberSmoothAccent(accentTarget))
             CompositionLocalProvider(LocalColors provides colors, LocalStrings provides langPref.strings) {
                 val pager = rememberPagerState(pageCount = { 2 })
                 pagerRef = pager
@@ -274,13 +300,23 @@ class MainActivity : ComponentActivity() {
                     // del reproductor (mantener pulsado) y se cierra con el botón
                     // de volver del sistema. Con ajustes abiertos el pager queda
                     // bloqueado (userScrollEnabled) en vez de interceptar toques.
+                    // Ambas ventanas (reproductor y biblioteca) se mantienen
+                    // SIEMPRE compuestas y en memoria: con solo 2 páginas,
+                    // beyondBoundsPageCount = 1 retiene la página no visible
+                    // en vez de disponerla al cambiar de ventana. Así el
+                    // cambio de pantalla es instantáneo y sin recarga: la
+                    // portada ya decodificada, el scroll y la selección de
+                    // cada lista, el overlay de controles y los diálogos
+                    // sobreviven al ir y volver (el estado de la biblioteca
+                    // vive además en LibraryUiState, a nivel de Activity).
                     HorizontalPager(
                         state = pager,
                         modifier = Modifier.fillMaxSize(),
                         userScrollEnabled = !showSettings,
+                        beyondBoundsPageCount = 1,
                     ) { page ->
                         when (page) {
-                            0 -> PlayerPage(playerScale, active = !showSettings, onOpenSettings = openSettings)
+                            0 -> PlayerPage(playerScale, onOpenSettings = openSettings)
                             1 -> ScaledUi(libraryScale) {
                                 LibraryScreen(
                                     songs = songs,
@@ -329,7 +365,12 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         hideSystemBars()
         updateMediaKeyMode()
-        if (permissionGranted && songs.isEmpty()) reloadLibrary()
+        // Biblioteca vacía al volver a primer plano (índice perdido al
+        // remontar la SD/MediaProvider, o el escaneo de onCreate aún no
+        // terminaba): reescaneo con throttle en vez de solo releer el
+        // índice, que puede seguir vacío. Si ya hay canciones, no se toca
+        // nada: volver de segundo plano no reescanéa.
+        if (permissionGranted && songs.isEmpty()) scanAndLoadLibrary(force = false)
     }
 
     /** El SystemUI vuelve a pintar la píldora del gesto al recobrar el foco o
@@ -390,13 +431,65 @@ class MainActivity : ComponentActivity() {
         return super.onKeyUp(keyCode, event)
     }
 
-    private fun reloadLibrary() {
+    /** Lee MediaStore y publica el resultado. Solo desde un hilo de fondo. */
+    private fun loadLibraryBlocking() {
         // runCatching: MediaStore puede lanzar excepciones transitorias en este
         // dispositivo («Volume external_primary not found» cuando la SD se
         // remonta o MediaProvider se reinicia). Library.songs() ya las contiene
         // y devuelve lista vacía, pero una excepción no capturada en este hilo
         // tumbaría toda la app (FATAL EXCEPTION); el catch es la red de seguridad.
-        Thread { runCatching { songs = Library.songs(this) } }.start()
+        runCatching { songs = Library.songs(this) }
+    }
+
+    private fun reloadLibrary() {
+        // Recarga sin escaneo: solo relee el índice de MediaStore. La usa
+        // «Escanear ahora» (que ya escaneó) y los cambios que no añaden
+        // ficheros (idioma, carpetas excluidas…). Si ya hay una recarga en
+        // curso se ignora: la en curso ya leerá el índice actualizado.
+        if (libraryLoadInFlight) return
+        libraryLoadInFlight = true
+        Thread {
+            try {
+                loadLibraryBlocking()
+            } finally {
+                libraryLoadInFlight = false
+            }
+        }.start()
+    }
+
+    /**
+     * Escanea las carpetas de música incluidas (MediaScanner) y, tras la pausa
+     * en que el índice se actualiza, recarga la biblioteca.
+     *
+     * [force] = arranque en frío ([onCreate] con permiso ya concedido o
+     * permiso recién concedido): siempre escanea, aunque [songs] no esté
+     * vacía (en un proceso nuevo siempre lo está). Sin force ([onResume])
+     * solo re-escanea si han pasado [SCAN_MIN_INTERVAL_MS] desde el último
+     * escaneo, para no duplicar el de [onCreate] ni reescanear en cada
+     * retorno a primer plano; en ese caso relee el índice sin escaneo.
+     * Un escaneo ya en curso bloquea otro.
+     */
+    private fun scanAndLoadLibrary(force: Boolean) {
+        if (!permissionGranted || libraryScanInFlight) return
+        val now = android.os.SystemClock.uptimeMillis()
+        if (!force && now - lastLibraryScanAt < SCAN_MIN_INTERVAL_MS) {
+            reloadLibrary()
+            return
+        }
+        libraryScanInFlight = true
+        lastLibraryScanAt = now
+        Thread {
+            try {
+                runCatching { Library.scanIncludedFolders(this) }
+                Thread.sleep(SCAN_SETTLE_MS)
+            } finally {
+                libraryScanInFlight = false
+            }
+            // Carga directa, sin el guard de reloadLibrary: la consulta debe
+            // ser posterior al escaneo, no la de una recarga concurrente
+            // lanzada antes de que el índice se actualizara.
+            loadLibraryBlocking()
+        }.start()
     }
 
     /**
@@ -563,6 +656,14 @@ class MainActivity : ComponentActivity() {
     }
 
     private companion object {
+        /** Ms que se espera tras lanzar el escaneo antes de releer MediaStore
+         *  (mismo valor que el de «Escanear ahora» en Ajustes). */
+        const val SCAN_SETTLE_MS = 1_600L
+
+        /** Intervalo mínimo entre escaneos no forzados (retornos a primer
+         *  plano con la biblioteca vacía). */
+        const val SCAN_MIN_INTERVAL_MS = 10_000L
+
         /** Ms manteniendo la tecla antes de empezar a avance rápido. */
         const val HOLD_SEEK_THRESHOLD_MS = 400L
 
@@ -571,17 +672,16 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** Página del reproductor: única que observa el estado de reproducción,
- *  para que biblioteca y ajustes no se recompongan con cada tick.
- *  Con la configuración abierta queda congelada (no visible): cero
- *  recomposiciones de fondo mientras se usa el menú. */
+/** Página del reproductor: se mantiene SIEMPRE compuesta y en memoria
+ *  (ver beyondBoundsPageCount en el pager), también con la configuración
+ *  abierta encima o la biblioteca visible: observa el estado de
+ *  reproducción en todo momento, así al volver a la ventana ya está al
+ *  día (posición, pista, portada) sin resincronizar ni recomponer nada
+ *  desde cero. El resto de la UI (biblioteca, ajustes) no lo observa:
+ *  solo esta página se recompone con cada tick de reproducción. */
 @Composable
-private fun PlayerPage(scale: Float, active: Boolean, onOpenSettings: () -> Unit) {
-    val state by if (active) {
-        PlaybackController.state.collectAsState()
-    } else {
-        remember { mutableStateOf(PlaybackController.state.value) }
-    }
+private fun PlayerPage(scale: Float, onOpenSettings: () -> Unit) {
+    val state by PlaybackController.state.collectAsState()
     ScaledUi(scale) {
         PlayerScreen(
             state = state,

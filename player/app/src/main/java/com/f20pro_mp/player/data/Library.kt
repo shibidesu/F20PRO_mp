@@ -2,6 +2,7 @@ package com.f20pro_mp.player.data
 
 import android.content.ContentUris
 import android.content.Context
+import android.media.MediaScannerConnection
 import android.net.Uri
 import android.provider.MediaStore
 
@@ -400,8 +401,39 @@ object Library {
 
     /** Dispara el escáner MediaStore sobre una carpeta (para "Escanear ahora"). */
     fun scanFolder(context: Context, dir: java.io.File) {
-        android.media.MediaScannerConnection.scanFile(
+        MediaScannerConnection.scanFile(
             context, arrayOf(dir.absolutePath), null, null
         )
+    }
+
+    /**
+     * Lanza MediaScanner sobre las carpetas de música INCLUIDAS: las carpetas
+     * por defecto (interna/SD) que no estén excluidas y las carpetas añadidas
+     * con el selector, resueltas a su ruta de fichero real (la ruta del URI
+     * SAF, como «/tree/primary:Music», no es una ruta de disco y el escáner
+     * la ignoraba en silencio). Las carpetas excluidas se omiten: escanear
+     * no debe re-indexar lo que el usuario quitó de la biblioteca.
+     *
+     * Solo indexa: el llamador debe esperar a que el escáner actualice el
+     * índice y luego consultar [songs]. Sin este escaneo, [songs] solo lee
+     * lo que MediaStore ya tenía indexado: en el primer arranque, al copiar
+     * canciones o al remontar la SD/MediaProvider, el índice puede estar
+     * vacío aunque haya ficheros en disco (por eso «Escanear ahora»
+     * funcionaba y el arranque no).
+     */
+    fun scanIncludedFolders(context: Context) {
+        val prefs = Prefs.get(context)
+        val excluded = prefs.excludedFolders()
+        val excludedPaths = excludedPaths(context)
+        val paths = mutableListOf<String>()
+        defaultMusicDirs(context).forEach { (path, tag) ->
+            if (tag !in excluded && !isExcludedPath(path, excludedPaths)) paths += path
+        }
+        prefs.folders().forEach { uriStr ->
+            fsPathOfFolderUri(context, uriStr)?.let { p ->
+                if (!isExcludedPath(p, excludedPaths) && paths.none { it == p }) paths += p
+            }
+        }
+        if (paths.isNotEmpty()) MediaScannerConnection.scanFile(context, paths.toTypedArray(), null, null)
     }
 }

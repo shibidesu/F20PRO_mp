@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
@@ -278,11 +277,17 @@ class LibraryUiState {
     val artistsListState = LazyListState()
     val genresListState = LazyListState()
     val playlistsListState = LazyListState()
+    // Estado del detalle (artista/género/playlist) también a nivel de
+    // Activity: antes vivía en `remember` dentro de DrillList, así que al
+    // salir del detalle (o al cambiar de pestaña/ventana) se perdían el
+    // scroll y la selección. Ahora sobrevive igual que las otras listas.
+    val drillListState = LazyListState()
 
     var selSongs by mutableIntStateOf(0)
     var selArtists by mutableIntStateOf(0)
     var selGenres by mutableIntStateOf(0)
     var selPlaylists by mutableIntStateOf(0)
+    var selDrill by mutableIntStateOf(0)
 
     // Identidad de los datos de ORIGEN con los que se fijó scroll/selección por
     // última vez: solo se resetean cuando los datos cambian de verdad (p. ej. un
@@ -422,6 +427,8 @@ fun LibraryScreen(
                     val title = lib.drillArtist?.name ?: lib.drillGenre?.name ?: lib.drillPlaylist?.name ?: ""
                     DrillList(
                         title = title, songs = list, prefs = prefs,
+                        listState = lib.drillListState, selected = lib.selDrill,
+                        onSelectedChange = { lib.selDrill = it },
                         onBack = { lib.drillArtist = null; lib.drillGenre = null; lib.drillPlaylist = null },
                         onPlay = { i -> onPlaySongs(list, i) },
                         onLongPressSong = { s -> addSongFor = s },
@@ -845,15 +852,19 @@ private fun DrillList(
     title: String,
     songs: List<Song>,
     prefs: Prefs,
+    listState: LazyListState,
+    selected: Int,
+    onSelectedChange: (Int) -> Unit,
     onBack: () -> Unit,
     onPlay: (Int) -> Unit,
     onLongPressSong: (Song) -> Unit,
 ) {
     val c = LocalColors.current
     val t = LocalStrings.current
-    val listState = rememberLazyListState()
-    var selected by remember { mutableIntStateOf(0) }
-    LaunchedEffect(songs) { selected = 0; listState.scrollToItem(0) }
+    // listState/selected vienen de LibraryUiState (a nivel de Activity):
+    // el scroll y la selección del detalle se conservan al cambiar de
+    // pestaña y al ir al reproductor y volver, igual que las demás listas.
+    LaunchedEffect(songs) { onSelectedChange(0); listState.scrollToItem(0) }
     WheelNav(
         listState = listState,
         selected = selected,
@@ -861,7 +872,7 @@ private fun DrillList(
         itemFlat = remember(songs) { IntArray(songs.size) { it } },
         flatToItem = null,
         prefs = prefs,
-        onSelectedChange = { selected = it },
+        onSelectedChange = onSelectedChange,
         onActivate = { if (selected in songs.indices) onPlay(selected) },
     )
     Column(Modifier.fillMaxSize()) {

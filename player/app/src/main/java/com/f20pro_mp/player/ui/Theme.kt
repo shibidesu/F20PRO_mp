@@ -1,9 +1,17 @@
 package com.f20pro_mp.player.ui
 
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -48,9 +56,69 @@ val LightColors = F20proMpColors(
 val LocalColors = staticCompositionLocalOf { DarkColors }
 
 /** Colores efectvos según tema + acento elegido. */
-fun f20proMpColors(dark: Boolean, accentHex: Long): F20proMpColors {
+fun f20proMpColors(dark: Boolean, accent: Color): F20proMpColors {
     val base = if (dark) DarkColors else LightColors
-    return base.copy(accent = Color(accentHex))
+    return base.copy(accent = accent)
+}
+
+/** Duración de la transición de acento (cambio de pista en «Dinámico» o de acento en Ajustes). */
+private const val ACCENT_TRANSITION_NS = 600_000_000L
+
+/**
+ * Acento que transita en vez de saltar: al cambiar [target] parte desde el
+ * color que se está mostrando en ese momento y se acerca a él de forma
+ * continua (un frame por iteración), interpolando en Oklab para que los
+ * colores intermedios queden entre los dos extremos (ver [lerpColorOklab]).
+ * Así el degradado superior y la barra de progreso —y todo
+ * lo demás que usa `c.accent`— se deslizan hacia el color de la nueva
+ * portada en vez de cambiar de golpe. Si cambia de nuevo a mitad de la
+ * transición, la siguiente arranca desde el color intermedio actual y
+ * persigue el nuevo objetivo sin un salto.
+ */
+@Composable
+fun rememberSmoothAccent(target: Color): Color {
+    var displayed by remember { mutableStateOf(target) }
+    LaunchedEffect(target) {
+        val start = displayed
+        if (start == target) return@LaunchedEffect
+        val startTime = withFrameNanos { it }
+        while (true) {
+            val now = withFrameNanos { it }
+            val t = ((now - startTime).toFloat() / ACCENT_TRANSITION_NS.toFloat()).coerceIn(0f, 1f)
+            displayed = lerpColorOklab(start, target, FastOutSlowInEasing.transform(t))
+            if (t >= 1f) break
+        }
+    }
+    return displayed
+}
+
+/**
+ * Interpola [from] -> [to] en Oklab, un espacio perceptualmente uniforme:
+ * el punto medio se ve «entre» ambos colores (azul -> rojo pasa por morado,
+ * teal -> rojo por un gris-marrón) en vez de inventar un tercer color.
+ *
+ * La versión anterior interpolaba en HSL por el camino más corto de matiz,
+ * y eso era la causa del verde de en medio: con matices casi opuestos (~180°
+ * de diferencia, p. ej. teal 180° -> rojo 0° o azul 220° -> naranja 40°) el
+ * matiz giraba por la zona verde/amarilla (hue 90°-120°) con saturación alta,
+ * aunque ninguno de los dos extremos era verde. En Oklab no hay «matiz
+ * circular» que girar: cada componente se acerca de forma monótona al
+ * destino, así que ningún canal se dispara por encima de ambos extremos.
+ * El precio es que los intermedios de pares muy alejados se ven algo más
+ * apagados (grisáceos), que es lo que se espera de una transición real.
+ */
+internal fun lerpColorOklab(from: Color, to: Color, fraction: Float): Color {
+    if (fraction <= 0f) return from
+    if (fraction >= 1f) return to
+    val a = from.convert(ColorSpaces.Oklab)
+    val b = to.convert(ColorSpaces.Oklab)
+    return Color(
+        a.red + (b.red - a.red) * fraction,
+        a.green + (b.green - a.green) * fraction,
+        a.blue + (b.blue - a.blue) * fraction,
+        a.alpha + (b.alpha - a.alpha) * fraction,
+        ColorSpaces.Oklab,
+    ).convert(ColorSpaces.Srgb)
 }
 
 /**

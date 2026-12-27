@@ -3,7 +3,6 @@ package com.f20pro_mp.player.ui
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.media.MediaScannerConnection
 import android.os.Build
 import android.os.Environment
 import android.os.StatFs
@@ -203,7 +202,7 @@ fun SettingsScreen(
             // «Escanear ahora» escanea de verdad: lanza MediaScanner sobre las
             // carpetas incluidas (las excluidas se omiten) y, tras la pausa,
             // recarga la biblioteca.
-            scanMusic(ctx)
+            Library.scanIncludedFolders(ctx)
             delay(1600)
             scanning.value = false
             storages.value = withContext(Dispatchers.IO) { storagesOf(ctx) }
@@ -593,30 +592,6 @@ private fun StorageGroup(
             )
         }
     }
-}
-
-/**
- * Lanza MediaScanner sobre las carpetas de música INCLUIDAS: las carpetas por
- * defecto (interna/SD) que no estén excluidas y las carpetas añadidas con el
- * selector, resueltas a su ruta de fichero real (la ruta del URI SAF, como
- * «/tree/primary:Music», no es una ruta de disco y el escáner la ignoraba en
- * silencio). Las carpetas excluidas se omiten: «Escanear ahora» no debe
- * re-indexar lo que el usuario quitó de la biblioteca.
- */
-private fun scanMusic(ctx: Context) {
-    val prefs = Prefs.get(ctx)
-    val excluded = prefs.excludedFolders()
-    val excludedPaths = Library.excludedPaths(ctx)
-    val paths = mutableListOf<String>()
-    Library.defaultMusicDirs(ctx).forEach { (path, tag) ->
-        if (tag !in excluded && !Library.isExcludedPath(path, excludedPaths)) paths += path
-    }
-    prefs.folders().forEach { uriStr ->
-        Library.fsPathOfFolderUri(ctx, uriStr)?.let { p ->
-            if (!Library.isExcludedPath(p, excludedPaths) && paths.none { it == p }) paths += p
-        }
-    }
-    if (paths.isNotEmpty()) MediaScannerConnection.scanFile(ctx, paths.toTypedArray(), null, null)
 }
 
 /**
