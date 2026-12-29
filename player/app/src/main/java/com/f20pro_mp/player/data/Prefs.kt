@@ -172,6 +172,20 @@ class Prefs private constructor(context: Context) {
         set(v) = persist { putBoolean("show_quality", v) }
 
     /**
+     * Brillo manual de la ventana elegido con el botón de brillo del
+     * reproductor, en pasos de 20 (0..20 = 0..100 %). `null` = nunca
+     * elegido: la ventana sigue al brillo automático del sistema hasta la
+     * primera vez que se usa el botón, para no imponer un brillo fijo a
+     * quien nunca abre esa rueda. Ver [MainActivity.enterBrightnessMode].
+     */
+    var brightnessStep: Int?
+        get() = if (sp.contains("brightness_step")) sp.getInt("brightness_step", 12) else null
+        set(v) {
+            val step = v ?: return
+            persist { putInt("brightness_step", step.coerceIn(0, 20)) }
+        }
+
+    /**
      * Agrupación de artistas en la biblioteca: «Solo principal» (por defecto,
      * las colaboraciones se agrupan bajo el artista principal) o «Separados»
      * (cada colaboración cuenta como un artista propio). Ver [ArtistGrouping].

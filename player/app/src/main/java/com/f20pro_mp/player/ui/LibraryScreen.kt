@@ -308,6 +308,7 @@ fun LibraryScreen(
     permissionGranted: Boolean,
     onRequestPermission: () -> Unit,
     onPlaySongs: (List<Song>, Int) -> Unit,
+    onScanNow: () -> Unit,
     prefs: Prefs,
     lib: LibraryUiState = remember { LibraryUiState() },
 ) {
@@ -325,6 +326,9 @@ fun LibraryScreen(
     }
 
     val playlists by PlaylistStore.playlists.collectAsState()
+    // Escaneo/carga en curso (primer arranque…): las listas de canciones,
+    // artistas y géneros muestran el donut giratorio hasta que acabe.
+    val scanning by LibraryScanningState.scanning.collectAsState()
     LaunchedEffect(Unit) { PlaylistStore.ensureLoaded(ctx) }
 
     // Lista de artistas según el ajuste «Artistas» (Ajustes → Biblioteca): en
@@ -437,14 +441,15 @@ fun LibraryScreen(
                 tab == 0 -> SongsList(
                     sortedSongs, lib.songsListState, lib.selSongs, { lib.selSongs = it },
                     onPlaySongs, onPlayRandom = playRandomSong, onLongPressSong = { addSongFor = it }, prefs = prefs,
+                    scanning = scanning, onScanNow = onScanNow,
                 )
                 tab == 1 -> ArtistsList(
                     artists, lib.artistsListState, lib.selArtists, { lib.selArtists = it },
-                    prefs = prefs, onPlayRandom = playRandomArtist,
+                    prefs = prefs, onPlayRandom = playRandomArtist, scanning = scanning,
                 ) { lib.drillArtist = it }
                 tab == 2 -> GenresList(
                     lib.genres, lib.genresListState, lib.selGenres, { lib.selGenres = it },
-                    prefs = prefs, onPlayRandom = playRandomGenre,
+                    prefs = prefs, onPlayRandom = playRandomGenre, scanning = scanning,
                 ) { lib.drillGenre = it }
                 else -> PlaylistsList(
                     playlists, lib.playlistsListState, lib.selPlaylists, { lib.selPlaylists = it },
@@ -650,6 +655,8 @@ private fun SongsList(
     onPlayRandom: () -> Unit,
     onLongPressSong: (Song) -> Unit,
     prefs: Prefs,
+    scanning: Boolean,
+    onScanNow: () -> Unit,
 ) {
     // La selección y el scroll viven en LibraryUiState (persisten entre pestañas
     // y páginas); la rueda los mueve y el botón play reproduce la seleccionada.
@@ -668,24 +675,28 @@ private fun SongsList(
         onSelectedChange = onSelectedChange,
         onActivate = { if (selected == 0) onPlayRandom() else if (selected - 1 in songs.indices) onPlaySongs(songs, selected - 1) },
     )
-    Row(Modifier.fillMaxSize()) {
-        LazyColumn(
-            state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
-            contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
-        ) {
-            item(key = "random") {
-                RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+    Column(Modifier.fillMaxSize()) {
+        if (scanning) ScanningRow()
+        else if (songs.isEmpty()) ScanNowRow(onClick = onScanNow)
+        Row(Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(
+                state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
+                contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
+            ) {
+                item(key = "random") {
+                    RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+                }
+                itemsIndexed(songs, key = { _, s -> s.id }) { index, song ->
+                    SongRow(
+                        song,
+                        highlighted = index + 1 == selected,
+                        onClick = { onPlaySongs(songs, index) },
+                        onLongClick = { onLongPressSong(song) },
+                    )
+                }
             }
-            itemsIndexed(songs, key = { _, s -> s.id }) { index, song ->
-                SongRow(
-                    song,
-                    highlighted = index + 1 == selected,
-                    onClick = { onPlaySongs(songs, index) },
-                    onLongClick = { onLongPressSong(song) },
-                )
-            }
+            ScrollRail(listState, count) {}
         }
-        ScrollRail(listState, count) {}
     }
 }
 
@@ -697,6 +708,7 @@ private fun ArtistsList(
     onSelectedChange: (Int) -> Unit,
     prefs: Prefs,
     onPlayRandom: () -> Unit,
+    scanning: Boolean,
     onOpen: (Artist) -> Unit,
 ) {
     val sections = remember(artists) { artists.groupBy { it.name.trim().uppercase().firstOrNull() ?: '#' }.toSortedMap() }
@@ -719,22 +731,25 @@ private fun ArtistsList(
         onSelectedChange = onSelectedChange,
         onActivate = { if (selected == 0) onPlayRandom() else ordered.getOrNull(selected - 1)?.let(onOpen) },
     )
-    Row(Modifier.fillMaxSize()) {
-        LazyColumn(
-            state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
-            contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
-        ) {
-            item(key = "random") {
-                RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
-            }
-            sections.entries.forEachIndexed { si, (letter, items) ->
-                stickyHeader(key = "h$letter") { LetterHeader(letter) }
-                itemsIndexed(items) { li, a ->
-                    ArtistRow(a, highlighted = sectionStart[si] + li == selected - 1) { onOpen(a) }
+    Column(Modifier.fillMaxSize()) {
+        if (scanning) ScanningRow()
+        Row(Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(
+                state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
+                contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
+            ) {
+                item(key = "random") {
+                    RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+                }
+                sections.entries.forEachIndexed { si, (letter, items) ->
+                    stickyHeader(key = "h$letter") { LetterHeader(letter) }
+                    itemsIndexed(items) { li, a ->
+                        ArtistRow(a, highlighted = sectionStart[si] + li == selected - 1) { onOpen(a) }
+                    }
                 }
             }
+            ScrollRail(listState, count) {}
         }
-        ScrollRail(listState, count) {}
     }
 }
 
@@ -746,6 +761,7 @@ private fun GenresList(
     onSelectedChange: (Int) -> Unit,
     prefs: Prefs,
     onPlayRandom: () -> Unit,
+    scanning: Boolean,
     onOpen: (Genre) -> Unit,
 ) {
     val sections = remember(genres) { genres.groupBy { it.name.trim().uppercase().firstOrNull() ?: '#' }.toSortedMap() }
@@ -768,22 +784,25 @@ private fun GenresList(
         onSelectedChange = onSelectedChange,
         onActivate = { if (selected == 0) onPlayRandom() else ordered.getOrNull(selected - 1)?.let(onOpen) },
     )
-    Row(Modifier.fillMaxSize()) {
-        LazyColumn(
-            state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
-            contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
-        ) {
-            item(key = "random") {
-                RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
-            }
-            sections.entries.forEachIndexed { si, (letter, items) ->
-                stickyHeader(key = "h$letter") { LetterHeader(letter) }
-                itemsIndexed(items) { li, g ->
-                    GenreRow(g, highlighted = sectionStart[si] + li == selected - 1) { onOpen(g) }
+    Column(Modifier.fillMaxSize()) {
+        if (scanning) ScanningRow()
+        Row(Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(
+                state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
+                contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
+            ) {
+                item(key = "random") {
+                    RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+                }
+                sections.entries.forEachIndexed { si, (letter, items) ->
+                    stickyHeader(key = "h$letter") { LetterHeader(letter) }
+                    itemsIndexed(items) { li, g ->
+                        GenreRow(g, highlighted = sectionStart[si] + li == selected - 1) { onOpen(g) }
+                    }
                 }
             }
+            ScrollRail(listState, count) {}
         }
-        ScrollRail(listState, count) {}
     }
 }
 

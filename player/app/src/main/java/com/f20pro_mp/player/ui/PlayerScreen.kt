@@ -33,6 +33,7 @@ import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -100,10 +101,13 @@ private fun fmt(ms: Long): String {
  * Reproductor según design/music-player/player-dark.html:
  * portada a sangre con fondo difuminado, degradado de acento arriba para la
  * legibilidad del título, metadatos arriba-izquierda, batería donut arriba-derecha,
- * engranaje de ajustes arriba-centro siempre visible, overlay de controles
+ * engranaje de ajustes arriba a la izquierda siempre visible, overlay de controles
  * (aleatorio/repetir) al mantener pulsado — arrastrar a un lado los activa y al
- * otro los desactiva, ocultándose 900 ms después de soltar —, tiempos y calidad
- * abajo y barra de progreso a sangre de 14px.
+ * otro los desactiva, ocultándose 900 ms después de soltar —, más el botón de
+ * brillo arriba-centro (mismo tamaño y estilo que el engranaje)
+ * que entra en modo brillo: la rueda ajusta el brillo de la pantalla con la
+ * misma rueda que el volumen hasta que el temporizador de 1,6 s (el del
+ * volumen) apaga el overlay —, tiempos y calidad abajo y barra de progreso a sangre de 14px.
  */
 @Composable
 fun PlayerScreen(
@@ -115,6 +119,7 @@ fun PlayerScreen(
     onSetRepeat: (Boolean) -> Unit,
     onSeek: (Long) -> Unit,
     onOpenSettings: () -> Unit,
+    onBrightness: () -> Unit,
 ) {
     val c = LocalColors.current
     val t = LocalStrings.current
@@ -147,6 +152,11 @@ fun PlayerScreen(
     // oculta sola a los 1,6 s del último cambio. Mientras está visible no se
     // ven la batería ni el engranaje de ajustes (diseño: comentarios #76/#77).
     val volumeVisible by VolumeOverlayState.visible.collectAsState()
+    // Overlay de brillo: el botón del submenú de controles entra en modo
+    // brillo y la rueda pasa a ajustar la pantalla con la misma rueda; se
+    // oculta sola a los 1,6 s del último giro, como el volumen (ver BrightnessOverlayState). Mientras
+    // está visible no se ven la batería ni los controles.
+    val brightnessVisible by BrightnessOverlayState.visible.collectAsState()
     val volumeReveal by VolumeOverlayState.reveal.collectAsState()
     LaunchedEffect(volumeReveal) {
         if (volumeVisible) {
@@ -182,9 +192,9 @@ fun PlayerScreen(
             .fillMaxSize()
             .background(c.bg)
             // mantener pulsado muestra los controles; arrastrar → los activa / desactiva
-            .pointerInput(Unit) {
+            .pointerInput(showControls, brightnessVisible) {
                 detectTapGestures(
-                    onLongPress = { showControls = true },
+                    onLongPress = { if (!brightnessVisible) showControls = true },
                     onTap = { if (showControls) showControls = false },
                 )
             }
@@ -271,9 +281,11 @@ fun PlayerScreen(
         // Cuando el menú de controles está abierto el aro NO se pinta aquí sino
         // dentro del overlay (más abajo), por encima del velo oscuro, para que
         // conserve su color de acento en vez de aparecer apagado por detrás.
-        val controlsVisible = showControls && !volumeVisible
+        val controlsVisible = showControls && !volumeVisible && !brightnessVisible
         if (batteryAlways && !controlsVisible) {
-            BatteryRing(batt, charging, 34.dp, Modifier.align(Alignment.TopEnd).padding(12.dp))
+            // Mismo tamaño y altura que brillo y engranaje (44 dp, 12 dp
+            // de margen superior) para que los tres círculos coincidan.
+            BatteryRing(batt, charging, 44.dp, Modifier.align(Alignment.TopEnd).padding(12.dp))
         }
 
         // Tiempos + calidad: actual a la izquierda, total a la derecha, calidad centrada
@@ -321,8 +333,30 @@ fun PlayerScreen(
             ) {
                 // Batería encima del velo oscuro (mismo sitio arriba-derecha):
                 // con «al mantener» aquí es su único momento visible y sobre el
-                // fondo negro el aro conserva su color de acento.
-                BatteryRing(batt, charging, 34.dp, Modifier.align(Alignment.TopEnd).padding(12.dp))
+                // fondo negro el aro conserva su color de acento. Mismo
+                // tamaño y altura que brillo y engranaje (44 dp, 12 dp).
+                BatteryRing(batt, charging, 44.dp, Modifier.align(Alignment.TopEnd).padding(12.dp))
+                // Brillo: círculo arriba-centro, mismo tamaño y estilo
+                // que el engranaje (44 dp, icono de 22 dp, negro 28 % + borde
+                // blanco 1,5 dp). Al pulsarlo se cierra este submenú y se entra
+                // en modo brillo: la rueda ajusta el brillo hasta que el
+                // temporizador de 1,6 s del último giro apaga el overlay.
+                Box(
+                    Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = 12.dp)
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(Color.Black.copy(alpha = 0.28f))
+                        .border(1.5.dp, Color.White.copy(alpha = 0.4f), CircleShape)
+                        .clickable {
+                            showControls = false
+                            onBrightness()
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Rounded.WbSunny, t.brightness, tint = Color.White, modifier = Modifier.size(22.dp))
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(30.dp)) {
                     RoundCtrl(
                         active = state.shuffle, size = 72.dp, onClick = onToggleShuffle,
@@ -338,11 +372,12 @@ fun PlayerScreen(
                         },
                     )
                 }
-                // Engranaje: arriba-centro, sobre el overlay (diseño #75)
+                // Engranaje: arriba a la izquierda, sobre el overlay (diseño #75),
+                // mismo tamaño y altura que brillo y batería (44 dp, 12 dp).
                 Box(
                     Modifier
-                        .align(Alignment.TopCenter)
-                        .padding(top = 10.dp)
+                        .align(Alignment.TopStart)
+                        .padding(12.dp)
                         .size(44.dp)
                         .clip(CircleShape)
                         .background(Color.Black.copy(alpha = 0.28f))
@@ -361,6 +396,11 @@ fun PlayerScreen(
         // Overlay de volumen: donut de 240° que sigue la rueda con progresión
         // suave, encima de todo (fondo oscuro 45 % como el menú de mantener).
         VolumeOverlay(accent = c.accent)
+
+        // Overlay de brillo: la misma rueda y el mismo fondo que el volumen,
+        // encima de todo; la Activity lo alimenta con la rueda mientras el
+        // modo brillo está activo.
+        BrightnessOverlay(accent = c.accent)
     }
 }
 

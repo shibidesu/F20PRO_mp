@@ -130,6 +130,7 @@ data class Strings(
     // ---- Reproductor / varios
     val settings: String,
     val volume: String,
+    val brightness: String,
     val notificationChannel: String,
     // ---- Enumerables
     val accentNames: Map<Accent, String>,
@@ -230,6 +231,7 @@ data class Strings(
             back = "volver",
             settings = "Configuración",
             volume = "VOLUMEN",
+            brightness = "BRILLO",
             notificationChannel = "Reproducción",
             accentNames = mapOf(
                 Accent.NARANJA to "Naranja",
@@ -343,6 +345,7 @@ data class Strings(
             back = "back",
             settings = "Settings",
             volume = "VOLUME",
+            brightness = "BRIGHTNESS",
             notificationChannel = "Playback",
             accentNames = mapOf(
                 Accent.NARANJA to "Orange",

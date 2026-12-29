@@ -94,6 +94,7 @@ object VolumeOverlayState {
  */
 @Composable
 fun VolumeOverlay(accent: Color) {
+    val t = LocalStrings.current
     val visible by VolumeOverlayState.visible.collectAsState()
     val level by VolumeOverlayState.level.collectAsState()
     val reveal by VolumeOverlayState.reveal.collectAsState()
@@ -119,18 +120,22 @@ fun VolumeOverlay(accent: Color) {
                 .pointerInput(Unit) { detectTapGestures { } },
             contentAlignment = Alignment.Center,
         ) {
-            VolumeDonut(level = level, visible = visible, accent = accent)
+            LevelDonut(level = level, visible = visible, accent = accent, label = t.volume)
         }
     }
 }
 
+/**
+ * Rueda (donut) compartida por el overlay de volumen y el de brillo: misma
+ * geometría, suavizado y entrada para que ambos submenús sean indistinguibles
+ * salvo la etiqueta. Sólo cambia [label] y el nivel que el llamante le pasa.
+ */
 @Composable
-private fun VolumeDonut(level: Float, visible: Boolean, accent: Color) {
+internal fun LevelDonut(level: Float, visible: Boolean, accent: Color, label: String) {
     // Diseño: donut de 190 px en un lienzo de 320 px (radio del trazo 82/200,
     // grosor 15/200, arco de 240° con el tercio inferior cortado).
     val size = 190.dp
     val density = LocalDensity.current
-    val t = LocalStrings.current
 
     // Suavizado exponencial (τ = 160 ms): el arco persigue al objetivo cada
     // frame con current += (target − current)·(1 − e^(−dt/τ)). Si la rueda se
@@ -201,10 +206,10 @@ private fun VolumeDonut(level: Float, visible: Boolean, accent: Color) {
                 )
             }
         }
-        // Etiqueta «VOLUMEN»: centrada de modo que el centro del texto quede a
+        // Etiqueta (VOLUMEN / BRILLO): centrada de modo que el centro del texto quede a
         // la altura de los extremos del arco (y = 70,5 % del donut: 141/200).
         Text(
-            t.volume,
+            label,
             color = Color.White.copy(alpha = 0.88f),
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,

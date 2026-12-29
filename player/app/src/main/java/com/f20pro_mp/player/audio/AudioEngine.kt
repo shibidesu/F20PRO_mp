@@ -9,11 +9,13 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.os.Handler
 import android.os.Looper
+import android.os.Process
 import android.util.Log
 import com.f20pro_mp.player.data.Song
 import java.io.File
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
+import kotlin.math.max
 import kotlin.math.min
 
 /**
@@ -181,6 +183,13 @@ class AudioEngine(private val context: Context) {
     // ------------------------------------------------------------------ playback
 
     private fun decodeLoop(song: Song, gen: Int) {
+        // Hilo de tiempo real de audio: sin prioridad, cualquier parón del hilo
+        // principal (recomposiciones, GC, notificación) lo dejaba sin CPU y,
+        // con un buffer de solo ~45 ms, el HAL vaciaba la cola -> microcorte
+        // de ~50 ms en mitad de la canción. Se restaura al salir.
+        val prevPriority = runCatching { Process.getThreadPriority(Process.myTid()) }
+            .getOrDefault(Process.THREAD_PRIORITY_DEFAULT)
+        runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO) }
         var t: AudioTrack? = null
         var codec: MediaCodec? = null
         var ex: MediaExtractor? = null
@@ -195,7 +204,7 @@ class AudioEngine(private val context: Context) {
                 bitDepth = w.bitsPerSample
                 val mask = channelMaskFor(w.channels)
                 val minBuf = AudioTrack.getMinBufferSize(w.sampleRate, mask, w.pcmEncoding)
-                val bufSize = if (minBuf > 0) minBuf * 2 else w.sampleRate * w.frameSize
+                val bufSize = bufferSizeFor(w.sampleRate, w.frameSize, minBuf)
                 val tr = buildTrack(w.sampleRate, mask, w.pcmEncoding, bufSize)
                 t = tr
                 track = tr
@@ -205,7 +214,7 @@ class AudioEngine(private val context: Context) {
                 Log.i(
                     TAG, "wav play ${song.title} rate=${w.sampleRate} bits=${w.bitsPerSample} " +
                         "ch=${w.channels} enc=${w.pcmEncoding} state=${tr.state} " +
-                        "playState=${tr.playState} buf=$bufSize dur=${w.durationMs}ms data=${w.dataLength}"
+                        "playState=${tr.playState} buf=$bufSize (${bufSize * 1000L / (w.sampleRate.toLong() * w.frameSize)}ms) dur=${w.durationMs}ms data=${w.dataLength}"
                 )
                 if (generation == gen) listener?.onPrepared(song, w.sampleRate, w.bitsPerSample, w.channels)
                 pumpWav(w, tr, gen)
@@ -241,7 +250,7 @@ class AudioEngine(private val context: Context) {
                 val frameSize = outCh * bytesPerSampleOf(enc)
                 val mask = channelMaskFor(outCh)
                 val minBuf = AudioTrack.getMinBufferSize(rate, mask, enc)
-                val bufSize = if (minBuf > 0) minBuf * 2 else rate * frameSize
+                val bufSize = bufferSizeFor(rate, frameSize, minBuf)
                 val tr = buildTrack(rate, mask, enc, bufSize)
                 t = tr
                 track = tr
@@ -250,7 +259,7 @@ class AudioEngine(private val context: Context) {
                 tr.play()
                 Log.i(
                     TAG, "codec play ${song.title} mime=$mime rate=$rate enc=$enc ch=$outCh " +
-                        "state=${tr.state} playState=${tr.playState} buf=$bufSize"
+                        "state=${tr.state} playState=${tr.playState} buf=$bufSize (${bufSize * 1000L / (rate.toLong() * frameSize)}ms)"
                 )
                 if (generation == gen) listener?.onPrepared(song, rate, bitDepth, outCh)
                 if (uncompressed) pumpPcm(extractor, tr, frameSize, gen) else pumpCodec(extractor, codec!!, tr, frameSize, gen)
@@ -278,8 +287,16 @@ class AudioEngine(private val context: Context) {
             if (thread === Thread.currentThread() && generation == gen) handler.removeCallbacks(ticker)
             if (naturalEnd) {
                 // Fin natural del flujo: NO se libera el AudioTrack. El buffer aún
-                // contiene audio sin sonar y se liberará en el siguiente play()/stop().
+                // contiene audio sin sonar y se liberará en el siguiente play()/stop()
+                // (stopInternal, que ya lo para y libera si onEnded lanzó el play()).
+                // SÍ se liberan codec/extractor/WavStream: antes quedaban sin liberar
+                // (un MediaCodec y un FD por pista), acumulando recursos en sesiones
+                // largas y agravando la presión de memoria/GC.
                 Log.i(TAG, "fin natural: track se mantiene vivo para drain")
+                runCatching { codec?.stop() }
+                runCatching { codec?.release() }
+                runCatching { ex?.release() }
+                runCatching { wav?.close() }
             } else {
                 // Libera SOLO los objetos de esta ejecución (nunca los de un play() posterior).
                 runCatching { t?.stop() }
@@ -290,6 +307,7 @@ class AudioEngine(private val context: Context) {
                 runCatching { wav?.close() }
                 if (track === t) track = null
             }
+            runCatching { Process.setThreadPriority(prevPriority) }
         }
     }
 
@@ -328,6 +346,7 @@ class AudioEngine(private val context: Context) {
     /** PCM sin comprimir vía MediaExtractor (no-WAV): lecturas parciales del sample actual. */
     private fun pumpPcm(ex: MediaExtractor, t: AudioTrack, frameSize: Int, gen: Int): Long {
         val buf = ByteBuffer.allocate(EXTRA_BUFFER)
+        val arr = ByteArray(EXTRA_BUFFER) // reutilizable: aligned <= buf.capacity()
         var frames = 0L
         while (running && generation == gen) {
             handleSeek(ex, t, gen)
@@ -338,7 +357,6 @@ class AudioEngine(private val context: Context) {
             buf.position(0)
             val aligned = (min(read, buf.capacity()) / frameSize) * frameSize
             if (aligned > 0) {
-                val arr = ByteArray(aligned)
                 buf.get(arr, 0, aligned)
                 val w = writeTrack(t, arr, 0, aligned, gen)
                 if (w < aligned) break
@@ -355,6 +373,7 @@ class AudioEngine(private val context: Context) {
         var inputDone = false
         var outDone = false
         val buf = ByteBuffer.allocate(EXTRA_BUFFER)
+        val arr = ByteArray(EXTRA_BUFFER) // reutilizable (writeTrack es síncrono)
         var frames = 0L
         while (running && generation == gen && !outDone) {
             handleSeek(ex, t, gen)
@@ -383,9 +402,10 @@ class AudioEngine(private val context: Context) {
                     ob.limit(bi.offset + bi.size)
                     val aligned = (bi.size / frameSize) * frameSize
                     if (aligned > 0) {
-                        val arr = ByteArray(aligned)
-                        ob.get(arr, 0, aligned)
-                        val w = writeTrack(t, arr, 0, aligned, gen)
+                        // Fallback si una trama supera el búfer reutilizable.
+                        val dst = if (aligned <= arr.size) arr else ByteArray(aligned)
+                        ob.get(dst, 0, aligned)
+                        val w = writeTrack(t, dst, 0, aligned, gen)
                         if (w < aligned) break
                         frames += aligned / frameSize
                     }
@@ -457,6 +477,20 @@ class AudioEngine(private val context: Context) {
         return written
     }
 
+    /**
+     * Tamaño del buffer del AudioTrack: al menos [BUFFER_TARGET_MS] de audio y
+     * nunca menos de 4× el mínimo del HAL. Con 2× el mínimo (~45 ms) cualquier
+     * parón >45 ms del hilo de decodificación (GC, CPU, SD) vaciaba la cola y
+     * el HAL insertaba silencio: el microcorte de ~50 ms. Un buffer mayor solo
+     * añade latencia de pausa/seek; el PCM que llega al DAC es idéntico
+     * (bit-perfect intacto).
+     */
+    private fun bufferSizeFor(rate: Int, frameSize: Int, minBuf: Int): Int {
+        val target = rate.toLong() * frameSize * BUFFER_TARGET_MS / 1000
+        val min = if (minBuf > 0) minBuf * 4 else 0
+        return maxOf(min, target.toInt())
+    }
+
     private fun buildTrack(rate: Int, mask: Int, enc: Int, bufSize: Int): AudioTrack =
         AudioTrack.Builder()
             .setAudioAttributes(
@@ -476,6 +510,7 @@ class AudioEngine(private val context: Context) {
         const val TAG = "F20proMpAudio"
         private const val TIMEOUT_US = 10_000L
         private const val EXTRA_BUFFER = 1 shl 20
+        private const val BUFFER_TARGET_MS = 200L
     }
 }
 

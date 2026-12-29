@@ -78,10 +78,20 @@ class PlaybackService : Service() {
         acquireWakeLock()
 
         scope.launch {
+            var lastNotifiedKey: String? = null
             PlaybackController.state.collect { st ->
+                // El estado de reproducción (posición) sí se actualiza en cada
+                // tick: es barato. La notificación NO: reconstruirla (PendingIntent
+                // + NotificationCompat) 4 veces por segundo en el hilo principal
+                // saturaba la CPU y podía retrasar al hilo de decodificación
+                // (microcortes). Solo al cambiar de pista, de playing/pausa o de formato.
                 session.setPlaybackState(buildPlaybackState(st))
-                session.setMetadata(buildMetadata(st))
-                getSystemService(NotificationManager::class.java).notify(NOTIF_ID, buildNotification(st))
+                val key = "${st.current?.id}:${st.isPlaying}:${st.formatLabel}"
+                if (key != lastNotifiedKey) {
+                    lastNotifiedKey = key
+                    session.setMetadata(buildMetadata(st))
+                    getSystemService(NotificationManager::class.java).notify(NOTIF_ID, buildNotification(st))
+                }
             }
         }
     }

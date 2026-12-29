@@ -55,9 +55,11 @@ import com.f20pro_mp.player.ui.LibraryUiState
 import com.f20pro_mp.player.ui.LocalColors
 import com.f20pro_mp.player.ui.LibraryScreen
 import com.f20pro_mp.player.ui.DebugScaleDialog
+import com.f20pro_mp.player.ui.LibraryScanningState
 import com.f20pro_mp.player.ui.PlayerScreen
 import com.f20pro_mp.player.ui.ScaledUi
 import com.f20pro_mp.player.ui.SettingsScreen
+import com.f20pro_mp.player.ui.BrightnessOverlayState
 import com.f20pro_mp.player.ui.VolumeOverlayState
 import com.f20pro_mp.player.ui.f20proMpColors
 import com.f20pro_mp.player.ui.rememberSmoothAccent
@@ -66,6 +68,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalFoundationApi::class)
 class MainActivity : ComponentActivity() {
@@ -80,6 +83,23 @@ class MainActivity : ComponentActivity() {
     private var libraryLoadInFlight = false
     private var libraryScanInFlight = false
     private var lastLibraryScanAt = 0L
+
+    // Trabajos de biblioteca en curso (escaneos y recargas pueden solaparse:
+    // un escaneo no debe apagar el indicador mientras aún carga, ni una
+    // recarga lanzada antes de que el índice se actualice). El indicador de
+    // la biblioteca se enciende al primero y se apaga al último.
+    private val libraryWorkInFlight = java.util.concurrent.atomic.AtomicInteger(0)
+
+    private fun beginLibraryWork() {
+        if (libraryWorkInFlight.incrementAndGet() == 1) LibraryScanningState.setScanning(true)
+    }
+
+    private fun endLibraryWork() {
+        if (libraryWorkInFlight.decrementAndGet() <= 0) {
+            libraryWorkInFlight.set(0)
+            LibraryScanningState.setScanning(false)
+        }
+    }
 
     // Pager accesible desde onKeyDown (rueda = cambiar de pantalla)
     private var pagerRef: PagerState? = null
@@ -139,6 +159,32 @@ class MainActivity : ComponentActivity() {
         holdScrubbing = false
     }
 
+    // Reintentos automáticos cuando la biblioteca queda VACÍA tras un
+    // escaneo/carga. Causa típica (reinicio en frío): al abrir la app la SD
+    // aún no está montada o MediaProvider/MediaScanner no han indexado, así
+    // que el único escaneo de onCreate (scanFile es fire-and-forget y la
+    // carga es una sola lectura tras 1,6 s) devuelve vacío y el indicador se
+    // apaga. Antes no había ningún reintento mientras la app quedaba en
+    // primer plano: onResume solo disparaba con la biblioteca vacía y, por
+    // el throttle, degradaba a una mera releída del índice. Ahora cada
+    // intento vacío reprograma otro escaneo real, hasta
+    // [MAX_EMPTY_SCAN_RETRIES]; en cuanto aparece ≥1 canción se cancela y se
+    // reinicia el contador. El botón «Escanear ahora» de la lista vacía
+    // también reinicia el contador (escaneo manual con presupuesto nuevo).
+    private var emptyScanAttempts = 0
+    private val emptyScanRetry = Runnable {
+        if (!isFinishing && permissionGranted && songs.isEmpty() && !libraryScanInFlight) {
+            scanAndLoadLibrary(force = true)
+        }
+    }
+
+    private fun maybeScheduleEmptyRetry() {
+        if (!permissionGranted || songs.isNotEmpty() || emptyScanAttempts >= MAX_EMPTY_SCAN_RETRIES) return
+        emptyScanAttempts++
+        keyHandler.removeCallbacks(emptyScanRetry)
+        keyHandler.postDelayed(emptyScanRetry, EMPTY_SCAN_RETRY_DELAY_MS)
+    }
+
     private fun audioPerm() = if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_AUDIO
     else Manifest.permission.READ_EXTERNAL_STORAGE
 
@@ -165,6 +211,55 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    // ---------------------------------------------------------- brillo (modo brillo)
+    /**
+     * Brillo de la ventana de la Activity (0..1), en pasos de [BRIGHTNESS_STEPS]
+     * y sin suelo: el mínimo es 0, la rueda se vacía por completo. Se aplica a la
+     * ventana (no con WRITE_SETTINGS / Settings.System): es la ventana a
+     * sangre del reproductor, no necesita permiso extra y basta para el uso
+     * de la rueda. Si nunca se ha elegido un brillo manual, la ventana sigue
+     * al automático del sistema; la primera vez que se pulsa el botón se toma
+     * como base el valor actual de la ventana (o 60 % si es automático) y
+     * desde el primer giro queda guardado en [Prefs.brightnessStep].
+     */
+    private fun currentBrightnessStep(): Int {
+        prefs.brightnessStep?.let { return it.coerceIn(BRIGHTNESS_MIN_STEP, BRIGHTNESS_STEPS) }
+        val current = window.attributes.screenBrightness
+        return if (current >= 0f) {
+            (current * BRIGHTNESS_STEPS).roundToInt().coerceIn(BRIGHTNESS_MIN_STEP, BRIGHTNESS_STEPS)
+        } else {
+            BRIGHTNESS_DEFAULT_STEP
+        }
+    }
+
+    private fun applyWindowBrightness(step: Int) {
+        val attrs = window.attributes
+        attrs.screenBrightness = step.toFloat() / BRIGHTNESS_STEPS
+        window.attributes = attrs
+    }
+
+    /**
+     * Entrada en modo brillo desde el botón del submenú de controles: muestra
+     * la rueda con el brillo actual (sin cambiarlo todavía). Mientras el
+     * overlay esté visible, [onKeyDown] enruta la rueda al brillo; el
+     * temporizador de 1,6 s de [BrightnessOverlayState] apaga el modo solo.
+     */
+    fun enterBrightnessMode() {
+        if (showSettings || pagerRef?.currentPage != 0) return
+        val step = currentBrightnessStep()
+        applyWindowBrightness(step)
+        BrightnessOverlayState.show(step.toFloat() / BRIGHTNESS_STEPS)
+    }
+
+    /** Un giro de la rueda en modo brillo: ±1 paso y guarda el nuevo valor. */
+    private fun adjustBrightness(up: Boolean) {
+        val step = (currentBrightnessStep() + if (up) 1 else -1)
+            .coerceIn(BRIGHTNESS_MIN_STEP, BRIGHTNESS_STEPS)
+        prefs.brightnessStep = step
+        applyWindowBrightness(step)
+        BrightnessOverlayState.show(step.toFloat() / BRIGHTNESS_STEPS)
+    }
+
     // Scope de la composición: animateScrollToPage necesita un MonotonicFrameClock
     private var pagerScope: kotlinx.coroutines.CoroutineScope? = null
 
@@ -173,7 +268,7 @@ class MainActivity : ComponentActivity() {
             permissionGranted = granted
             // Primera vez con permiso: escaneo + carga (no solo releer el
             // índice, que aún no se ha indexado).
-            if (granted) scanAndLoadLibrary(force = true)
+            if (granted) { emptyScanAttempts = 0; scanAndLoadLibrary(force = true) }
         }
 
     @OptIn(ExperimentalFoundationApi::class)
@@ -191,6 +286,9 @@ class MainActivity : ComponentActivity() {
             WindowManager.LayoutParams.FLAG_FULLSCREEN
         )
         hideSystemBars()
+        // Brillo manual elegido antes: reaplicarlo a la ventana nueva. Sin
+        // elección previa, la ventana queda en automático (ver Prefs.brightnessStep).
+        prefs.brightnessStep?.let { applyWindowBrightness(it.coerceIn(BRIGHTNESS_MIN_STEP, BRIGHTNESS_STEPS)) }
 
         val perm = audioPerm()
         permissionGranted = checkSelfPermission(perm) == PackageManager.PERMISSION_GRANTED
@@ -264,6 +362,7 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(pager.currentPage, showSettings) {
                     updateMediaKeyMode()
                     VolumeOverlayState.hide()
+                    BrightnessOverlayState.hide()
                 }
                 // escalado por pantalla (menú de debug), en multiplicador
                 var playerScale by remember { mutableStateOf(prefs.playerScale) }
@@ -275,6 +374,10 @@ class MainActivity : ComponentActivity() {
                 val openSettings: () -> Unit = remember { { showSettings = true } }
                 val openDebug: () -> Unit = remember { { showDebug = true } }
                 val rescan: () -> Unit = remember { { reloadLibrary() } }
+                // Botón «Escanear ahora» de la lista de canciones vacía: escaneo
+                // REAL (no solo releer el índice) con presupuesto de reintentos
+                // renovado; el botón desaparece en cuanto haya ≥1 canción.
+                val scanNow: () -> Unit = remember { { emptyScanAttempts = 0; scanAndLoadLibrary(force = true) } }
                 val changeTheme: (ThemeMode) -> Unit = remember { { m: ThemeMode -> themeMode = m } }
                 val changeAccent: (Accent) -> Unit = remember { { a: Accent -> accentPref = a } }
                 // Cambiar idioma: persiste, recompon la UI (langPref), rescanea la
@@ -323,6 +426,7 @@ class MainActivity : ComponentActivity() {
                                     permissionGranted = permissionGranted,
                                     onRequestPermission = askPerm,
                                     onPlaySongs = playSongs,
+                                    onScanNow = scanNow,
                                     prefs = prefs,
                                     lib = libraryUi,
                                 )
@@ -367,8 +471,8 @@ class MainActivity : ComponentActivity() {
         updateMediaKeyMode()
         // Biblioteca vacía al volver a primer plano (índice perdido al
         // remontar la SD/MediaProvider, o el escaneo de onCreate aún no
-        // terminaba): reescaneo con throttle en vez de solo releer el
-        // índice, que puede seguir vacío. Si ya hay canciones, no se toca
+        // terminaba): escaneo real (con la biblioteca vacía el throttle no
+        // degrada a una mera releída). Si ya hay canciones, no se toca
         // nada: volver de segundo plano no reescanéa.
         if (permissionGranted && songs.isEmpty()) scanAndLoadLibrary(force = false)
     }
@@ -407,6 +511,7 @@ class MainActivity : ComponentActivity() {
         // En segundo plano los botones de auriculares/notificación vuelven a ir
         // directos a la MediaSession del servicio.
         PlaybackController.swallowHardwareMediaKeys = false
+        BrightnessOverlayState.hide()
         cancelHoldSeek()
         super.onPause()
     }
@@ -439,6 +544,13 @@ class MainActivity : ComponentActivity() {
         // y devuelve lista vacía, pero una excepción no capturada en este hilo
         // tumbaría toda la app (FATAL EXCEPTION); el catch es la red de seguridad.
         runCatching { songs = Library.songs(this) }
+        // Con canciones ya no hay nada que reintentar: se cancela cualquier
+        // reintento programado y se reinicia el presupuesto para la próxima vez
+        // que la biblioteca quede vacía.
+        if (songs.isNotEmpty()) {
+            emptyScanAttempts = 0
+            keyHandler.removeCallbacks(emptyScanRetry)
+        }
     }
 
     private fun reloadLibrary() {
@@ -448,11 +560,14 @@ class MainActivity : ComponentActivity() {
         // curso se ignora: la en curso ya leerá el índice actualizado.
         if (libraryLoadInFlight) return
         libraryLoadInFlight = true
+        beginLibraryWork()
         Thread {
             try {
                 loadLibraryBlocking()
             } finally {
                 libraryLoadInFlight = false
+                endLibraryWork()
+                maybeScheduleEmptyRetry()
             }
         }.start()
     }
@@ -464,20 +579,22 @@ class MainActivity : ComponentActivity() {
      * [force] = arranque en frío ([onCreate] con permiso ya concedido o
      * permiso recién concedido): siempre escanea, aunque [songs] no esté
      * vacía (en un proceso nuevo siempre lo está). Sin force ([onResume])
-     * solo re-escanea si han pasado [SCAN_MIN_INTERVAL_MS] desde el último
-     * escaneo, para no duplicar el de [onCreate] ni reescanear en cada
-     * retorno a primer plano; en ese caso relee el índice sin escaneo.
-     * Un escaneo ya en curso bloquea otro.
+     * el throttle [SCAN_MIN_INTERVAL_MS] solo degrada a releer el índice
+     * cuando YA hay canciones; con la biblioteca vacía siempre escanea de
+     * verdad, porque una releída sin escaneo es justo lo que fallaba tras
+     * un reinicio en frío (SD/MediaProvider aún sin indexar). Un escaneo ya
+     * en curso bloquea otro.
      */
     private fun scanAndLoadLibrary(force: Boolean) {
         if (!permissionGranted || libraryScanInFlight) return
         val now = android.os.SystemClock.uptimeMillis()
-        if (!force && now - lastLibraryScanAt < SCAN_MIN_INTERVAL_MS) {
+        if (!force && songs.isNotEmpty() && now - lastLibraryScanAt < SCAN_MIN_INTERVAL_MS) {
             reloadLibrary()
             return
         }
         libraryScanInFlight = true
         lastLibraryScanAt = now
+        beginLibraryWork()
         Thread {
             try {
                 runCatching { Library.scanIncludedFolders(this) }
@@ -488,7 +605,12 @@ class MainActivity : ComponentActivity() {
             // Carga directa, sin el guard de reloadLibrary: la consulta debe
             // ser posterior al escaneo, no la de una recarga concurrente
             // lanzada antes de que el índice se actualizara.
-            loadLibraryBlocking()
+            try {
+                loadLibraryBlocking()
+            } finally {
+                endLibraryWork()
+                maybeScheduleEmptyRetry()
+            }
         }.start()
     }
 
@@ -516,7 +638,10 @@ class MainActivity : ComponentActivity() {
      *    duplicados); en el reproductor F7/F8 siguen cambiando de pantalla y las
      *    teclas de volumen ajustan el volumen SIN la barra del sistema: la app
      *    mueve STREAM_MUSIC (flags = 0, sin FLAG_SHOW_UI) y muestra su propio
-     *    overlay de volumen (donut, diseño player-volumen).
+     *    overlay de volumen (donut, diseño player-volumen). Con el modo brillo
+     *    activo (botón de brillo del submenú de controles), la misma rueda
+     *    ajusta el brillo de la ventana con la misma rueda hasta que el
+     *    temporizador de 1,6 s del último giro apaga el overlay.
      *  - F9 -> cambia de pantalla (o cierra ajustes)
      *  - play/pausa: en la biblioteca reproduce/abre la selección; en el resto,
      *    play/pausa como siempre
@@ -579,6 +704,15 @@ class MainActivity : ComponentActivity() {
                     onLibrary -> {
                         val d = wheelDir()
                         if (d != null) LibraryNav.scrollStep?.invoke(d)
+                        true
+                    }
+                    // Modo brillo (overlay de brillo visible): la rueda entera
+                    // (VOLUME/F7/F8/DPAD, con el mismo dedup) ajusta el brillo
+                    // de la pantalla; no toca el volumen ni cambia de pantalla.
+                    // El temporizador de 1,6 s del último giro apaga el modo solo.
+                    !showSettings && !onLibrary && BrightnessOverlayState.visible.value -> {
+                        val d = wheelDir()
+                        if (d != null) adjustBrightness(d > 0)
                         true
                     }
                     // Reproductor/ajustes: las teclas de volumen ya NO pasan al
@@ -661,14 +795,31 @@ class MainActivity : ComponentActivity() {
         const val SCAN_SETTLE_MS = 1_600L
 
         /** Intervalo mínimo entre escaneos no forzados (retornos a primer
-         *  plano con la biblioteca vacía). */
+         *  plano con canciones ya cargadas). */
         const val SCAN_MIN_INTERVAL_MS = 10_000L
+
+        /** Pausa entre reintentos de escaneo cuando la biblioteca queda vacía
+         *  (reinicio en frío: la SD/MediaProvider pueden tardar en estar listos). */
+        const val EMPTY_SCAN_RETRY_DELAY_MS = 6_000L
+
+        /** Reintentos automáticos tras el primer intento vacío (4 × 6 s ≈ 30 s
+         *  de ventana para que el almacenamiento/MediaProvider se asiente). */
+        const val MAX_EMPTY_SCAN_RETRIES = 4
 
         /** Ms manteniendo la tecla antes de empezar a avance rápido. */
         const val HOLD_SEEK_THRESHOLD_MS = 400L
 
         /** Segundos de pista avanzados por cada segundo mantenido (× multiplicador). */
         const val HOLD_SEEK_BASE_MS = 5_000L
+
+        /** Pasos de brillo de la ventana: 20 pasos = 5 % cada uno. */
+        const val BRIGHTNESS_STEPS = 20
+
+        /** Paso mínimo de brillo: 0 (la rueda se vacía por completo). */
+        const val BRIGHTNESS_MIN_STEP = 0
+
+        /** Brillo por defecto (60 %) la primera vez que se entra en modo brillo sin valor previo. */
+        const val BRIGHTNESS_DEFAULT_STEP = 12
     }
 }
 
@@ -682,6 +833,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun PlayerPage(scale: Float, onOpenSettings: () -> Unit) {
     val state by PlaybackController.state.collectAsState()
+    val activity = LocalContext.current as? MainActivity
     ScaledUi(scale) {
         PlayerScreen(
             state = state,
@@ -692,6 +844,7 @@ private fun PlayerPage(scale: Float, onOpenSettings: () -> Unit) {
             onSetRepeat = { PlaybackController.setRepeatEnabled(it) },
             onSeek = { PlaybackController.seekTo(it) },
             onOpenSettings = onOpenSettings,
+            onBrightness = { activity?.enterBrightnessMode() },
         )
     }
 }
