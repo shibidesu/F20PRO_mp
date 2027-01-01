@@ -124,6 +124,16 @@ class Prefs private constructor(context: Context) {
         get() = Accent.fromStored(sp.getString("accent", "VIOLETA"))
         set(v) = persist { putString("accent", v.name) }
 
+    /** Color por defecto cuando el acento es Dinámico y no hay canción o portada. */
+    var dynamicFallbackAccent: Accent
+        get() = when (val stored = Accent.fromStored(sp.getString("dynamic_fallback_accent", "VIOLETA"))) {
+            Accent.DINAMICO -> Accent.VIOLETA
+            else -> stored
+        }
+        set(v) = persist {
+            putString("dynamic_fallback_accent", if (v == Accent.DINAMICO) Accent.VIOLETA.name else v.name)
+        }
+
     var shuffle: Boolean
         get() = sp.getBoolean("shuffle", false)
         set(v) = persist { putBoolean("shuffle", v) }
@@ -257,6 +267,15 @@ class Prefs private constructor(context: Context) {
     }
 
     fun hasFolderPreference(): Boolean = sp.contains("folders")
+
+    /**
+     * Migración de `playlists.json` (ids de MediaStore) a ficheros `.m3u`
+     * ya realizada ([PlaylistStore.migrateLegacyIfNeeded]). Solo se marca
+     * tras verificar que cada `.m3u` existe y borrar el JSON legado.
+     */
+    var playlistsM3uMigrated: Boolean
+        get() = sp.getBoolean("playlists_m3u_migrated", false)
+        set(v) = persist { putBoolean("playlists_m3u_migrated", v) }
 
     /**
      * Carpetas de música escaneadas eliminadas de la lista («basura» en Ajustes):

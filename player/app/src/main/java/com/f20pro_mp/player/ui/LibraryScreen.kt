@@ -308,6 +308,7 @@ fun LibraryScreen(
     permissionGranted: Boolean,
     onRequestPermission: () -> Unit,
     onPlaySongs: (List<Song>, Int) -> Unit,
+    onPlaySongsShuffled: (List<Song>) -> Unit,
     onScanNow: () -> Unit,
     prefs: Prefs,
     lib: LibraryUiState = remember { LibraryUiState() },
@@ -364,6 +365,17 @@ fun LibraryScreen(
             if (list.isNotEmpty()) onPlaySongs(list, list.indices.random())
         }
     }
+    // Opción «Aleatorio» de la lista de playlists: elige una playlist al azar
+    // entre las que tienen al menos una canción presente en la biblioteca
+    // actual y reproduce una de sus canciones al azar.
+    val playRandomPlaylist: () -> Unit = {
+        val byPath = songs.associateBy { it.path }
+        val p = playlists.filter { PlaylistStore.songsOf(it, byPath).isNotEmpty() }.randomOrNull()
+        if (p != null) {
+            val list = PlaylistStore.songsOf(p, byPath)
+            if (list.isNotEmpty()) onPlaySongs(list, list.indices.random())
+        }
+    }
 
     // Si cambia el modo de agrupación y el artista del detalle abierto ya no
     // existe en la nueva lista (p. ej. «A feat. B» al pasar a «Solo principal»),
@@ -389,7 +401,7 @@ fun LibraryScreen(
             when {
                 lib.drillArtist != null -> Library.songsByArtist(songs, lib.drillArtist!!.name, grouping)
                 lib.drillGenre != null -> Library.songsByGenre(ctx, lib.drillGenre!!.name)
-                lib.drillPlaylist != null -> PlaylistStore.songsOf(lib.drillPlaylist!!, songs)
+                lib.drillPlaylist != null -> PlaylistStore.songsOf(lib.drillPlaylist!!, songs.associateBy { it.path })
                 else -> emptyList()
             }
         }
@@ -428,13 +440,21 @@ fun LibraryScreen(
                 !permissionGranted -> PermissionPrompt(onRequestPermission)
                 lib.drillArtist != null || lib.drillGenre != null || lib.drillPlaylist != null -> {
                     val list = lib.drillSongs
-                    val title = lib.drillArtist?.name ?: lib.drillGenre?.name ?: lib.drillPlaylist?.name ?: ""
+                    val title = lib.drillArtist?.name ?: lib.drillGenre?.name
+                        ?: if (lib.drillPlaylist?.id == PlaylistStore.FAVORITES_ID) t.favorites
+                        else lib.drillPlaylist?.name ?: ""
                     DrillList(
                         title = title, songs = list, prefs = prefs,
                         listState = lib.drillListState, selected = lib.selDrill,
                         onSelectedChange = { lib.selDrill = it },
                         onBack = { lib.drillArtist = null; lib.drillGenre = null; lib.drillPlaylist = null },
                         onPlay = { i -> onPlaySongs(list, i) },
+                        // Random solo en el detalle de playlist (incl. Favoritos):
+                        // `list` ya son las canciones resueltas por path vía
+                        // songsOf, con las huérfanas fuera. En artista/género, null.
+                        onPlayRandom = if (lib.drillPlaylist != null) {
+                            { if (list.isNotEmpty()) onPlaySongsShuffled(list) }
+                        } else null,
                         onLongPressSong = { s -> addSongFor = s },
                     )
                 }
@@ -446,15 +466,18 @@ fun LibraryScreen(
                 tab == 1 -> ArtistsList(
                     artists, lib.artistsListState, lib.selArtists, { lib.selArtists = it },
                     prefs = prefs, onPlayRandom = playRandomArtist, scanning = scanning,
+                    hasSongs = songs.isNotEmpty(),
                 ) { lib.drillArtist = it }
                 tab == 2 -> GenresList(
                     lib.genres, lib.genresListState, lib.selGenres, { lib.selGenres = it },
                     prefs = prefs, onPlayRandom = playRandomGenre, scanning = scanning,
+                    hasSongs = songs.isNotEmpty(),
                 ) { lib.drillGenre = it }
                 else -> PlaylistsList(
                     playlists, lib.playlistsListState, lib.selPlaylists, { lib.selPlaylists = it },
-                    onOpen = { lib.drillPlaylist = it }, onLongPress = { deletePlaylist = it },
-                    prefs = prefs,
+                    onOpen = { lib.drillPlaylist = it },
+                    onLongPress = { if (it.id != PlaylistStore.FAVORITES_ID) deletePlaylist = it },
+                    prefs = prefs, songs = songs, onPlayRandom = playRandomPlaylist,
                 )
             }
         }
@@ -469,8 +492,8 @@ fun LibraryScreen(
         AddToPlaylistDialog(
             song = song,
             playlists = playlists,
-            onAdd = { p -> PlaylistStore.addSong(ctx, p.id, song.id); addSongFor = null },
-            onCreate = { name -> PlaylistStore.create(ctx, name).also { PlaylistStore.addSong(ctx, it.id, song.id) } },
+            onAdd = { p -> PlaylistStore.addSong(ctx, p.id, song); addSongFor = null },
+            onCreate = { name -> PlaylistStore.create(ctx, name)?.also { PlaylistStore.addSong(ctx, it.id, song) } },
             onDismiss = { addSongFor = null },
         )
     }
@@ -660,20 +683,26 @@ private fun SongsList(
 ) {
     // La selección y el scroll viven en LibraryUiState (persisten entre pestañas
     // y páginas); la rueda los mueve y el botón play reproduce la seleccionada.
-    // El elemento 0 es la fila «Aleatorio» (reproduce una canción al azar);
-    // la canción i ocupa el elemento i+1.
-    val count = songs.size + 1
+    // La fila «Aleatorio» (elemento 0) solo existe si hay al menos una canción
+    // que reproducir: sin canciones (p. ej. antes del primer escaneo) no se
+    // muestra y la canción i ocupa el elemento i. Con ella, la canción i ocupa
+    // el elemento i+1.
+    val showRandom = songs.isNotEmpty()
+    val offset = if (showRandom) 1 else 0
+    val count = songs.size + offset
     WheelNav(
         listState = listState,
         selected = selected,
         itemCount = count,
         itemFlat = remember(songs) { IntArray(count) { it } },
-        // Sin separadores y con «Aleatorio» como fila 0, fila y elemento coinciden
-        // (fila i+1 = canción i = elemento i+1): identidad.
+        // Sin separadores, fila y elemento coinciden: identidad.
         flatToItem = null,
         prefs = prefs,
         onSelectedChange = onSelectedChange,
-        onActivate = { if (selected == 0) onPlayRandom() else if (selected - 1 in songs.indices) onPlaySongs(songs, selected - 1) },
+        onActivate = {
+            if (showRandom && selected == 0) onPlayRandom()
+            else if (selected - offset in songs.indices) onPlaySongs(songs, selected - offset)
+        },
     )
     Column(Modifier.fillMaxSize()) {
         if (scanning) ScanningRow()
@@ -683,13 +712,15 @@ private fun SongsList(
                 state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
                 contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
             ) {
-                item(key = "random") {
-                    RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+                if (showRandom) {
+                    item(key = "random") {
+                        RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+                    }
                 }
                 itemsIndexed(songs, key = { _, s -> s.id }) { index, song ->
                     SongRow(
                         song,
-                        highlighted = index + 1 == selected,
+                        highlighted = index + offset == selected,
                         onClick = { onPlaySongs(songs, index) },
                         onLongClick = { onLongPressSong(song) },
                     )
@@ -709,15 +740,20 @@ private fun ArtistsList(
     prefs: Prefs,
     onPlayRandom: () -> Unit,
     scanning: Boolean,
+    hasSongs: Boolean,
     onOpen: (Artist) -> Unit,
 ) {
     val sections = remember(artists) { artists.groupBy { it.name.trim().uppercase().firstOrNull() ?: '#' }.toSortedMap() }
     val ordered = remember(sections) { sections.values.flatten() }
-    // Elemento 0: la fila «Aleatorio» (reproduce una canción de un artista al azar).
-    val count = ordered.size + 1
-    val (itemFlat, flatToItem) = remember(sections) { sectionedMaps(sections, withRandomRow = true) }
-    val sectionStart = remember(sections) {
-        val s = mutableListOf<Int>(); var acc = 0
+    // La fila «Aleatorio» (elemento 0) solo existe si hay al menos una canción
+    // que reproducir y al menos un artista; sin eso no se muestra y el primer
+    // artista ocupa el elemento 0.
+    val showRandom = hasSongs && ordered.isNotEmpty()
+    val offset = if (showRandom) 1 else 0
+    val count = ordered.size + offset
+    val (itemFlat, flatToItem) = remember(sections, showRandom) { sectionedMaps(sections, withRandomRow = showRandom) }
+    val sectionStart = remember(sections, showRandom) {
+        val s = mutableListOf<Int>(); var acc = offset
         sections.values.forEach { s.add(acc); acc += it.size }
         s
     }
@@ -729,7 +765,10 @@ private fun ArtistsList(
         flatToItem = flatToItem,
         prefs = prefs,
         onSelectedChange = onSelectedChange,
-        onActivate = { if (selected == 0) onPlayRandom() else ordered.getOrNull(selected - 1)?.let(onOpen) },
+        onActivate = {
+            if (showRandom && selected == 0) onPlayRandom()
+            else ordered.getOrNull(selected - offset)?.let(onOpen)
+        },
     )
     Column(Modifier.fillMaxSize()) {
         if (scanning) ScanningRow()
@@ -738,13 +777,15 @@ private fun ArtistsList(
                 state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
                 contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
             ) {
-                item(key = "random") {
-                    RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+                if (showRandom) {
+                    item(key = "random") {
+                        RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+                    }
                 }
                 sections.entries.forEachIndexed { si, (letter, items) ->
                     stickyHeader(key = "h$letter") { LetterHeader(letter) }
                     itemsIndexed(items) { li, a ->
-                        ArtistRow(a, highlighted = sectionStart[si] + li == selected - 1) { onOpen(a) }
+                        ArtistRow(a, highlighted = sectionStart[si] + li == selected) { onOpen(a) }
                     }
                 }
             }
@@ -762,15 +803,20 @@ private fun GenresList(
     prefs: Prefs,
     onPlayRandom: () -> Unit,
     scanning: Boolean,
+    hasSongs: Boolean,
     onOpen: (Genre) -> Unit,
 ) {
     val sections = remember(genres) { genres.groupBy { it.name.trim().uppercase().firstOrNull() ?: '#' }.toSortedMap() }
     val ordered = remember(sections) { sections.values.flatten() }
-    // Elemento 0: la fila «Aleatorio» (reproduce una canción de un género al azar).
-    val count = ordered.size + 1
-    val (itemFlat, flatToItem) = remember(sections) { sectionedMaps(sections, withRandomRow = true) }
-    val sectionStart = remember(sections) {
-        val s = mutableListOf<Int>(); var acc = 0
+    // La fila «Aleatorio» (elemento 0) solo existe si hay al menos una canción
+    // que reproducir y al menos un género; sin eso no se muestra y el primer
+    // género ocupa el elemento 0.
+    val showRandom = hasSongs && ordered.isNotEmpty()
+    val offset = if (showRandom) 1 else 0
+    val count = ordered.size + offset
+    val (itemFlat, flatToItem) = remember(sections, showRandom) { sectionedMaps(sections, withRandomRow = showRandom) }
+    val sectionStart = remember(sections, showRandom) {
+        val s = mutableListOf<Int>(); var acc = offset
         sections.values.forEach { s.add(acc); acc += it.size }
         s
     }
@@ -782,7 +828,10 @@ private fun GenresList(
         flatToItem = flatToItem,
         prefs = prefs,
         onSelectedChange = onSelectedChange,
-        onActivate = { if (selected == 0) onPlayRandom() else ordered.getOrNull(selected - 1)?.let(onOpen) },
+        onActivate = {
+            if (showRandom && selected == 0) onPlayRandom()
+            else ordered.getOrNull(selected - offset)?.let(onOpen)
+        },
     )
     Column(Modifier.fillMaxSize()) {
         if (scanning) ScanningRow()
@@ -791,13 +840,15 @@ private fun GenresList(
                 state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
                 contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
             ) {
-                item(key = "random") {
-                    RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+                if (showRandom) {
+                    item(key = "random") {
+                        RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+                    }
                 }
                 sections.entries.forEachIndexed { si, (letter, items) ->
                     stickyHeader(key = "h$letter") { LetterHeader(letter) }
                     itemsIndexed(items) { li, g ->
-                        GenreRow(g, highlighted = sectionStart[si] + li == selected - 1) { onOpen(g) }
+                        GenreRow(g, highlighted = sectionStart[si] + li == selected) { onOpen(g) }
                     }
                 }
             }
@@ -815,26 +866,55 @@ private fun PlaylistsList(
     onOpen: (PlaylistStore.Playlist) -> Unit,
     onLongPress: (PlaylistStore.Playlist) -> Unit,
     prefs: Prefs,
+    songs: List<Song>,
+    onPlayRandom: () -> Unit,
 ) {
     val c = LocalColors.current
     val t = LocalStrings.current
-    val sections = remember(playlists) { playlists.groupBy { it.name.trim().uppercase().firstOrNull() ?: '#' }.toSortedMap() }
-    val ordered = remember(sections) { sections.values.flatten() }
-    val (itemFlat, flatToItem) = remember(sections) { sectionedMaps(sections) }
-    val sectionStart = remember(sections) {
-        val s = mutableListOf<Int>(); var acc = 0
+    // Favoritos siempre primero (sin cabecera de letra ni opción de borrar);
+    // el resto se agrupa por letra como antes.
+    val favorite = playlists.firstOrNull { it.id == PlaylistStore.FAVORITES_ID }
+    val rest = remember(playlists) { playlists.filter { it.id != PlaylistStore.FAVORITES_ID } }
+    val sections = remember(rest) { rest.groupBy { it.name.trim().uppercase().firstOrNull() ?: '#' }.toSortedMap() }
+    val ordered = remember(favorite, sections) {
+        (if (favorite != null) listOf(favorite) else emptyList()) + sections.values.flatten()
+    }
+    // La fila «Aleatorio» (elemento 0) solo existe si alguna playlist tiene
+    // al menos una canción presente en la biblioteca actual (reproducible);
+    // sin eso no se muestra y la primera playlist ocupa el elemento 0.
+    val songPaths = remember(songs) { songs.mapTo(HashSet()) { it.path } }
+    val showRandom = playlists.any { p -> p.entries.any { it.path in songPaths } }
+    val offset = if (showRandom) 1 else 0
+    val (itemFlat, flatToItem) = remember(favorite != null, sections, showRandom) {
+        val itemFlat = IntArray(ordered.size + offset)
+        val flatToItem = IntArray(ordered.size + offset + sections.size) { -1 }
+        var flat = 0
+        var gi = offset
+        if (showRandom) { itemFlat[0] = flat; flatToItem[flat] = 0; flat++ }
+        if (favorite != null) { itemFlat[gi] = flat; flatToItem[flat] = gi; flat++; gi++ }
+        for ((_, items) in sections) {
+            flat++ // cabecera pegajosa
+            for (i in items.indices) { itemFlat[gi] = flat; flatToItem[flat] = gi; flat++; gi++ }
+        }
+        itemFlat to flatToItem
+    }
+    val sectionStart = remember(favorite != null, sections, showRandom) {
+        val s = mutableListOf<Int>(); var acc = offset + if (favorite != null) 1 else 0
         sections.values.forEach { s.add(acc); acc += it.size }
         s
     }
     WheelNav(
         listState = listState,
         selected = selected,
-        itemCount = ordered.size,
+        itemCount = ordered.size + offset,
         itemFlat = itemFlat,
         flatToItem = flatToItem,
         prefs = prefs,
         onSelectedChange = onSelectedChange,
-        onActivate = { ordered.getOrNull(selected)?.let(onOpen) },
+        onActivate = {
+            if (showRandom && selected == 0) onPlayRandom()
+            else ordered.getOrNull(selected - offset)?.let(onOpen)
+        },
     )
     if (playlists.isEmpty()) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -850,6 +930,21 @@ private fun PlaylistsList(
             state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
             contentPadding = PaddingValues(4.dp, 0.dp, 0.dp, 12.dp),
         ) {
+            if (showRandom) {
+                item(key = "random") {
+                    RandomRow(highlighted = selected == 0, onClick = onPlayRandom)
+                }
+            }
+            if (favorite != null) {
+                item(key = favorite.id) {
+                    PlaylistRow(
+                        favorite,
+                        highlighted = offset == selected,
+                        onClick = { onOpen(favorite) },
+                        onLongClick = { /* Favoritos no se borra */ },
+                    )
+                }
+            }
             sections.entries.forEachIndexed { si, (letter, items) ->
                 stickyHeader(key = "h$letter") { LetterHeader(letter) }
                 itemsIndexed(items, key = { _, p -> p.id }) { li, p ->
@@ -862,7 +957,7 @@ private fun PlaylistsList(
                 }
             }
         }
-        ScrollRail(listState, ordered.size) {}
+        ScrollRail(listState, ordered.size + offset) {}
     }
 }
 
@@ -876,6 +971,7 @@ private fun DrillList(
     onSelectedChange: (Int) -> Unit,
     onBack: () -> Unit,
     onPlay: (Int) -> Unit,
+    onPlayRandom: (() -> Unit)? = null,
     onLongPressSong: (Song) -> Unit,
 ) {
     val c = LocalColors.current
@@ -884,15 +980,23 @@ private fun DrillList(
     // el scroll y la selección del detalle se conservan al cambiar de
     // pestaña y al ir al reproductor y volver, igual que las demás listas.
     LaunchedEffect(songs) { onSelectedChange(0); listState.scrollToItem(0) }
+    // La fila «Aleatorio» (elemento 0) solo existe en el detalle de playlist
+    // (onPlayRandom != null, incl. Favoritos) y si hay canciones: sin ella,
+    // la canción i ocupa el elemento i; con ella, el elemento i+1.
+    val showRandom = onPlayRandom != null && songs.isNotEmpty()
+    val offset = if (showRandom) 1 else 0
     WheelNav(
         listState = listState,
         selected = selected,
-        itemCount = songs.size,
-        itemFlat = remember(songs) { IntArray(songs.size) { it } },
+        itemCount = songs.size + offset,
+        itemFlat = remember(songs, showRandom) { IntArray(songs.size + offset) { it } },
         flatToItem = null,
         prefs = prefs,
         onSelectedChange = onSelectedChange,
-        onActivate = { if (selected in songs.indices) onPlay(selected) },
+        onActivate = {
+            if (showRandom && selected == 0) onPlayRandom!!()
+            else if (selected - offset in songs.indices) onPlay(selected - offset)
+        },
     )
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -905,16 +1009,21 @@ private fun DrillList(
                 state = listState, modifier = Modifier.weight(1f).fillMaxHeight(),
                 contentPadding = PaddingValues(0.dp, 0.dp, 0.dp, 12.dp),
             ) {
+                if (showRandom) {
+                    item(key = "random") {
+                        RandomRow(highlighted = selected == 0, onClick = onPlayRandom!!)
+                    }
+                }
                 itemsIndexed(songs, key = { _, s -> s.id }) { index, song ->
                     SongRow(
                         song,
-                        highlighted = index == selected,
+                        highlighted = index + offset == selected,
                         onClick = { onPlay(index) },
                         onLongClick = { onLongPressSong(song) },
                     )
                 }
             }
-            ScrollRail(listState, songs.size) {}
+            ScrollRail(listState, songs.size + offset) {}
         }
     }
 }
@@ -1061,6 +1170,7 @@ private fun GenreRow(genre: Genre, highlighted: Boolean, onClick: () -> Unit) {
 private fun PlaylistRow(playlist: PlaylistStore.Playlist, highlighted: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
     val c = LocalColors.current
     val t = LocalStrings.current
+    val displayName = if (playlist.id == PlaylistStore.FAVORITES_ID) t.favorites else playlist.name
     Row(
         Modifier
             .fillMaxWidth()
@@ -1069,17 +1179,17 @@ private fun PlaylistRow(playlist: PlaylistStore.Playlist, highlighted: Boolean, 
             .padding(horizontal = 14.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(Dimens.thumbSize).clip(RoundedCornerShape(9.dp)).background(gradFor(playlist.name)))
+        Box(Modifier.size(Dimens.thumbSize).clip(RoundedCornerShape(9.dp)).background(gradFor(displayName)))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                playlist.name,
+                displayName,
                 color = if (highlighted) c.accent else c.text,
                 fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             Text(
-                "${playlist.songIds.size} ${if (playlist.songIds.size == 1) t.songCountOne else t.songCountMany}",
+                "${playlist.entries.size} ${if (playlist.entries.size == 1) t.songCountOne else t.songCountMany}",
                 color = if (highlighted) c.text else c.textDim, fontSize = 12.sp,
             )
         }
@@ -1123,10 +1233,10 @@ private fun AddToPlaylistDialog(
                             .padding(vertical = 9.dp, horizontal = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Box(Modifier.size(26.dp).clip(RoundedCornerShape(7.dp)).background(gradFor(p.name)))
+                        Box(Modifier.size(26.dp).clip(RoundedCornerShape(7.dp)).background(gradFor(if (p.id == PlaylistStore.FAVORITES_ID) t.favorites else p.name)))
                         Spacer(Modifier.width(10.dp))
-                        Text(p.name, color = c.text, fontSize = 14.sp, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text("${p.songIds.size}", color = c.textDim, fontSize = 12.sp)
+                        Text(if (p.id == PlaylistStore.FAVORITES_ID) t.favorites else p.name, color = c.text, fontSize = 14.sp, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text("${p.entries.size}", color = c.textDim, fontSize = 12.sp)
                     }
                 }
                 Box(Modifier.fillMaxWidth().height(1.dp).background(c.surface2))

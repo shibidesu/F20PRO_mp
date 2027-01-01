@@ -137,7 +137,9 @@ fun ScaledUi(scale: Float, content: @Composable () -> Unit) {
 object Dimens {
     val coverRadius = 18.dp
     /** Diseño: barra de progreso gruesa de 14px (#30). */
-    val progressHeight = 14.dp
+    // 15 dp: a la densidad efectiva del reproductor (0.625 × playerScale 1.5 = 0.9375 px/dp)
+    // 14 dp redondeaba a 13 px físicos; 15 dp da 14.06 → 14 px, los del diseño.
+    val progressHeight = 15.dp
     val ctrlSize = 44.dp
     val railWidth = 38.dp
     val rowHeight = 50.dp

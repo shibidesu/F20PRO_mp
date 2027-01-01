@@ -137,6 +137,7 @@ fun SettingsScreen(
     prefs: Prefs,
     onThemeChange: (ThemeMode) -> Unit,
     onAccentChange: (Accent) -> Unit,
+    onDynamicFallbackChange: (Accent) -> Unit = {},
     onLanguageChange: (AppLang) -> Unit = {},
     onRescan: () -> Unit,
     onOpenDebug: () -> Unit = {},
@@ -149,6 +150,7 @@ fun SettingsScreen(
     // alternar un switch recompon solo su grupo, no la pantalla completa.
     val theme = remember { mutableStateOf(prefs.theme) }
     val accent = remember { mutableStateOf(prefs.accent) }
+    val dynamicFallback = remember { mutableStateOf(prefs.dynamicFallbackAccent) }
     val batteryAlways = remember { mutableStateOf(prefs.batteryAlways) }
     val showQuality = remember { mutableStateOf(prefs.showQuality) }
     val artistGrouping = remember { mutableStateOf(prefs.artistGrouping) }
@@ -250,6 +252,9 @@ fun SettingsScreen(
     val setAccent: (Accent) -> Unit = remember {
         { a: Accent -> accent.value = a; prefs.accent = a; onAccentChange(a) }
     }
+    val setDynamicFallback: (Accent) -> Unit = remember {
+        { a: Accent -> dynamicFallback.value = a; prefs.dynamicFallbackAccent = a; onDynamicFallbackChange(a) }
+    }
     val setLanguage: (AppLang) -> Unit = remember {
         { l: AppLang -> language.value = l; prefs.language = l; onLanguageChange(l) }
     }
@@ -275,7 +280,7 @@ fun SettingsScreen(
 
         // ------------------------------------------------------------ Apariencia
         GroupLabel(t.groupAppearance)
-        AppearanceGroup(prefs, theme, accent, language, batteryAlways, showQuality, openSheet, setTheme, setAccent)
+        AppearanceGroup(prefs, theme, accent, dynamicFallback, language, batteryAlways, showQuality, openSheet, setTheme, setAccent, setDynamicFallback)
 
         // ---------------------------------------------------------- Biblioteca
         GroupLabel(t.groupLibrary)
@@ -362,6 +367,26 @@ fun SettingsScreen(
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         row.forEach { a ->
                             AccentDot(a, accent.value == a) { setAccent(a); sheet = null }
+                        }
+                        repeat(4 - row.size) { Spacer(Modifier.width(48.dp)) }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                }
+            }
+        }
+    }
+    if (sheet == "acento-respaldo") {
+        Sheet(t.accentFallbackSheetTitle, scale = menuScale, onDismiss = closeSheet) {
+            Text(
+                t.accentFallbackDetail,
+                color = c.textDim, fontSize = 11.sp,
+                modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+            )
+            Column(Modifier.fillMaxWidth()) {
+                Accent.entries.filterNot { it == Accent.DINAMICO }.chunked(4).forEach { row ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        row.forEach { a ->
+                            AccentDot(a, dynamicFallback.value == a) { setDynamicFallback(a); sheet = null }
                         }
                         repeat(4 - row.size) { Spacer(Modifier.width(48.dp)) }
                     }
@@ -462,12 +487,14 @@ private fun AppearanceGroup(
     prefs: Prefs,
     theme: MutableState<ThemeMode>,
     accent: MutableState<Accent>,
+    dynamicFallback: MutableState<Accent>,
     language: MutableState<AppLang>,
     batteryAlways: MutableState<Boolean>,
     showQuality: MutableState<Boolean>,
     openSheet: (String) -> Unit,
     setTheme: (ThemeMode) -> Unit,
     setAccent: (Accent) -> Unit,
+    setDynamicFallback: (Accent) -> Unit,
 ) {
     val t = LocalStrings.current
     Group {
@@ -489,6 +516,15 @@ private fun AppearanceGroup(
             iconBg = iPink,
             onClick = { openSheet("acento") },
         )
+        if (accent.value == Accent.DINAMICO) {
+            Row(
+                label = t.accentFallback,
+                value = t.accentNames[dynamicFallback.value] ?: dynamicFallback.value.name,
+                icon = { Icon(Icons.Rounded.Palette, null, tint = Color.White, modifier = Modifier.size(17.dp)) },
+                iconBg = iPurple,
+                onClick = { openSheet("acento-respaldo") },
+            )
+        }
         Row(
             label = t.language,
             value = if (language.value == AppLang.EN) t.langEn else t.langEs,

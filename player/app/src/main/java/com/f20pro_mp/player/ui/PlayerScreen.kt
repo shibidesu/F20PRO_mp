@@ -24,11 +24,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Settings
@@ -55,6 +58,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.graphics.Bitmap
@@ -63,6 +67,7 @@ import coil.request.ImageRequest
 import com.f20pro_mp.player.audio.AppContext
 import com.f20pro_mp.player.data.AlbumArt
 import com.f20pro_mp.player.data.LocalStrings
+import com.f20pro_mp.player.data.PlaylistStore
 import com.f20pro_mp.player.data.PlayerState
 import com.f20pro_mp.player.data.RepeatMode
 import kotlinx.coroutines.Job
@@ -152,6 +157,9 @@ fun PlayerScreen(
     // oculta sola a los 1,6 s del último cambio. Mientras está visible no se
     // ven la batería ni el engranaje de ajustes (diseño: comentarios #76/#77).
     val volumeVisible by VolumeOverlayState.visible.collectAsState()
+    // Favoritos para el corazón del overlay de controles: se observa fuera
+    // del `if (controlsVisible)` para no componer condicionalmente el flujo.
+    val playlists by PlaylistStore.playlists.collectAsState()
     // Overlay de brillo: el botón del submenú de controles entra en modo
     // brillo y la rueda pasa a ajustar la pantalla con la misma rueda; se
     // oculta sola a los 1,6 s del último giro, como el volumen (ver BrightnessOverlayState). Mientras
@@ -372,6 +380,31 @@ fun PlayerScreen(
                         },
                     )
                 }
+                // Corazón de Favoritos: abajo-centro, mismo estilo que brillo
+                // y engranaje (44 dp, negro 28 % + borde blanco 1,5 dp, icono
+                // de 22 dp); activo con fondo de acento (patrón RoundCtrl).
+                // Al pulsar alterna la canción y NO cierra el submenú.
+                if (song != null) {
+                    val isFavorite = playlists
+                        .firstOrNull { it.id == PlaylistStore.FAVORITES_ID }
+                        ?.let { PlaylistStore.isFavorite(it, song) } ?: false
+                    Box(
+                        Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(bottom = 52.dp)
+                            .size(44.dp)
+                            .clip(CircleShape)
+                            .background(if (isFavorite) c.accent else Color.Black.copy(alpha = 0.28f))
+                            .then(if (isFavorite) Modifier else Modifier.border(1.5.dp, Color.White.copy(alpha = 0.4f), CircleShape))
+                            .clickable { PlaylistStore.toggleFavorite(ctx, song) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                            t.favorites, tint = Color.White, modifier = Modifier.size(22.dp),
+                        )
+                    }
+                }
                 // Engranaje: arriba a la izquierda, sobre el overlay (diseño #75),
                 // mismo tamaño y altura que brillo y batería (44 dp, 12 dp).
                 Box(
@@ -451,9 +484,30 @@ private fun ProgressBar(progress: Float, accent: Color, modifier: Modifier = Mod
             },
         contentAlignment = Alignment.CenterStart,
     ) {
+        val frac = progress.coerceIn(0f, 1f)
+        // Pista de fondo a sangre: cubre las 14 filas (306-319) en todo el
+        // ancho desde progress == 0, para que no se vean píxeles
+        // transparentes del fondo/caratula en los primeros segundos. Va
+        // DIBUJADA ANTES del relleno (quedando por debajo de él) y usa el
+        // acento atenuado: banda distinguible del relleno completo sin
+        // tapar la carátula por completo.
+        // Mínimo visible de 1 px cuando ya hay progreso: fillMaxWidth(frac)
+        // redondea a 0 px mientras frac*320 < 1 (primeros ~0,5-1 s de una
+        // pista de minutos), así que la barra —incluida la fila inferior—
+        // quedaba totalmente ausente aunque ya sonara.
+        // widthIn va ANTES de fillMaxWidth: como modificador de layout
+        // exterior es el que impone el mínimo sobre el tamaño medido.
+        // 1 dp = 0,94 px a la densidad efectiva (0,9375 px/dp): se redondea a 1 px.
         Box(
             Modifier
-                .fillMaxWidth(progress.coerceIn(0f, 1f))
+                .fillMaxWidth()
+                .fillMaxHeight()
+                .background(accent.copy(alpha = 0.30f))
+        )
+        Box(
+            Modifier
+                .widthIn(min = if (frac > 0f) 1.dp else Dp.Unspecified)
+                .fillMaxWidth(frac)
                 .fillMaxHeight()
                 .background(accent)
         )

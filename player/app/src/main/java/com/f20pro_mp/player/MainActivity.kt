@@ -308,6 +308,7 @@ class MainActivity : ComponentActivity() {
             val systemDark = isSystemInDarkTheme()
             var themeMode by remember { mutableStateOf(prefs.theme) }
             var accentPref by remember { mutableStateOf(prefs.accent) }
+            var dynamicFallbackPref by remember { mutableStateOf(prefs.dynamicFallbackAccent) }
             // Idioma de la interfaz: cambiarlo recompon todo el árbol porque el
             // proveedor de LocalStrings depende de este estado (ver abajo).
             var langPref by remember { mutableStateOf(prefs.language) }
@@ -338,14 +339,14 @@ class MainActivity : ComponentActivity() {
                 }
             }
             // Objetivo del acento: el dominante de la portada en reproducción
-            // (o violeta de respaldo mientras se extrae) o el acento fijo
+            // (o el color por defecto configurado mientras se extrae) o el acento fijo
             // elegido. rememberSmoothAccent lo acerca de forma progresiva en
             // vez de aplicarlo de golpe al cambiar de pista o de acento.
             // (dynAccent es un Int ARGB: toLong() sign-extiende, de ahí la
             // máscara a 32 bits, igual que antes de la transición suave.)
             val accentTarget = Color(
                 if (accentPref == Accent.DINAMICO) {
-                    (dynAccent?.toLong() ?: Accent.VIOLETA.hex) and 0xFFFFFFFFL
+                    (dynAccent?.toLong() ?: dynamicFallbackPref.hex) and 0xFFFFFFFFL
                 } else {
                     accentPref.hex
                 }
@@ -380,6 +381,7 @@ class MainActivity : ComponentActivity() {
                 val scanNow: () -> Unit = remember { { emptyScanAttempts = 0; scanAndLoadLibrary(force = true) } }
                 val changeTheme: (ThemeMode) -> Unit = remember { { m: ThemeMode -> themeMode = m } }
                 val changeAccent: (Accent) -> Unit = remember { { a: Accent -> accentPref = a } }
+                val changeDynamicFallback: (Accent) -> Unit = remember { { a: Accent -> dynamicFallbackPref = a } }
                 // Cambiar idioma: persiste, recompon la UI (langPref), rescanea la
                 // biblioteca (textos de respaldo) y renombra el canal de notificación.
                 val changeLanguage: (AppLang) -> Unit = remember { { l: AppLang ->
@@ -393,6 +395,19 @@ class MainActivity : ComponentActivity() {
                         PlaybackController.setQueue(list, index)
                         PlaybackService.start(this@MainActivity)
                         scope.launch { pager.animateScrollToPage(0) }
+                    }
+                }
+                // Random del detalle de playlist: primera pista al azar y
+                // resto en orden aleatorio (reshuffle de setQueue), con el
+                // shuffle activado y persistido, y salto al reproductor.
+                val playSongsShuffled: (List<Song>) -> Unit = remember(pager, scope) {
+                    { list: List<Song> ->
+                        if (list.isNotEmpty()) {
+                            PlaybackController.setShuffleEnabled(true)
+                            PlaybackController.setQueue(list, list.indices.random(), shuffle = true)
+                            PlaybackService.start(this@MainActivity)
+                            scope.launch { pager.animateScrollToPage(0) }
+                        }
                     }
                 }
                 val askPerm: () -> Unit = remember { { permLauncher.launch(audioPerm()) } }
@@ -426,6 +441,7 @@ class MainActivity : ComponentActivity() {
                                     permissionGranted = permissionGranted,
                                     onRequestPermission = askPerm,
                                     onPlaySongs = playSongs,
+                                    onPlaySongsShuffled = playSongsShuffled,
                                     onScanNow = scanNow,
                                     prefs = prefs,
                                     lib = libraryUi,
@@ -440,6 +456,7 @@ class MainActivity : ComponentActivity() {
                                 prefs = prefs,
                                 onThemeChange = changeTheme,
                                 onAccentChange = changeAccent,
+                                onDynamicFallbackChange = changeDynamicFallback,
                                 onLanguageChange = changeLanguage,
                                 onRescan = rescan,
                                 onOpenDebug = openDebug,
@@ -544,6 +561,11 @@ class MainActivity : ComponentActivity() {
         // y devuelve lista vacía, pero una excepción no capturada en este hilo
         // tumbaría toda la app (FATAL EXCEPTION); el catch es la red de seguridad.
         runCatching { songs = Library.songs(this) }
+        // Migración playlists.json -> playlist/*.m3u, tras permiso/escaneo
+        // (nunca en ensureLoaded, que corre antes del permiso). Guardada por
+        // Prefs.playlistsM3uMigrated e idempotente; si la biblioteca aún
+        // está vacía, PlaylistStore no migra y lo reintenta en la próxima carga.
+        runCatching { PlaylistStore.migrateLegacyIfNeeded(this) }
         // Con canciones ya no hay nada que reintentar: se cancela cualquier
         // reintento programado y se reinicia el presupuesto para la próxima vez
         // que la biblioteca quede vacía.
