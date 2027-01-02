@@ -1472,3 +1472,4 @@
 [2027-01-02 05:43:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
 [2027-01-02 05:44:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
 [2027-01-02 05:44:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:45:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
