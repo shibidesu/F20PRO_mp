@@ -485,12 +485,12 @@ private fun ProgressBar(progress: Float, accent: Color, modifier: Modifier = Mod
         contentAlignment = Alignment.CenterStart,
     ) {
         val frac = progress.coerceIn(0f, 1f)
-        // Pista de fondo a sangre: cubre las 14 filas (306-319) en todo el
-        // ancho desde progress == 0, para que no se vean píxeles
-        // transparentes del fondo/caratula en los primeros segundos. Va
-        // DIBUJADA ANTES del relleno (quedando por debajo de él) y usa el
-        // acento atenuado: banda distinguible del relleno completo sin
-        // tapar la carátula por completo.
+        // Sin pista de fondo: sólo se pinta el relleno del acento, con el
+        // ancho que marca el progreso real. Lo no reproducido queda
+        // transparente, así que se ve la carátula por debajo en vez de una
+        // banda atenuada permanente a lo ancho de la pantalla. El área
+        // táctil sigue siendo el Box exterior (todo el ancho y la altura),
+        // así que el seek al tocar sigue funcionando sobre la zona vacía.
         // Mínimo visible de 1 px cuando ya hay progreso: fillMaxWidth(frac)
         // redondea a 0 px mientras frac*320 < 1 (primeros ~0,5-1 s de una
         // pista de minutos), así que la barra —incluida la fila inferior—
@@ -498,12 +498,6 @@ private fun ProgressBar(progress: Float, accent: Color, modifier: Modifier = Mod
         // widthIn va ANTES de fillMaxWidth: como modificador de layout
         // exterior es el que impone el mínimo sobre el tamaño medido.
         // 1 dp = 0,94 px a la densidad efectiva (0,9375 px/dp): se redondea a 1 px.
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
-                .background(accent.copy(alpha = 0.30f))
-        )
         Box(
             Modifier
                 .widthIn(min = if (frac > 0f) 1.dp else Dp.Unspecified)

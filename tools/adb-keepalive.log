@@ -1,0 +1,1474 @@
+[2027-01-01 16:29:03 CET] [INFO] Inicio adb-keepalive: objetivo=20.0.20.148:43771 intervalo=30s cooldown=30s dry_run=0 log=/root/dev/surfans/tools/adb-keepalive.log stop_file=/root/dev/surfans/tools/adb-keepalive.STOP
+[2027-01-01 16:29:03 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:29:33 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:30:03 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:30:33 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:31:03 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:31:34 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:32:04 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:32:34 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:33:04 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:33:34 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:34:04 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:34:34 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:35:04 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:35:34 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:36:04 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:36:34 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:37:04 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:37:34 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:38:04 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:38:34 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:39:04 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:39:35 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:40:05 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:40:35 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:41:05 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:41:35 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:42:05 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:42:35 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:43:05 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:43:35 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:44:05 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:44:35 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:45:05 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:45:35 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:46:05 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:46:35 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:47:05 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:47:35 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:48:05 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:48:36 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:49:06 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:49:36 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:50:06 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:50:36 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:51:06 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:51:36 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:52:06 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:52:36 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:53:06 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:53:36 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:54:06 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:54:36 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:55:06 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:55:36 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:56:06 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:56:36 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:57:07 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:57:37 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:58:07 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:58:37 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:59:07 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 16:59:37 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:00:07 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:00:37 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:01:07 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:01:37 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:02:07 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:02:37 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:03:07 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:03:37 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:04:07 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:04:38 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:05:08 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:05:38 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:06:08 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:06:38 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:07:08 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:07:38 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:08:08 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:08:38 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:09:08 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:09:38 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:10:08 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:10:38 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:11:08 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:11:38 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:12:08 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:12:39 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:13:09 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:13:39 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:14:09 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:14:39 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:15:09 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:15:39 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:16:09 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:16:39 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:17:09 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:17:39 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:18:09 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:18:39 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:19:09 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:19:39 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:20:09 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:20:39 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:21:09 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:21:40 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:22:10 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:22:40 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:23:10 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:23:40 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:24:10 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:24:40 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:25:10 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:25:40 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:26:10 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:26:40 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:27:10 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:27:40 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:28:10 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:28:40 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:29:10 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:29:41 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:30:11 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:30:41 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:31:11 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:31:41 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:32:11 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:32:41 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:33:11 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:33:41 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:34:11 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:34:41 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:35:11 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:35:41 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:36:11 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:36:41 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:37:11 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:37:42 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:38:12 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:38:42 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:39:12 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:39:42 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:40:12 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:40:42 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:41:12 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:41:42 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:42:12 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:42:42 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:43:12 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:43:42 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:44:12 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:44:42 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:45:12 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:45:43 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:46:13 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:46:43 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:47:13 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:47:43 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:48:13 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:48:43 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:49:13 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:49:43 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:50:13 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:50:43 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:51:13 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:51:43 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:52:13 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:52:43 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:53:14 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:53:44 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:54:14 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:54:44 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:55:14 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:55:44 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:56:14 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:56:44 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:57:14 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:57:44 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:58:14 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:58:44 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:59:14 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 17:59:44 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:00:14 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:00:44 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:01:15 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:01:45 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:02:15 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:02:45 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:03:15 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:03:45 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:04:15 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:04:45 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:05:15 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:05:45 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:06:15 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:06:45 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:07:15 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:07:45 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:08:15 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:08:46 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:09:16 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:09:46 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:10:16 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:10:46 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:11:16 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:11:46 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:12:16 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:12:46 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:13:16 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:13:46 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:14:16 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:14:46 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:15:16 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:15:46 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:16:16 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:16:47 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:17:17 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:17:47 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:18:17 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:18:47 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:19:17 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:19:47 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:20:17 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:20:47 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:21:17 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:21:47 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:22:17 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:22:47 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:23:17 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:23:47 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:24:18 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:24:48 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:25:18 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:25:48 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:26:18 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:26:48 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:27:18 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:27:48 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:28:18 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:28:48 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:29:18 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:29:48 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:30:18 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:30:48 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:31:18 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:31:48 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:32:19 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:32:49 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:33:19 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:33:49 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:34:19 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:34:49 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:35:19 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:35:49 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:36:19 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:36:49 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:37:19 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:37:49 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:38:19 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:38:49 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:39:19 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:39:50 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:40:20 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:40:50 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:41:20 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:41:50 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:42:20 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:42:50 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:43:20 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:43:50 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:44:20 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:44:50 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:45:20 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:45:50 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:46:20 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:46:50 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:47:20 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:47:51 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:48:21 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:48:51 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:49:21 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:49:51 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:50:21 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:50:51 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:51:21 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:51:51 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:52:21 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:52:51 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:53:21 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:53:51 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:54:21 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:54:51 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:55:22 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:55:52 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:56:22 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:56:52 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:57:22 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:57:52 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:58:22 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:58:52 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:59:22 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 18:59:52 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:00:22 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:00:52 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:01:22 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:01:52 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:02:22 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:02:52 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:03:23 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:03:53 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:04:23 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:04:53 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:05:23 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:05:53 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:06:23 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:06:53 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:07:23 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:07:53 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:08:23 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:08:53 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:09:23 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:09:53 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:10:23 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:10:54 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:11:24 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:11:54 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:12:24 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:12:54 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:13:24 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:13:54 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:14:24 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:14:54 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:15:24 CET] [INFO] OK: 20.0.20.148:43771 en estado device
+[2027-01-01 19:16:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:16:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:17:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:17:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:18:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:18:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:19:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:19:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:20:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:20:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:21:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:21:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:22:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:23:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:23:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:24:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:24:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:25:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:25:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:26:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:26:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:27:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:28:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:28:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:29:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:29:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:30:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:30:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:31:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:31:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:32:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:33:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:33:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:34:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:34:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:35:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:35:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:36:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:36:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:37:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:37:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:38:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:39:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:39:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:40:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:40:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:41:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:41:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:42:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:42:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:43:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:44:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:44:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:45:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:45:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:46:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:46:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:47:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:47:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:48:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:49:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:49:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:50:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:50:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:51:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:51:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:52:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:52:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:53:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:54:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:54:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:55:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:55:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:56:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:56:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:57:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:57:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:58:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:58:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 19:59:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:00:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:00:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:01:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:01:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:02:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:02:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:03:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:03:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:04:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:05:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:05:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:06:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:06:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:07:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:07:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:08:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:08:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:09:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:10:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:10:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:11:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:11:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:12:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:12:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:13:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:13:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:14:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:15:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:15:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:16:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:16:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:17:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:17:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:18:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:18:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:19:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:19:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:20:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:21:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:21:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:22:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:22:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:23:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:23:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:24:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:24:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:25:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:26:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:26:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:27:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:27:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:28:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:28:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:29:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:29:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:30:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:31:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:31:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:32:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:32:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:33:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:33:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:34:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:34:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:35:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:36:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:36:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:37:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:37:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:38:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:38:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:39:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:39:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:40:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:40:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:41:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:42:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:42:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:43:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:43:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:44:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:44:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:45:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:45:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:46:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:47:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:47:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:48:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:48:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:49:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:49:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:50:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:50:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:51:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:52:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:52:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:53:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:53:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:54:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:54:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:55:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:55:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:56:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:57:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:57:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:58:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:58:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:59:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 20:59:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:00:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:00:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:01:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:01:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:02:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:03:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:03:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:04:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:04:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:05:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:05:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:06:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:06:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:07:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:08:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:08:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:09:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:09:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:10:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:10:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:11:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:11:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:12:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:13:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:13:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:14:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:14:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:15:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:15:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:16:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:16:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:17:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:17:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:18:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:19:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:19:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:20:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:20:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:21:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:21:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:22:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:22:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:23:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:24:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:24:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:25:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:25:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:26:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:26:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:27:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:27:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:28:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:29:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:29:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:30:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:30:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:31:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:31:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:32:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:32:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:33:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:34:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:34:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:35:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:35:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:36:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:36:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:37:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:37:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:38:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:38:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:39:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:40:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:40:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:41:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:41:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:42:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:42:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:43:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:43:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:44:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:45:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:45:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:46:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:46:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:47:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:47:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:48:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:48:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:49:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:50:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:50:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:51:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:51:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:52:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:52:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:53:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:53:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:54:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:55:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:55:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:56:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:56:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:57:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:57:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:58:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:58:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:59:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 21:59:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:00:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:01:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:01:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:02:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:02:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:03:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:03:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:04:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:04:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:05:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:06:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:06:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:07:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:07:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:08:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:08:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:09:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:09:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:10:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:11:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:11:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:12:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:12:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:13:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:13:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:14:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:14:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:15:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:16:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:16:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:17:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:17:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:18:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:18:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:19:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:19:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:20:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:20:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:21:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:22:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:22:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:23:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:23:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:24:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:24:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:25:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:25:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:26:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:27:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:27:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:28:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:28:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:29:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:29:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:30:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:30:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:31:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:32:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:32:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:33:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:33:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:34:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:34:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:35:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:35:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:36:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:37:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:37:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:38:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:38:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:39:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:39:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:40:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:40:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:41:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:41:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:42:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:43:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:43:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:44:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:44:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:45:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:45:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:46:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:46:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:47:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:48:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:48:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:49:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:49:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:50:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:50:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:51:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:51:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:52:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:53:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:53:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:54:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:54:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:55:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:55:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:56:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:56:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:57:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:58:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:58:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:59:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 22:59:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:00:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:00:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:01:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:01:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:02:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:02:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:03:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:04:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:04:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:05:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:05:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:06:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:06:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:07:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:07:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:08:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:09:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:09:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:10:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:10:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:11:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:11:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:12:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:12:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:13:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:14:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:14:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:15:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:15:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:16:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:16:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:17:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:17:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:18:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:19:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:19:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:20:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:20:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:21:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:21:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:22:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:22:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:23:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:23:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:24:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:25:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:25:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:26:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:26:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:27:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:27:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:28:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:28:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:29:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:30:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:30:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:31:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:31:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:32:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:32:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:33:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:33:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:34:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:35:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:35:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:36:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:36:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:37:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:37:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:38:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:38:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:39:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:39:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:40:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:41:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:41:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:42:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:42:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:43:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:43:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:44:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:44:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:45:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:46:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:46:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:47:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:47:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:48:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:48:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:49:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:49:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:50:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:51:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:51:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:52:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:52:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:53:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:53:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:54:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:54:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:55:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:56:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:56:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:57:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:57:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:58:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:58:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:59:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-01 23:59:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:00:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:00:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:01:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:02:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:02:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:03:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:03:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:04:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:04:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:05:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:05:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:06:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:07:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:07:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:08:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:08:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:09:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:09:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:10:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:10:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:11:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:12:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:12:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:13:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:13:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:14:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:14:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:15:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:15:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:16:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:17:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:17:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:18:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:18:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:19:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:19:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:20:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:20:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:21:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:21:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:22:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:23:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:23:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:24:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:24:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:25:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:25:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:26:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:26:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:27:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:28:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:28:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:29:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:29:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:30:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:30:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:31:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:31:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:32:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:33:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:33:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:34:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:34:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:35:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:35:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:36:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:36:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:37:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:38:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:38:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:39:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:39:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:40:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:40:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:41:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:41:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:42:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:42:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:43:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:44:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:44:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:45:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:45:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:46:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:46:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:47:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:47:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:48:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:49:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:49:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:50:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:50:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:51:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:51:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:52:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:52:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:53:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:54:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:54:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:55:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:55:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:56:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:56:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:57:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:57:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:58:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:59:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 00:59:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:00:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:00:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:01:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:01:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:02:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:02:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:03:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:03:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:04:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:05:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:05:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:06:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:06:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:07:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:07:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:08:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:08:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:09:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:10:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:10:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:11:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:11:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:12:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:12:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:13:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:13:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:14:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:15:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:15:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:16:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:16:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:17:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:17:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:18:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:18:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:19:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:20:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:20:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:21:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:21:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:22:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:22:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:23:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:23:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:24:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:24:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:25:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:26:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:26:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:27:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:27:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:28:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:28:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:29:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:29:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:30:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:31:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:31:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:32:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:32:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:33:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:33:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:34:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:34:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:35:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:36:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:36:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:37:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:37:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:38:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:38:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:39:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:39:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:40:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:41:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:41:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:42:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:42:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:43:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:43:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:44:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:44:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:45:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:45:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:46:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:47:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:47:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:48:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:48:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:49:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:49:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:50:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:50:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:51:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:52:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:52:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:53:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:53:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:54:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:54:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:55:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:55:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:56:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:57:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:57:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:58:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:58:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:59:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 01:59:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:00:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:00:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:01:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:01:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:02:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:03:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:03:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:04:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:04:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:05:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:05:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:06:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:06:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:07:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:08:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:08:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:09:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:09:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:10:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:10:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:11:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:11:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:12:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:13:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:13:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:14:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:14:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:15:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:15:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:16:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:16:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:17:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:18:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:18:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:19:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:19:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:20:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:20:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:21:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:21:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:22:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:22:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:23:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:24:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:24:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:25:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:25:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:26:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:26:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:27:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:27:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:28:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:29:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:29:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:30:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:30:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:31:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:31:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:32:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:32:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:33:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:34:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:34:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:35:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:35:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:36:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:36:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:37:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:37:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:38:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:39:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:39:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:40:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:40:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:41:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:41:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:42:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:42:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:43:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:43:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:44:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:45:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:45:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:46:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:46:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:47:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:47:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:48:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:48:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:49:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:50:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:50:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:51:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:51:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:52:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:52:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:53:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:53:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:54:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:55:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:55:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:56:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:56:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:57:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:57:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:58:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:58:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 02:59:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:00:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:00:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:01:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:01:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:02:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:02:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:03:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:03:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:04:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:04:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:05:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:06:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:06:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:07:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:07:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:08:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:08:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:09:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:09:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:10:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:11:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:11:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:12:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:12:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:13:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:13:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:14:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:14:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:15:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:16:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:16:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:17:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:17:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:18:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:18:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:19:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:19:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:20:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:21:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:21:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:22:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:22:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:23:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:23:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:24:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:24:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:25:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:25:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:26:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:27:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:27:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:28:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:28:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:29:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:29:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:30:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:30:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:31:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:32:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:32:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:33:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:33:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:34:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:34:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:35:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:35:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:36:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:37:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:37:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:38:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:38:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:39:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:39:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:40:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:40:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:41:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:42:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:42:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:43:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:43:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:44:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:44:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:45:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:45:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:46:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:46:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:47:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:48:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:48:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:49:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:49:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:50:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:50:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:51:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:51:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:52:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:53:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:53:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:54:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:54:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:55:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:55:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:56:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:56:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:57:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:58:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:58:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:59:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 03:59:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:00:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:00:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:01:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:01:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:02:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:03:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:03:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:04:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:04:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:05:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:05:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:06:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:06:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:07:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:07:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:08:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:09:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:09:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:10:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:10:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:11:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:11:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:12:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:12:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:13:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:14:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:14:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:15:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:15:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:16:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:16:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:17:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:17:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:18:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:19:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:19:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:20:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:20:41 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:21:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:21:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:22:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:22:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:23:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:23:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:24:33 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:25:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:25:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:26:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:26:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:27:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:27:52 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:28:25 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:28:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:29:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:30:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:30:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:31:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:31:44 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:32:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:32:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:33:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:33:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:34:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:35:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:35:36 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:36:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:36:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:37:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:37:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:38:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:38:55 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:39:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:40:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:40:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:41:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:41:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:42:14 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:42:47 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:43:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:43:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:44:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:44:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:45:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:46:06 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:46:39 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:47:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:47:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:48:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:48:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:49:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:49:58 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:50:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:51:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:51:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:52:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:52:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:53:17 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:53:50 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:54:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:54:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:55:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:56:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:56:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:57:09 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:57:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:58:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:58:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:59:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 04:59:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:00:28 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:01:01 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:01:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:02:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:02:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:03:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:03:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:04:20 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:04:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:05:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:05:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:06:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:07:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:07:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:08:12 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:08:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:09:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:09:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:10:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:10:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:11:31 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:12:04 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:12:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:13:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:13:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:14:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:14:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:15:23 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:15:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:16:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:17:02 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:17:35 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:18:08 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:18:42 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:19:15 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:19:48 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:20:21 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:20:54 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:21:27 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:22:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:22:34 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:23:07 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:23:40 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:24:13 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:24:46 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:25:19 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:25:53 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:26:26 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:26:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:27:32 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:28:05 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:28:38 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:29:11 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:29:45 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:30:18 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:30:51 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:31:24 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:31:57 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:32:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:33:03 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:33:37 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:34:10 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:34:43 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:35:16 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:35:49 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:36:22 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:36:56 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:37:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': No route to host
+[2027-01-02 05:37:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:38:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:38:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:39:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:39:59 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:40:29 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:41:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:41:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:42:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:42:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:43:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:43:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:44:00 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
+[2027-01-02 05:44:30 CET] [INFO] adb connect 20.0.20.148:43771 -> failed to connect to '20.0.20.148:43771': Connection refused
